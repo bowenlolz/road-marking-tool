@@ -78,7 +78,7 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 <li>標字可以取消勾選不需要的字,例如「禁行機車」只補其中兩字。</li></ul>
 <h3>四、管挖復舊的填法</h3>
 <ul><li><b>管溝模式(自動裁切)</b>:先照現況把整個標線畫出來,再加入「管溝 管溝範圍」(填管溝長、寬,拖曳和旋轉到實際位置)。勾選「此案明細」上方的「管溝模式」後,只計算管溝範圍內的部分:
-<ul><li>線類標線(含虛線):只算管溝內的長度。</li><li>枕木紋、停車格、機慢車停等區、待轉區、減速標線等由線條組成的:以管溝內各段線的長度×線寬計算。</li><li>網狀線、槽化線、近障礙物線、磚紅底等面狀的:依管溝內所佔的比例計算,計算式會寫成「(原公式)×比例」。</li><li>箭頭、圖形:被管溝碰到就整個計算,沒碰到不計。標字:只算落在管溝內的字。</li><li>編輯畫面上,管溝外的標線以半透明顯示;匯出 PDF、DXF 和成果預覽時,只留下管溝內需復舊的標線,管溝外的標線和管溝範圍框都不會出現。</li></ul></li>
+<ul><li>線類標線(含虛線):只算管溝內的長度。</li><li>枕木紋、停車格、機慢車停等區、待轉區、減速標線等由線條組成的:以管溝內各段線的長度×線寬計算。</li><li>網狀線、槽化線、近障礙物線、磚紅底等面狀的:依管溝內所佔的比例計算,計算式會寫成「(原公式)×比例」。</li><li>箭頭、圖形:被管溝碰到就整個計算,沒碰到不計。標字:只算落在管溝內的字。</li><li>「整組」項目(5組、14組等)在管溝模式只能概算,要精確請改用個別項目分開加入。</li><li>編輯畫面上,管溝外的標線以半透明顯示;匯出 PDF、DXF 和成果預覽時,只留下管溝內需復舊的標線,管溝外的標線和管溝範圍框都不會出現。</li></ul></li>
 <li><b>線類(不用管溝模式時)</b>:長度直接填挖損的那一段,預設 1 公尺(常見管溝寬)。</li>
 <li><b>虛線類</b>:線段長和間距可以自己填(例如車道線預設 4 公尺、間距 6 公尺),不用管溝模式時以整段計算。</li>
 <li><b>枕木紋</b>:條紋長填挖到的長度,條數填被挖到的條數。</li>
@@ -302,7 +302,7 @@ const CTYPES={solid:'實線(長度×線寬)',dash:'虛線(總長、段長、間�
 function addCustom(d){const id=String(d.id),c=d.c||id,n=d.n||id,rule=d.rule||'',sp=d.sp||'自訂項目',col=CCOL[d.col]||C.W,w=+d.w||.1,n0=IT.length;
  const rc=(a,b)=>[[0,-b/2],[a,-b/2],[a,b/2],[0,b/2]];
  if(d.type=='solid'){LI(id,c,n,rule,sp,[[0,w,col]],''+w);const it=IT[IT.length-1];it.p[0].d=+d.L||20;it.pr=[[0,w,col]]}
- else if(d.type=='dash'){const on=+d.on||4,off=+d.off||6;DI(id,c,n,rule,sp,col,w,on,off);const it=IT[IT.length-1];it.p[0].d=+d.L||30;it.pr=[[0,w,col,[on,off]]]}
+ else if(d.type=='dash'){const on=+d.on||4,off=+d.off||6;DI(id,c,n,rule,sp,col,w,on,off);const it=IT[IT.length-1];it.p[0].d=+d.L||30}
  else if(d.type=='fixed'){const a=+d.wd||1,b=+d.ht||1,ar=+d.area>0?+d.area:r3(a*b);FX(id,c,n,rule,sp,col,String(ar),p=>[pl(rc(a,b),.04,col,true)])}
  else if(d.type=='rect'){const k=+d.k>0?+d.k:1;add({id,c,n,rule,sp,p:[P_('L','長 L(m)',+d.L||5),P_('W','寬 W(m)',+d.W||1),P_('N','數量 N',1)],e:'L*W*N*'+k,f:'A=L×W×N'+(k!=1?'×'+k:''),gen:p=>[pg(rc(+p.L||0,+p.W||0),col)]})}
  else if(d.type=='text'){TXN(id,c,n,rule,sp,col,d.t||'字',+d.cw||.5,+d.ch||.5,String(+d.coef>0?+d.coef:.25),false)}
@@ -427,7 +427,7 @@ function drawCase(R,s,x,y,w,h,pr,fs0,idx,draft,hiEdit,fixed,opt){opt=opt||{};con
  R.box(x,y,w,h,false);R.tx(x+8,y+fs*1.4,fs*1.2,(s.no||'')+(s.no&&s.ad?'  ':'')+(s.ad||''),C.W,1,0,0,'l');
  const lines=[];calcLines(s).forEach(l=>wrap(l,w-16,fs*.95).forEach(t=>lines.push(t)));
  const rh=lines.length*fs*1.35+10,top=y+fs*2.4,P=[];
- s.ent.forEach((e,i)=>{if(i!=hiEdit&&!(opt.exp&&e.id=='TR'&&s.tr))P.push(...entPrims(s,e,!opt.exp))});if(draft)P.push(...entPrims(s,draft,!opt.exp).map(q=>({...q,al:(q.al||1)*.5})));
+ const s2=draft&&hiEdit>=0?{...s,ent:s.ent.map((e,i)=>i==hiEdit?draft:e)}:s;s.ent.forEach((e,i)=>{if(i!=hiEdit&&!(opt.exp&&e.id=='TR'&&s.tr))P.push(...entPrims(s2,e,!opt.exp))});if(draft)P.push(...entPrims(s2,draft,!opt.exp).map(q=>({...q,al:(q.al||1)*.5})));
  let rgH=Math.max(40,h-(top-y)-rh-4);if(opt.maxH)rgH=Math.min(rgH,opt.maxH);let cap=opt.cap;if(cap&&opt.exp&&P.length){const bb=bbox(P.filter(g=>g.k!='nt')),bw=Math.max(bb[2]-bb[0],bb[3]-bb[1],.5);cap=Math.max(cap,Math.min(cap*5,w*.3/bw))}let f=fixed?{...fixed}:fitT(P,x+4,top,w-8,rgH,14,16,8,cap),ty=y+h-rh;
  if(opt.compact&&!fixed){const used=Math.min(rgH,f.bh*f.s+28);f=fitT(P,x+4,top,w-8,used,14,16,8,cap);ty=top+used+fs*1.2}
  if(opt.vw&&!fixed)f=adjView(f,opt.vw,x+w/2,top+rgH/2);
@@ -472,7 +472,7 @@ function pv(){const it=cur();if(!it)return;const c=$('pv'),w=c.clientWidth||280,
 function refresh(){
  $('site').innerHTML='';S.sites.forEach((s,i)=>$('site').add(new Option(title(i),i)));$('site').value=S.cur;$('no').value=site().no;$('ad').value=site().ad;if(document.activeElement!==$('ct'))$('ct').value=site().ct!=null?site().ct:report(site()).join('\n');if(document.activeElement!==$('cfs'))$('cfs').value=site().cfs||'';
  $('ents').innerHTML='';site().ent.forEach((e,k)=>{const d=document.createElement('div');d.className='e'+(k==edit?' h':'');const t=cardText(e,site()),cz=clipOf(site(),e),tz=cz?null:trSplit(site(),e);
-  d.innerHTML='<span>'+(k+1)+'. '+BYID[e.id].n.slice(0,15)+' '+t.ar+'㎡'+(e.rem?' ['+e.rem+']':'')+(hasBone(BYID[e.id])?' <b class="wr">[骨材標線]</b>':'')+(cz?(cz.L>0?' <span class="nt">(管溝內 '+(cz.byN?cz.Ld:cz.L)+'m'+')</span>':' <span class="nt">(不在管溝內,不計)</span>'):'')+(tz?(t.ar>0?' <span class="nt">(管溝內'+(tz.hasGeo&&tz.k<1?' 部分':'')+')</span>':' <span class="nt">(不在管溝內,不計)</span>'):'')+'</span><span><a href="#" data-ed="'+k+'">編輯</a> <a href="#" data-cp="'+k+'">複製</a> <a href="#" data-k="'+k+'">✕</a></span>';$('ents').append(d)});
+  d.innerHTML='<span>'+(k+1)+'. '+BYID[e.id].n.slice(0,15)+' '+t.ar+'㎡'+(e.rem?' ['+e.rem+']':'')+(hasBone(BYID[e.id])?' <b class="wr">[骨材標線]</b>':'')+(cz?(cz.L>0?' <span class="nt">(管溝內 '+(cz.byN?cz.Ld:cz.L)+'m'+')</span>':' <span class="nt">(不在管溝內,不計)</span>'):'')+(tz&&BYID[e.id].macro?' <span class="wr">(整組在管溝模式為概算)</span>':'')+(tz?(t.ar>0?' <span class="nt">(管溝內'+(tz.hasGeo&&tz.k<1?' 部分':'')+')</span>':' <span class="nt">(不在管溝內,不計)</span>'):'')+'</span><span><a href="#" data-ed="'+k+'">編輯</a> <a href="#" data-cp="'+k+'">複製</a> <a href="#" data-k="'+k+'">✕</a></span>';$('ents').append(d)});
  $('R').textContent=S.sites.map((s,i)=>title(i)+'\n'+calcLines(s).join('\n')).join('\n\n');
  {const st=ctStale(site());$('ctw').hidden=!st;$('trm').checked=!!site().tr}
  pv();try{localStorage.setItem('mk3',JSON.stringify(S))}catch(e){}
