@@ -78,7 +78,7 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 <li>標字可以取消勾選不需要的字,例如「禁行機車」只補其中兩字。</li></ul>
 <h3>四、管挖復舊的填法</h3>
 <ul><li><b>管溝模式(自動裁切)</b>:先照現況把整個標線畫出來,再加入「管溝 管溝範圍」(填管溝長、寬,拖曳和旋轉到實際位置)。勾選「此案明細」上方的「管溝模式」後,只計算管溝範圍內的部分:
-<ul><li>線類標線(含虛線):只算管溝內的長度。</li><li>枕木紋、停車格、機慢車停等區、待轉區、減速標線等由線條組成的:以管溝內各段線的長度×線寬計算。</li><li>網狀線、槽化線、近障礙物線、磚紅底等面狀的:依管溝內所佔的比例計算,計算式會寫成「(原公式)×比例」。</li><li>箭頭、圖形:被管溝碰到就整個計算,沒碰到不計。標字:只算落在管溝內的字。</li><li>「整組」項目(5組、14組等)在管溝模式只能概算,要精確請改用個別項目分開加入。</li><li>編輯畫面上,管溝外的標線以半透明顯示;匯出 PDF、DXF 和成果預覽時,只留下管溝內需復舊的標線,管溝外的標線和管溝範圍框都不會出現。</li></ul></li>
+<ul><li>線類標線(含虛線):只算管溝內的長度。</li><li>枕木紋、停車格、機慢車停等區、待轉區、減速標線等由線條組成的:以管溝內各段線的長度×線寬計算。</li><li>網狀線、槽化線、近障礙物線、磚紅底等面狀的:依管溝內所佔的比例計算,計算式會寫成「(原公式)×比例」。</li><li>箭頭、圖形:被管溝碰到就整個計算,沒碰到不計。標字:只算落在管溝內的字。</li><li>「整組」項目(5組、14組等)會拆成各分項分別計算,和個別加入的結果相同。</li><li>編輯畫面上,管溝外的標線以半透明顯示;匯出 PDF、DXF 和成果預覽時,只留下管溝內需復舊的標線,管溝外的標線和管溝範圍框都不會出現。</li></ul></li>
 <li><b>線類(不用管溝模式時)</b>:長度直接填挖損的那一段,預設 1 公尺(常見管溝寬)。</li>
 <li><b>虛線類</b>:線段長和間距可以自己填(例如車道線預設 4 公尺、間距 6 公尺),不用管溝模式時以整段計算。</li>
 <li><b>枕木紋</b>:條紋長填挖到的長度,條數填被挖到的條數。</li>
@@ -290,7 +290,15 @@ const MC=[
 {id:'M20d',n:'★孕婦及育有六歲以下兒童者停車位整組',p:[P_('N','格數 N',1),P_('L','每格長 L(m)',5),P_('W','寬 W(m)',2.5)],gen:p=>stalls(p.N,p.L,p.W,C.W).concat(uBox(p.N,p.L-.2,p.W-.1,C.P,1),vtext('親子車格',p.L/2,p.W/2,.5,.5,C.W,false).map(g=>({...g,y:g.y,x:g.x}))),parts:p=>[['20d_w',{N:p.N,L:p.L,W:p.W}],['20d_p',{Li:p.L-.2,Wi:p.W-.1,N:p.N}],['20e',{Q:p.N}]]},
 {id:'M31',n:'★機車優先車道整組(分隔線+標字+機車圖形)',p:[P_('L','整段長 La(m)',20),P_('W','車道寬 W(m)',2),P_('n','組數',1)],gen:p=>{const P=lineSet({L:p.L},[[0,.1,C.W],[p.W,.1,C.W]],()=>[dm([-.3,0],[-.3,p.W],'W='+fmm(p.W),-1,16)]);for(let i=0;i<p.n;i++){const x=Math.min(p.L,12)*(i+1)/(p.n+1);P.push(...mv(zm(rider(),p.W*.28),x-.9,p.W/2),...mv(htext('機車優先',0,0,.3,.28,C.W).filter(g=>g.k!='dm'),x+.8,p.W/2))}return P},parts:p=>[['31c',{L:p.L,W:p.W}],['31a',{Q:p.n}],['31b',{Q:p.n*2}]]}
 ];
-MC.forEach(m=>{m.macro=1;m.c={M14:'14組',M16:'16組',M5a:'5組',M20a:'20a組',M20d:'20d組',M31:'31組'}[m.id]||'★';IT.push(m)});
+const SUBS={
+ M14:p=>{const W=+p.Lf||0,H=+p.Ls||0;return[['14a',{Lf:W,Ls:H},0,0,0],['14b',{Q:1},W/2,Math.min(H/2,1.65),0],['14c',{Q:1},W*.25,H-.35,0],['14d',{Q:1},W*.75,H-.35,0]]},
+ M16:p=>{const W=+p.W||1.1,L=+p.L||0,o=[['16c',{W,L},0,0,0],['16a',{L,W},W/2,0,270]];for(let i=0;i<(p.n||1);i++)o.push(['16b',{Q:1},W/2,Math.min(L/2,1+i*3),0]);return o},
+ M5a:p=>{const N=Math.max(1,Math.floor((p.La+.8)/1.2+1e-6));return[['5a',{Ld:p.Ld,La:p.La,N},0,0,0],['5c',{L:p.La},p.Ld-.35,0,270]]},
+ M20a:p=>{const N=Math.max(1,+p.N||1),L=+p.L,W=+p.W,o=[['20a_w',{N,L,W},0,0,0],['20a_b',{Li:L-.2,Wi:W-.1,N},0,0,0]];for(let j=0;j<N;j++)o.push(['20b',{Q:1},j*L+L/2,W/2,0]);return o},
+ M20d:p=>{const N=Math.max(1,+p.N||1),L=+p.L,W=+p.W,o=[['20d_w',{N,L,W},0,0,0],['20d_p',{Li:L-.2,Wi:W-.1,N},0,0,0]];for(let j=0;j<N;j++)o.push(['20e',{},j*L+L/2,W/2,0]);return o},
+ M31:p=>{const L=+p.L||0,W=+p.W||2,n=Math.max(1,+p.n||1),sp=L/n,g=Math.max(.5,Math.min(8,(sp-18)/2)),G=18+2*g,o=[['31c',{L,W},0,0,0]];for(let i=0;i<n;i++){const x0=i*sp+(sp-G)/2;o.push(['31b',{Q:1},x0+1.25,W/2,270],['31a',{},x0+2.5+g+6.5,W/2,270],['31b',{Q:1},x0+G-1.25,W/2,270])}return o}};
+function subsOf(en){const it=BYID[en.id];if(!it||!it.macro||!SUBS[it.id])return null;const r=res(it,en.v),x=+en.x||0,y=+en.y||0,a=+en.a||0,ra=a*Math.PI/180,c=Math.cos(ra),sn=Math.sin(ra);return SUBS[it.id](r).map(([id,v,lx,ly,la])=>({id,v,x:x+lx*c+ly*sn,y:y+lx*sn-ly*c,a:a+la}))}
+MC.forEach(m=>{if(SUBS[m.id])m.gen=p=>planPrims({id:m.id,v:p,x:0,y:0,a:0}).filter(g=>g.k!='nt');m.macro=1;m.c={M14:'14組',M16:'16組',M5a:'5組',M20a:'20a組',M20d:'20d組',M31:'31組'}[m.id]||'★';IT.push(m)});
 const BNC={w:['白色',C.W],y:['黃色',C.Y],r:['紅色',C.R],b:['藍色',C.B],g:['綠色',C.G],p:['粉紅色',C.P]};
 add({id:'BN',c:'11-2',n:'直線標線(顏色可選)',rule:'依設計/派工',sp:'骨材標線實線;顏色、線寬可選;面積=長度×線寬',p:[pL('長度 L(m)',1),P_('w','線寬(m)',.1),P_('col','顏色','w',{t:'sel',o:Object.keys(BNC).map(k=>[k,BNC[k][0]])})],e:'L*w',f:'A=L×線寬',pr:r=>[[0,+r.w||.1,(BNC[r.col]||BNC.w)[1]]],gen:p=>lineSet({L:p.L},[[0,+p.w||.1,(BNC[p.col]||BNC.w)[1]]])});
 add({id:'TR',c:'管溝',n:'管溝範圍(不計面積)',sp:'標示管溝開挖範圍;開啟「管溝模式」後,線類標線只計算落在管溝內的長度',noarea:1,p:[pL('管溝長 L(m)',5),P_('W','管溝寬 W(m)',1)],e:'0',f:'',gen:p=>{const L=+p.L||0,h=(+p.W||0)/2,q=[[0,-h],[L,-h],[L,h],[0,h],[0,-h]],P=[];dashes(q,.3,.2).forEach(g=>P.push(pl(g,.04,C.BR)));P.push(dm([0,-h],[L,-h],'L='+fmm(L),1,14),dm([L,-h],[L,h],'W='+fmm(2*h),1,14));return P}});
@@ -319,8 +327,8 @@ function res(it,v){const r={...v};it.p.forEach(p=>{if(p.t=='txt'||p.t=='sel'){if
 const evl=(e,r)=>{const k=Object.keys(r);return new Function(...k,'return '+e)(...k.map(x=>r[x]))};
 const areaOf=(it,r)=>r3(evl(it.e,r));
 const subst=(e,r)=>e.replace(/[A-Za-z]+/g,m=>m in r?(typeof r[m]=='number'?r3(r[m]):r[m]):m).replace(/\*\*2/g,'²').replace(/\*\*/g,'^');
-const hasBone=it=>!!it.bone||(it.macro&&it.parts&&(()=>{try{return it.parts(res(it,{})).some(([id])=>BYID[id]&&BYID[id].bone)}catch(e){return false}})());
-function expand(en){const it=BYID[en.id],r=res(it,en.v);if(!it.macro)return[{it,r}];return it.parts(r).map(([id,v])=>({it:BYID[id],r:res(BYID[id],v)}))}
+const hasBone=it=>!!it.bone||(it.macro&&(()=>{try{return(SUBS[it.id]?SUBS[it.id](res(it,{})):it.parts(res(it,{}))).some(([id])=>BYID[id]&&BYID[id].bone)}catch(e){return false}})());
+function expand(en){const it=BYID[en.id],r=res(it,en.v);if(!it.macro)return[{it,r}];const sb=subsOf(en);if(sb)return sb.flatMap(expand);return it.parts(r).map(([id,v])=>({it:BYID[id],r:res(BYID[id],v)}))}
 function report(s){const g={},o=[],tot=[],bn=[],bo=[];s.ent.forEach(en=>effExpand(s,en).filter(x=>!x.it.noarea).forEach(x=>{const k=x.it.id+(x.it.id=='BN'?'|'+x.r.col:'');(g[k]=g[k]||{it:x.it,l:[]}).l.push(x.r)}));
  Object.keys(g).sort((a,b)=>IT.indexOf(g[a].it)-IT.indexOf(g[b].it)||(a<b?-1:1)).forEach(id=>{const{it,l}=g[id],ar=r3(l.reduce((a,r)=>a+areaR(it,r),0)),nm=(it.id=='BN'?'直線標線('+(BNC[l[0].col]||BNC.w)[0]+')':it.n.replace(/[★]/g,''))+(it.bone?'(骨材標線計價)':'');
   const ln=it.lin&&!l.some(r=>r.__len)?nm+':('+l.map(r=>r3(r[it.lin[0]])).join(' + ')+')*'+it.lin[1]+'='+ar+'㎡':nm+':'+l.map(r=>r.__len?r.__len.txt:'('+subst(it.e,r)+')'+(r.__k?'×'+r.__k:'')).join('+')+'='+ar+'㎡';
@@ -349,7 +357,7 @@ function draw(P,R,f,pr){const{s,T}=f,mw=R.real?0:1.3;
    R.tx((A2[0]+B2[0])/2+nx*7,(A2[1]+B2[1])/2+ny*7,10,g.s,col,1,ang,1)}});R.al&&R.al(1)}
 const PRW={'1':[[0,.1,C.W,[4,6]]],'2':[[0,.1,C.Y,[4,6]]],'3':[[0,.15,C.W]],'4':[[0,.1,C.W]],'5c':[[-.1,.05,C.W],[0,.05,C.W],[.1,.05,C.W]],'6':[[0,.4,C.W]],
 '7a':[[-.1,.1,C.Y],[.1,.1,C.Y]],'7b':[[0,.1,C.Y]],'8a':[[-.1,.1,C.Y],[.1,.1,C.Y]],'8b':[[-.1,.1,C.Y],[.1,.1,C.Y,[4,6]]],'9a':[[-.1,.1,C.W],[.1,.1,C.W]],'9b':[[-.1,.1,C.W],[.1,.1,C.W,[4,6]]],
-'10':[[0,.1,C.Y]],'11':[[0,.1,C.R]],'16a':[[-.55,.1,C.W],[.55,.1,C.W]],'18':[[0,.15,C.W,[1,2]]],'21a':[[0,.1,C.W,[.5,.5]]],'28':[[0,.1,C.W,[.5,.5]]],'34a':[[0,.15,C.W]],
+'10':[[0,.1,C.Y]],'11':[[0,.1,C.R]],'16a':r=>[[-(+r.W||1.1)/2,.1,C.W],[(+r.W||1.1)/2,.1,C.W]],'18':[[0,.15,C.W,[1,2]]],'21a':[[0,.1,C.W,[.5,.5]]],'28':[[0,.1,C.W,[.5,.5]]],'34a':[[0,.15,C.W]],
 '31c':r=>[[0,.1,C.W],[r.W,.1,C.W]],'REF':r=>[[0,.05,C.GY,r.st=='d'?[2,1]:null]]};
 Object.keys(PRW).forEach(k=>{if(!BYID[k].pr)BYID[k].pr=PRW[k]});
 IT.forEach(x=>{x.orig={c:x.c,n:x.n,sp:x.sp,rule:x.rule,e:x.e,l1:x.lin?x.lin[1]:null,d:Object.fromEntries((x.p||[]).map(p=>[p.k,p.d]))}});
@@ -371,15 +379,18 @@ function cardText(en,s){const it=BYID[en.id],r=res(it,en.v);let ar;try{ar=(s?eff
 // ===== 竣工圖(平面佈置) =====
 const toSheet=(a,x,y)=>{const r=a*Math.PI/180,c=Math.cos(r),sn=Math.sin(r);return q=>[x+q[0]*c+q[1]*sn,-y-q[0]*sn+q[1]*c]};
 const trOn=s=>!!(s&&s.tr&&s.ent.some(e=>e.id=='TR'));
-function clipOf(s,en){const it=BYID[en.id];if(!trOn(s)||!it||!it.pr||it.noarea||it.macro)return null;const r=res(it,en.v),L=+r.L||0,M=toSheet(+en.a||0,+en.x||0,+en.y||0),A=M([0,0]),B=M([L,0]);let iv=[];
- s.ent.forEach(t=>{if(t.id!='TR')return;const tr=res(BYID.TR,t.v),tl=+tr.L||0,th=(+tr.W||0)/2,ra=(+t.a||0)*Math.PI/180,c=Math.cos(ra),sn=Math.sin(ra),loc=q=>{const dx=q[0]-(+t.x||0),dy=q[1]+(+t.y||0);return[dx*c-dy*sn,dx*sn+dy*c]},a=loc(A),b=loc(B),d=[b[0]-a[0],b[1]-a[1]];let t0=0,t1=1,ok=true;
-  [[-d[0],a[0]],[d[0],tl-a[0]],[-d[1],a[1]+th],[d[1],th-a[1]]].forEach(([pp,qq])=>{if(Math.abs(pp)<1e-12){if(qq<0)ok=false}else{const u=qq/pp;if(pp<0)t0=Math.max(t0,u);else t1=Math.min(t1,u)}});if(ok&&t1-t0>1e-6)iv.push([t0*L,t1*L])});
- iv.sort((u,v)=>u[0]-v[0]);const m=[];iv.forEach(v=>{if(m.length&&v[0]<=m[m.length-1][1]+1e-9)m[m.length-1][1]=Math.max(m[m.length-1][1],v[1]);else m.push([v[0],v[1]])});
- const rows=typeof it.pr=='function'?it.pr(r):it.pr,ov=(u,v)=>m.reduce((a,k)=>a+Math.max(0,Math.min(v,k[1])-Math.max(u,k[0])),0),Lc=r3(m.reduce((u,v)=>u+v[1]-v[0],0)),sub=(u,v)=>m.map(k=>[Math.max(u,k[0]),Math.min(v,k[1])]).filter(k=>k[1]-k[0]>1e-6);
- const ri=rows.map(([off,w,col,d])=>{if(!d)return{w,len:Lc,full:L};let a=0,f=0;const pit=d[0]+d[1];for(let k=0;k*pit<L-1e-9;k++){const e=Math.min(L,k*pit+d[0]);a+=ov(k*pit,e);f+=e-k*pit}return{w,len:Math.round(a*100)/100,full:f,d:1}}),hasD=ri.some(o=>o.d),Ld=ri.filter(o=>o.d).reduce((a,o)=>a+o.len,0),byN=!/\bL\b/.test(it.e);
- return{iv:m,L:byN&&Ld<=0?0:Lc,Ld:r3(Ld),ri,hasD,sub,byN}}
+function clipOf(s,en){const it=BYID[en.id];if(!trOn(s)||!it||!it.pr||it.noarea||it.macro)return null;const r=res(it,en.v),L=+r.L||0,M=toSheet(+en.a||0,+en.x||0,+en.y||0),RC=trRects(s),rows=typeof it.pr=='function'?it.pr(r):it.pr;
+ const ivOf=off=>{const A=M([0,off]),B=M([L,off]),iv=RC.map(rc=>segT(rc,A,B)).filter(Boolean).map(v=>[v[0]*L,v[1]*L]).sort((u,v)=>u[0]-v[0]),m=[];iv.forEach(v=>{if(m.length&&v[0]<=m[m.length-1][1]+1e-9)m[m.length-1][1]=Math.max(m[m.length-1][1],v[1]);else m.push([v[0],v[1]])});return m};
+ const ri=rows.map(([off,w,col,d])=>{const m=ivOf(off),sub=(u,v)=>m.map(k=>[Math.max(u,k[0]),Math.min(v,k[1])]).filter(k=>k[1]-k[0]>1e-6);if(!d)return{w,m,sub,off,len:Math.round(m.reduce((u,v)=>u+v[1]-v[0],0)*1000)/1000};let a=0;const pit=d[0]+d[1];for(let k=0;k*pit<L-1e-9;k++)sub(k*pit,Math.min(L,k*pit+d[0])).forEach(v=>a+=v[1]-v[0]);return{w,m,sub,off,d:1,len:Math.round(a*100)/100}});
+ const hasD=ri.some(o=>o.d),tot=ri.reduce((a,o)=>a+o.len,0),same=ri.every(o=>!o.d&&Math.abs(o.len-ri[0].len)<1e-6),byN=!/\bL\b/.test(it.e),Ld=r3(ri.filter(o=>o.d).reduce((a,o)=>a+o.len,0));
+ return{ri,hasD,same,byN,Ld,L:tot>0?(same?r3(ri[0].len):r3(Math.max(...ri.map(o=>o.len)))):0}}
 const lenTxt=(gs,F)=>{const tx=gs.filter(o=>o.ls.length).map(o=>{const c={};o.ls.forEach(v=>c[v]=(c[v]||0)+1);return'('+Object.keys(c).map(v=>c[v]>1?c[v]+'*'+v:v).join(' + ')+')*'+o.w});return F>1?(tx.length>1?'('+tx.join('+')+')':tx[0])+'*'+F:tx.join('+')};
 const trRects=s=>s.ent.filter(t=>t.id=='TR').map(t=>{const r=res(BYID.TR,t.v),L=+r.L||0,h=(+r.W||0)/2,M=toSheet(+t.a||0,+t.x||0,+t.y||0);return[[0,-h],[L,-h],[L,h],[0,h]].map(M)});
+function subConvex(sub,cl){let a=0;cl.forEach((q,i)=>{const r=cl[(i+1)%cl.length];a+=q[0]*r[1]-r[0]*q[1]});const sg=a>0?1:-1,out=[];let rem=sub;
+ const half=(pl,A,B,k)=>{const d=p=>((B[0]-A[0])*(p[1]-A[1])-(B[1]-A[1])*(p[0]-A[0]))*sg*k,o=[];for(let j=0;j<pl.length;j++){const P=pl[j],Q=pl[(j+1)%pl.length],dp=d(P),dq=d(Q);if(dp>=0)o.push(P);if((dp>=0)!=(dq>=0)){const t=dp/(dp-dq);o.push([P[0]+(Q[0]-P[0])*t,P[1]+(Q[1]-P[1])*t])}}return o.length>=3&&areaP(o)>1e-9?o:null};
+ for(let i=0;i<cl.length&&rem;i++){const A=cl[i],B=cl[(i+1)%cl.length],o=half(rem,A,B,-1);if(o)out.push(o);rem=half(rem,A,B,1)}return out}
+function segT(poly,A,B){let t0=0,t1=1;const dx=B[0]-A[0],dy=B[1]-A[1];let ar=0;poly.forEach((q,i)=>{const r=poly[(i+1)%poly.length];ar+=q[0]*r[1]-r[0]*q[1]});const sg=ar>0?1:-1;
+ for(let i=0;i<poly.length;i++){const q=poly[i],r=poly[(i+1)%poly.length],nx=-(r[1]-q[1])*sg,ny=(r[0]-q[0])*sg,num=nx*(A[0]-q[0])+ny*(A[1]-q[1]),den=nx*dx+ny*dy;if(Math.abs(den)<1e-12){if(num<0)return null}else{const t=-num/den;if(den>0)t0=Math.max(t0,t);else t1=Math.min(t1,t)}}return t1-t0>1e-9?[t0,t1]:null}
 function clipConvex(sub,cl){let a=0;cl.forEach((q,i)=>{const r=cl[(i+1)%cl.length];a+=q[0]*r[1]-r[0]*q[1]});const sg=a>0?1:-1;let out=sub;
  for(let i=0;i<cl.length&&out.length;i++){const A=cl[i],B=cl[(i+1)%cl.length],ins=p=>((B[0]-A[0])*(p[1]-A[1])-(B[1]-A[1])*(p[0]-A[0]))*sg>=-1e-12,inp=out;out=[];
   for(let j=0;j<inp.length;j++){const P=inp[j],Q=inp[(j+1)%inp.length],ip=ins(P),iq=ins(Q);if(ip)out.push(P);if(ip!=iq){const d1=(B[0]-A[0])*(P[1]-A[1])-(B[1]-A[1])*(P[0]-A[0]),d2=(B[0]-A[0])*(Q[1]-A[1])-(B[1]-A[1])*(Q[0]-A[0]),t=d1/(d1-d2);out.push([P[0]+(Q[0]-P[0])*t,P[1]+(Q[1]-P[1])*t])}}}
@@ -389,17 +400,17 @@ function primPieces(g){const o=[];if(g.k=='pl'){const hw=Math.max((g.w||0)/2,.00
  else if(g.k=='pgx'){let n=g.nr.reduce((a,b)=>a+b,0);for(;n+2<g.p.length;n+=3)o.push(g.p.slice(n,n+3))}
  else if(g.k=='ci'){const k=14;o.push(Array.from({length:k},(_,i)=>[g.x+g.r*Math.cos(i/k*6.2832),g.y+g.r*Math.sin(i/k*6.2832)]))}return o}
 const inRect=(p,q)=>{let a=0;q.forEach((u,i)=>{const v=q[(i+1)%q.length];a+=u[0]*v[1]-v[0]*u[1]});const sg=a>0?1:-1;return q.every((u,i)=>{const v=q[(i+1)%q.length];return((v[0]-u[0])*(p[1]-u[1])-(v[1]-u[1])*(p[0]-u[0]))*sg>=-1e-9})};
-function trSplit(s,en){const it=BYID[en.id];if(!trOn(s)||!it||it.id=='TR'||it.noarea||it.pr)return null;const RC=trRects(s),G=planPrims(en).filter(g=>g.k!='nt'&&g.k!='dm'),fig=G.filter(g=>g.k=='pgx'),txs=G.filter(g=>g.k=='tx'),geo=G.filter(g=>g.k!='pgx'&&g.k!='tx'&&g.c!=C.GY);
- let aF=0,aI=0;const ins=[];geo.forEach(g=>primPieces(g).forEach(pc=>{aF+=areaP(pc);RC.forEach(rc=>{const c=clipConvex(pc,rc);if(c){aI+=areaP(c);ins.push({k:'pg',p:c,c:g.c})}})}));
+function trSplit(s,en){const it=BYID[en.id];if(!trOn(s)||!it||it.id=='TR'||it.noarea||it.pr||it.macro)return null;const RC=trRects(s),G=planPrims(en).filter(g=>g.k!='nt'&&g.k!='dm'),fig=G.filter(g=>g.k=='pgx'),txs=G.filter(g=>g.k=='tx'),geo=G.filter(g=>g.k!='pgx'&&g.k!='tx'&&g.c!=C.GY);
+ let aF=0,aI=0;const ins=[];const cut=(pc,j)=>{const c=clipConvex(pc,RC[j]);if(!c)return[];let ps=[c];for(let i=0;i<j&&ps.length;i++)ps=ps.flatMap(q=>subConvex(q,RC[i]));return ps};geo.forEach(g=>primPieces(g).forEach(pc=>{aF+=areaP(pc);RC.forEach((rc,j)=>cut(pc,j).forEach(c=>{aI+=areaP(c);ins.push({k:'pg',p:c,c:g.c})}))}));
  const figT=fig.some(g=>primPieces(g).some(pc=>RC.some(rc=>clipConvex(pc,rc)))),txIn=txs.filter(g=>RC.some(rc=>inRect([g.x,g.y],rc)));
  let ok=geo.length>0;const ln=[];geo.forEach((g,gi)=>{if(!ok)return;if(g.k=='pl'){const q=g.p,n=q.length,m=g.cl?n:n-1;for(let j=0;j<m;j++)ln.push([q[j],q[(j+1)%n],+g.w||0,gi])}
   else if(g.k=='pg'&&g.p.length==4){const q=g.p,d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),s1=d(q[0],q[1]),s2=d(q[1],q[2]),md=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];if(Math.min(s1,s2)>.61||Math.abs(d(q[0],q[2])-d(q[1],q[3]))>1e-6)ok=false;else if(s1>=s2)ln.push([md(q[0],q[3]),md(q[1],q[2]),s2,gi]);else ln.push([md(q[0],q[1]),md(q[2],q[3]),s1,gi])}else ok=false});
- let len=null;if(ok&&ln.length){const gr={};ln.forEach(([a,b,w,gi])=>{const k=r3(w),o=gr[k]||(gr[k]={w:k,full:0,m:{}});o.full+=Math.hypot(b[0]-a[0],b[1]-a[1]);let li=0;RC.forEach(rc=>{const c=clipSeg(rc,a,b);if(c)li+=Math.hypot(c[1][0]-c[0][0],c[1][1]-c[0][1])});o.m[gi]=(o.m[gi]||0)+li});len=Object.values(gr).filter(o=>o.w>0);len.forEach(o=>{o.ls=Object.values(o.m).filter(v=>v>.005).map(v=>Math.round(v*100)/100)})}
+ let len=null;if(ok&&ln.length){const gr={};ln.forEach(([a,b,w,gi])=>{const k=r3(w),o=gr[k]||(gr[k]={w:k,full:0,m:{}});o.full+=Math.hypot(b[0]-a[0],b[1]-a[1]);const iv=RC.map(rc=>segT(rc,a,b)).filter(Boolean).sort((u,v)=>u[0]-v[0]);let li=0,e0=-1;iv.forEach(v=>{if(v[1]>e0){li+=v[1]-Math.max(v[0],e0);e0=v[1]}});li*=Math.hypot(b[0]-a[0],b[1]-a[1]);o.m[gi]=(o.m[gi]||0)+li});len=Object.values(gr).filter(o=>o.w>0);len.forEach(o=>{o.ls=Object.values(o.m).filter(v=>v>.005).map(v=>Math.round(v*100)/100)})}
  return{G,geo,fig,txs,ins,figT,txIn,len,k:aF>0?Math.min(1,r3(aI/aF)):0,hasGeo:geo.length>0}}
-function entPrims(s,en,ghost){const it=BYID[en.id];if(!trOn(s)||!it||it.id=='TR'||it.noarea)return planPrims(en);if(it.pr)return planPrims(en,clipOf(s,en),ghost);
+function entPrims(s,en,ghost){const it=BYID[en.id];if(!trOn(s)||!it||it.id=='TR'||it.noarea)return planPrims(en);{const sb=subsOf(en);if(sb)return sb.flatMap(e=>entPrims(s,e,ghost))}if(it.pr)return planPrims(en,clipOf(s,en),ghost);
  const t=trSplit(s,en),P=[];if(!it.macro&&it.lin&&it.lin[0]=='Q'&&!it.p.some(q=>q.k=='t')){if(t.figT||t.k>0)return t.G;return ghost?t.G.map(g=>({...g,al:.28})):[]}if(ghost)t.G.forEach(g=>P.push({...g,al:.28}));P.push(...t.ins);if(t.figT)P.push(...t.fig);P.push(...t.txIn);return P}
-function effExpand(s,en){const it=BYID[en.id],ci=clipOf(s,en);if(ci){if(ci.L<=0)return[];if(!ci.hasD)return expand(en).map(x=>({it:x.it,r:{...x.r,L:ci.L}}));
-  const rows=typeof it.pr=='function'?it.pr(res(it,en.v)):it.pr,dr=rows.find(w=>w[3]),Lr=(dr[3][0]+dr[3][1])*10,rr=res(it,{...en.v,L:Lr,N:null}),S0=rows.reduce((a,[o,w,c,d])=>a+(d?10*d[0]:Lr)*w,0),F0=S0>0?evl(it.e,rr)/S0:1,F=[1,2,3].find(v=>Math.abs(F0-v)<=.06*v)||1;
+function effExpand(s,en){if(trOn(s)){const sb=subsOf(en);if(sb)return sb.flatMap(e=>effExpand(s,e))}const it=BYID[en.id],ci=clipOf(s,en);if(ci){if(ci.L<=0)return[];if(ci.same)return expand(en).map(x=>({it:x.it,r:{...x.r,L:ci.L}}));
+  const rows=typeof it.pr=='function'?it.pr(res(it,en.v)):it.pr,dr=rows.find(w=>w[3]),Lr=dr?(dr[3][0]+dr[3][1])*10:10,rr=res(it,{...en.v,L:Lr,N:null}),S0=rows.reduce((a,[o,w,c,d])=>a+(d?10*d[0]:Lr)*w,0),F0=S0>0?evl(it.e,rr)/S0:1,F=[1,2,3].find(v=>Math.abs(F0-v)<=.06*v)||1;
   const gr={};ci.ri.forEach(o=>{const k=r3(o.w),g=gr[k]||(gr[k]={w:k,ls:[]});if(o.len>.005)g.ls.push(o.len)});const gs=Object.values(gr),A=r3(gs.reduce((a,g)=>a+g.ls.reduce((u,v)=>u+v,0)*g.w,0)*F);if(A<=0)return[];
   return expand(en).map(x=>({it:x.it,r:{...x.r,__len:{A,txt:lenTxt(gs,F)}}}))}
  const t=trSplit(s,en);if(!t)return expand(en);const isFig=x=>(x.lin&&x.lin[0]=='Q')||x.p.some(q=>q.k=='t');
@@ -408,10 +419,10 @@ function effExpand(s,en){const it=BYID[en.id],ci=clipOf(s,en);if(ci){if(ci.L<=0)
    if(F){const A=r3(t.len.reduce((a,o)=>a+o.ls.reduce((u,v)=>u+v,0)*o.w,0)*F);if(A<=0)return null;r.__len={A,txt:lenTxt(t.len,F)};return{it:xi,r}}}
   if(xi.lin&&xi.e===xi.lin[0]+'*'+xi.lin[1]&&typeof r[xi.lin[0]]=='number')r[xi.lin[0]]=r3(r[xi.lin[0]]*t.k);else r.__k=t.k}return{it:xi,r}}).filter(Boolean)}
 const areaR=(it,r)=>r.__len?r.__len.A:evl(it.e,r)*(r.__k||1);
-function planPrims(en,ci,ghost){const it=BYID[en.id],r=res(it,en.v),x=+en.x||0,y=+en.y||0,a=+en.a||0,M=toSheet(a,x,y),rad=a*Math.PI/180,P=[];
+function planPrims(en,ci,ghost){{const sb=subsOf(en);if(sb)return sb.flatMap(e=>planPrims(e))}const it=BYID[en.id],r=res(it,en.v),x=+en.x||0,y=+en.y||0,a=+en.a||0,M=toSheet(a,x,y),rad=a*Math.PI/180,P=[];
  if(it.pr&&ci){const rows=typeof it.pr=='function'?it.pr(r):it.pr,L=+r.L||0,c0=rows[0][2];
-  rows.forEach(([off,w,col,dash])=>{if(dash)dashes([[0,off],[L,off]],dash[0],dash[1]).forEach(sg=>{if(ghost)P.push({...pl(sg.map(M),w,col),al:.28});ci.sub(sg[0][0],sg[1][0]).forEach(v=>P.push(pl([[v[0],off],[v[1],off]].map(M),w,col)))});else{if(ghost)P.push({...pl([[0,off],[L,off]].map(M),w,col),al:.28});ci.iv.forEach(v=>P.push(pl([[v[0],off],[v[1],off]].map(M),w,col)))}});
-  if(ci.L>0){const v=ci.iv[0],m=M([(v[0]+v[1])/2,0]),nx=Math.sin(rad),ny=Math.cos(rad);P.push({k:'nt',x:m[0],y:m[1],s:String(ci.byN?ci.Ld:ci.L),c:c0==C.W?C.W:c0,dx:-nx*16,dy:-ny*16})}return P}
+  rows.forEach(([off,w,col,dash],k)=>{const o=ci.ri[k];if(dash)dashes([[0,off],[L,off]],dash[0],dash[1]).forEach(sg=>{if(ghost)P.push({...pl(sg.map(M),w,col),al:.28});o.sub(sg[0][0],sg[1][0]).forEach(v=>P.push(pl([[v[0],off],[v[1],off]].map(M),w,col)))});else{if(ghost)P.push({...pl([[0,off],[L,off]].map(M),w,col),al:.28});o.m.forEach(v=>P.push(pl([[v[0],off],[v[1],off]].map(M),w,col)))}});
+  if(ci.L>0){const o=ci.ri.find(z=>z.len>0),v=o.d?o.m.map(k=>k).find(k=>o.sub(k[0],k[1]).length)||o.m[0]:o.m[0],m=M([(v[0]+v[1])/2,o.off]),nx=Math.sin(rad),ny=Math.cos(rad),ls=[...new Set(ci.ri.filter(z=>z.len>0).map(z=>r3(z.len)))];P.push({k:'nt',x:m[0],y:m[1],s:ci.same?String(ci.L):ls.join('/'),c:c0==C.W?C.W:c0,dx:-nx*16,dy:-ny*16})}return P}
  if(it.pr){const rows=typeof it.pr=='function'?it.pr(r):it.pr,L=+r.L||0,c0=rows[0][2];
   rows.forEach(([off,w,col,dash])=>{(dash?dashes([[0,off],[L,off]],dash[0],dash[1]):[[[0,off],[L,off]]]).forEach(sg=>P.push(pl(sg.map(M),w,col)))});
   if(!it.noarea){const m=M([L/2,0]),nx=Math.sin(rad),ny=Math.cos(rad);P.push({k:'nt',x:m[0],y:m[1],s:String(r3(L)),c:c0==C.W?C.W:c0,dx:-nx*16,dy:-ny*16})}return P}
@@ -472,7 +483,7 @@ function pv(){const it=cur();if(!it)return;const c=$('pv'),w=c.clientWidth||280,
 function refresh(){
  $('site').innerHTML='';S.sites.forEach((s,i)=>$('site').add(new Option(title(i),i)));$('site').value=S.cur;$('no').value=site().no;$('ad').value=site().ad;if(document.activeElement!==$('ct'))$('ct').value=site().ct!=null?site().ct:report(site()).join('\n');if(document.activeElement!==$('cfs'))$('cfs').value=site().cfs||'';
  $('ents').innerHTML='';site().ent.forEach((e,k)=>{const d=document.createElement('div');d.className='e'+(k==edit?' h':'');const t=cardText(e,site()),cz=clipOf(site(),e),tz=cz?null:trSplit(site(),e);
-  d.innerHTML='<span>'+(k+1)+'. '+BYID[e.id].n.slice(0,15)+' '+t.ar+'㎡'+(e.rem?' ['+e.rem+']':'')+(hasBone(BYID[e.id])?' <b class="wr">[骨材標線]</b>':'')+(cz?(cz.L>0?' <span class="nt">(管溝內 '+(cz.byN?cz.Ld:cz.L)+'m'+')</span>':' <span class="nt">(不在管溝內,不計)</span>'):'')+(tz&&BYID[e.id].macro?' <span class="wr">(整組在管溝模式為概算)</span>':'')+(tz?(t.ar>0?' <span class="nt">(管溝內'+(tz.hasGeo&&tz.k<1?' 部分':'')+')</span>':' <span class="nt">(不在管溝內,不計)</span>'):'')+'</span><span><a href="#" data-ed="'+k+'">編輯</a> <a href="#" data-cp="'+k+'">複製</a> <a href="#" data-k="'+k+'">✕</a></span>';$('ents').append(d)});
+  d.innerHTML='<span>'+(k+1)+'. '+BYID[e.id].n.slice(0,15)+' '+t.ar+'㎡'+(e.rem?' ['+e.rem+']':'')+(hasBone(BYID[e.id])?' <b class="wr">[骨材標線]</b>':'')+(cz?(cz.L>0?' <span class="nt">(管溝內 '+(cz.byN?cz.Ld:cz.L)+'m'+')</span>':' <span class="nt">(不在管溝內,不計)</span>'):'')+(trOn(site())&&BYID[e.id].macro?(t.ar>0?' <span class="nt">(管溝內)</span>':' <span class="nt">(不在管溝內,不計)</span>'):'')+(tz?(t.ar>0?' <span class="nt">(管溝內'+(tz.hasGeo&&tz.k<1?' 部分':'')+')</span>':' <span class="nt">(不在管溝內,不計)</span>'):'')+'</span><span><a href="#" data-ed="'+k+'">編輯</a> <a href="#" data-cp="'+k+'">複製</a> <a href="#" data-k="'+k+'">✕</a></span>';$('ents').append(d)});
  $('R').textContent=S.sites.map((s,i)=>title(i)+'\n'+calcLines(s).join('\n')).join('\n\n');
  {const st=ctStale(site());$('ctw').hidden=!st;$('trm').checked=!!site().tr}
  pv();try{localStorage.setItem('mk3',JSON.stringify(S))}catch(e){}
