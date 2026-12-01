@@ -43,12 +43,13 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 <label style="display:block;margin:4px 0"><input type="checkbox" id="gh" checked> 顯示半透明預覽圖示</label>
 <label style="display:block;margin:4px 0"><input type="checkbox" id="sb" checked> 圖面顯示比例尺(匯出也會帶出)</label>
 <button id="pvt" type="button">隱藏預覽圖</button><canvas id="pv" width="560" height="340"></canvas><div id="ar" class="nt" style="font-size:12px;color:#000"></div>
-<h4>此案明細</h4><div id="ents"></div>
+<h4>此案明細</h4><label style="display:block;margin:4px 0"><input type="checkbox" id="trm"> 管溝模式:線類標線只計算管溝範圍內</label><div id="ents"></div>
 <h4>匯出 / 存檔</h4>
 
 <div class="f"><label>CAD 文字字型</label><select id="font"><option value="mingliu">新細明體 mingliu.ttc</option><option value="msjh">微軟正黑體 msjh.ttc</option><option value="simsun">宋體 simsun.ttc</option><option value="kai">標楷體 kaiu.ttf</option></select></div>
 <label style="display:block;margin:4px 0">匯出樣式 <select id="sty"><option value="n">標準(依比例,小字)</option><option value="s">簡潔(大字,如範例)</option></select></label>
-<label style="display:block;margin:4px 0">匯出紙張與方向 <select id="ori"><option value="l">A5 橫式(高度依內容)</option><option value="p">A5 直式(整頁)</option><option value="l4">A4 橫式(高度依內容)</option><option value="p4">A4 直式(整頁)</option></select></label>
+<label style="display:block;margin:4px 0">匯出紙張與方向 <select id="ori"><option value="l">A5 橫式(高度依內容)</option><option value="p">A5 直式(整頁)</option><option value="lf">A5 橫式(整頁)</option><option value="l4">A4 橫式(高度依內容)</option><option value="l4f">A4 橫式(整頁)</option><option value="p4">A4 直式(整頁)</option></select></label>
+<label style="display:block;margin:4px 0"><input type="checkbox" id="dxr" checked> DXF 以實際尺寸輸出(1 單位 = 1 公尺)</label>
 <button id="prv" type="button" style="font-weight:bold">👁 成果預覽</button><button id="dxf">匯出 DXF(CAD)</button><button id="pdf">匯出 PDF(列印→另存PDF)</button>
 <button id="tg">顯示/隱藏右側計算式</button><button id="mt" type="button">隱藏中間圖面</button><button id="sv">儲存專案(JSON)</button><button id="ld">開啟專案</button><input type="file" id="fi" accept=".json" hidden>
 </div>
@@ -76,7 +77,8 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 <li>「註記」和「參考線」只畫在圖上,不算面積,可用來標路名、道路邊界或管溝範圍。</li>
 <li>標字可以取消勾選不需要的字,例如「禁行機車」只補其中兩字。</li></ul>
 <h3>四、管挖復舊的填法</h3>
-<ul><li><b>線類</b>:長度填挖損的那一段,預設 1 公尺(常見管溝寬)。</li>
+<ul><li><b>管溝模式(自動裁切)</b>:先照現況把整條標線畫出來,再加入「管溝 管溝範圍」(填管溝長、寬,拖曳和旋轉到實際位置)。勾選「此案明細」上方的「管溝模式」後,線類標線只有落在管溝內的那一段會上色並計算,其餘變成灰色、不計面積。虛線以被管溝碰到的整段計算。圖形、標字、枕木紋、停車格等不會自動裁切,照整個計算。</li>
+<li><b>線類(不用管溝模式時)</b>:長度直接填挖損的那一段,預設 1 公尺(常見管溝寬)。</li>
 <li><b>虛線類</b>:以整段計算,預設 1 公尺會算 1 段;只補一小段請改用實線項目或 11-2。</li>
 <li><b>枕木紋</b>:條紋長填挖到的長度,條數填被挖到的條數。</li>
 <li><b>網狀線</b>:全幅重畫用 13;只補一部分用 13-1(填外線長度)和 13-2(填內線區塊的寬、長)。</li>
@@ -90,14 +92,15 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 <ul><li>計算式會自動產生,也可以直接在文字框修改,並調整文字大小(案號地址一起縮放)。</li>
 <li>手動改過之後不再自動更新。之後標線有變動,文字框下方會出現提醒;按「還原自動產生」重算,或確認無誤後保留手動文字。</li></ul>
 <h3>七、匯出</h3>
-<ul><li><b>匯出 DXF</b>:用 AutoCAD 開啟後另存 DWG。可選 CAD 文字字型。圖形單位不是實際公尺,量距離請看圖上比例尺。</li>
+<ul><li><b>匯出 DXF</b>:用 AutoCAD 開啟後另存 DWG。可選 CAD 文字字型。預設以實際尺寸輸出:1 個單位等於 1 公尺,座標和工具裡的 X、Y 相同,可直接量距離或套到平面圖上;圖框和文字會跟著等比例縮放。取消勾選則維持版面尺寸。</li>
 <li><b>匯出 PDF</b>:會開啟列印視窗,印表機選「另存為 PDF」。紙張依「匯出紙張與方向」的選擇,高度依內容。</li>
 <li><b>成果預覽</b>:直接在畫面上看匯出後的樣子,手機也能用;可放大、下載成圖片(手機上也可長按圖片儲存或分享)。</li>
-<li>匯出樣式有「標準」和「簡潔(大字)」;紙張可選 A5 或 A4,橫式或直式。</li>
+<li>匯出樣式有「標準」和「簡潔(大字)」;紙張可選 A5 或 A4,橫式或直式;橫式有「高度依內容」和「整頁」兩種,直式為整頁。</li>
 <li>圖面右下角有比例尺,會自動避開標線,可在左側取消勾選。</li>
 <li>手機上列印和下載的方式依瀏覽器而定;正式出圖建議用電腦。</li></ul>
 <h3>八、設定(⚙)</h3>
-<ul><li>可修改每個項目的名稱、規格說明、面積公式或係數、參數預設值,也可隱藏不用的項目。</li>
+<ul><li>可修改每個項目的名稱、顯示編號、規格說明、面積公式或係數、參數預設值,也可隱藏不用的項目。</li>
+<li>選取項目後按「上移、下移、最前、最後」可調整清單順序。</li>
 <li>可新增自訂項目:實線、虛線、固定圖形、矩形、標字。</li>
 <li>修改後按「儲存並套用」。建議按「匯出設定」備份,換裝置時用「匯入設定」帶過去。</li></ul>
 <h3>九、存檔與備份</h3>
@@ -289,9 +292,10 @@ const MC=[
 MC.forEach(m=>{m.macro=1;m.c={M14:'14組',M16:'16組',M5a:'5組',M20a:'20a組',M20d:'20d組',M31:'31組'}[m.id]||'★';IT.push(m)});
 const BNC={w:['白色',C.W],y:['黃色',C.Y],r:['紅色',C.R],b:['藍色',C.B],g:['綠色',C.G],p:['粉紅色',C.P]};
 add({id:'BN',c:'11-2',n:'直線標線(顏色可選)',rule:'依設計/派工',sp:'骨材標線實線;顏色、線寬可選;面積=長度×線寬',p:[pL('長度 L(m)',1),P_('w','線寬(m)',.1),P_('col','顏色','w',{t:'sel',o:Object.keys(BNC).map(k=>[k,BNC[k][0]])})],e:'L*w',f:'A=L×線寬',pr:r=>[[0,+r.w||.1,(BNC[r.col]||BNC.w)[1]]],gen:p=>lineSet({L:p.L},[[0,+p.w||.1,(BNC[p.col]||BNC.w)[1]]])});
+add({id:'TR',c:'管溝',n:'管溝範圍(不計面積)',sp:'標示管溝開挖範圍;開啟「管溝模式」後,線類標線只計算落在管溝內的長度',noarea:1,p:[pL('管溝長 L(m)',5),P_('W','管溝寬 W(m)',1)],e:'0',f:'',gen:p=>{const L=+p.L||0,h=(+p.W||0)/2,q=[[0,-h],[L,-h],[L,h],[0,h],[0,-h]],P=[];dashes(q,.3,.2).forEach(g=>P.push(pl(g,.04,C.BR)));P.push(dm([0,-h],[L,-h],'L='+fmm(L),1,14),dm([L,-h],[L,h],'W='+fmm(2*h),1,14));return P}});
 add({id:'TXT',c:'註記',n:'路名/文字註記(不計面積)',sp:'自訂路名/文字(可選顏色、字高、直排),僅標示於竣工圖',noarea:1,p:[P_('t','文字','中正路',{t:'txt'}),P_('h','字高(m)',1.5),P_('v','排列','h',{t:'sel',o:[['h','橫排'],['v','直排']]}),P_('col','顏色','b',{t:'sel',o:[['b','藍色'],['w','白/黑色'],['r','紅色'],['y','黃色']]})],e:'0',f:'',gen:p=>{const t=String(p.t||''),h=+p.h||1.5,c={b:C.B,w:C.W,r:C.R,y:C.Y}[p.col]||C.B;return[...t].map((ch,i)=>p.v=='v'?tx(0,(i+.5)*h*1.1,h,ch,c,h):tx((i+.5)*h*1.05,0,h,ch,c,h))}});
 add({id:'REF',c:'參考',n:'參考線(道路邊界/中心線,不計面積)',sp:'灰色參考線,僅標示於竣工圖',noarea:1,p:[pL('長度(m)',20),P_('st','線型','d',{t:'sel',o:[['d','虛線'],['s','實線']]})],e:'0',f:'',gen:p=>lineSet(p,[[0,.05,C.GY]])});
-const CFGK='mkcfg';let CFG={over:{},custom:[]};try{const j=JSON.parse(localStorage.getItem(CFGK)||'null');if(j&&typeof j=='object')CFG={over:j.over||{},custom:Array.isArray(j.custom)?j.custom:[]}}catch(e){}
+const CFGK='mkcfg';let CFG={over:{},custom:[]};try{const j=JSON.parse(localStorage.getItem(CFGK)||'null');if(j&&typeof j=='object')CFG={over:j.over||{},custom:Array.isArray(j.custom)?j.custom:[],order:Array.isArray(j.order)?j.order:null}}catch(e){}
 const CCOL={w:C.W,y:C.Y,r:C.R,g:C.G,b:C.B},CCOLN={w:'白色',y:'黃色',r:'紅色',g:'綠色',b:'藍色'};
 const CTYPES={solid:'實線(長度×線寬)',dash:'虛線(總長、段長、間距)',fixed:'固定圖形(每處面積)',rect:'矩形(長×寬×數量)',text:'標字(字數×單字面積)'};
 function addCustom(d){const id=String(d.id),c=d.c||id,n=d.n||id,rule=d.rule||'',sp=d.sp||'自訂項目',col=CCOL[d.col]||C.W,w=+d.w||.1,n0=IT.length;
@@ -305,6 +309,7 @@ function addCustom(d){const id=String(d.id),c=d.c||id,n=d.n||id,rule=d.rule||'',
  if(d.e&&String(d.e).trim()){const it=IT[IT.length-1];window.__ce=window.__ce||[];window.__ce.push([it,String(d.e).trim()])}}
 CFG.custom.forEach(d=>{try{if(d&&d.id&&!IT.some(x=>x.id==d.id))addCustom(d)}catch(e){}});
 (()=>{const mvI=(id,after)=>{const i=IT.findIndex(x=>x.id==id);if(i<0)return;const[x]=IT.splice(i,1);IT.splice(IT.findIndex(y=>y.id==after)+1,0,x)};mvI('ARC_w','3');mvI('ARC_y','10');mvI('ARC_r','11');mvI('BN','ARC_r');mvI('M5a','5c');mvI('M14','14d');mvI('M16','16c');mvI('M20a','20b');mvI('M20d','20e');mvI('M31','31c')})();
+if(CFG.order){const pos=new Map(CFG.order.map((id,i)=>[String(id),i]));let last=-1,k=0;IT.forEach(x=>{if(pos.has(x.id)){last=pos.get(x.id);k=0;x._o=last}else x._o=last+(++k)*1e-4});IT.sort((a,b)=>a._o-b._o)}
 const BYID={};IT.forEach((x,i)=>{BYID[x.id]=x;x.i=i});
 const BONE_DEF=new Set(['5b','20a_b','20d_p','BN']);IT.forEach(x=>{if(BONE_DEF.has(x.id))x.bone=1});
 // ===== 計算 =====
@@ -315,7 +320,7 @@ const areaOf=(it,r)=>r3(evl(it.e,r));
 const subst=(e,r)=>e.replace(/[A-Za-z]+/g,m=>m in r?(typeof r[m]=='number'?r3(r[m]):r[m]):m).replace(/\*\*2/g,'²').replace(/\*\*/g,'^');
 const hasBone=it=>!!it.bone||(it.macro&&it.parts&&(()=>{try{return it.parts(res(it,{})).some(([id])=>BYID[id]&&BYID[id].bone)}catch(e){return false}})());
 function expand(en){const it=BYID[en.id],r=res(it,en.v);if(!it.macro)return[{it,r}];return it.parts(r).map(([id,v])=>({it:BYID[id],r:res(BYID[id],v)}))}
-function report(s){const g={},o=[],tot=[],bn=[],bo=[];s.ent.forEach(en=>expand(en).filter(x=>!x.it.noarea).forEach(x=>{const k=x.it.id+(x.it.id=='BN'?'|'+x.r.col:'');(g[k]=g[k]||{it:x.it,l:[]}).l.push(x.r)}));
+function report(s){const g={},o=[],tot=[],bn=[],bo=[];s.ent.forEach(en=>effExpand(s,en).filter(x=>!x.it.noarea).forEach(x=>{const k=x.it.id+(x.it.id=='BN'?'|'+x.r.col:'');(g[k]=g[k]||{it:x.it,l:[]}).l.push(x.r)}));
  Object.keys(g).sort((a,b)=>IT.indexOf(g[a].it)-IT.indexOf(g[b].it)||(a<b?-1:1)).forEach(id=>{const{it,l}=g[id],ar=r3(l.reduce((a,r)=>a+evl(it.e,r),0)),nm=(it.id=='BN'?'直線標線('+(BNC[l[0].col]||BNC.w)[0]+')':it.n.replace(/[★]/g,''))+(it.bone?'(骨材標線計價)':'');
   const ln=it.lin?nm+':('+l.map(r=>r3(r[it.lin[0]])).join(' + ')+')*'+it.lin[1]+'='+ar+'㎡':nm+':'+l.map(r=>'('+subst(it.e,r)+')').join('+')+'='+ar+'㎡';
   if(it.bone){bn.push(ar);bo.push(ln)}else{tot.push(ar);o.push(ln)}});
@@ -327,13 +332,13 @@ function bbox(P){let a=1e9,b=1e9,c=-1e9,d=-1e9;const u=(x,y)=>{a=Math.min(a,x);c
  return a>c?[0,0,1,1]:[a,b,c,d]}
 function fitT(P,x,y,w,h,mg,mw0,mh0,cap){const[a,b,c,d]=bbox(P),bw=Math.max(c-a,mw0||.5),bh=Math.max(d-b,mh0||.5),s=Math.min(cap||(mw0?60:150),(w-2*mg)/bw,(h-2*mg)/bh),cx=(a+c)/2,cy=(b+d)/2,X=x+w/2,Y=y+h/2;
  return{s,bh,T:q=>[X+(q[0]-cx)*s,Y+(q[1]-cy)*s],inv:p=>[(p[0]-X)/s+cx,(p[1]-Y)/s+cy]}}
-function draw(P,R,f,pr){const{s,T}=f,mw=1.3;
+function draw(P,R,f,pr){const{s,T}=f,mw=R.real?0:1.3;
  P.forEach(g=>{const col=g.c;R.al&&R.al(g.al||1);
   if(g.k=='pl')R.pl(g.p.map(T),Math.max((g.w||0)*s,mw),col,g.cl);
   else if(g.k=='pg')R.pg(g.p.map(T),col);
   else if(g.k=='pgx'){const q=g.p.map(T);let n=0;const rs=g.nr.map(l=>{const r=q.slice(n,n+l);n+=l;return r});if(R.pgx)R.pgx(rs,col);else for(;n+2<q.length;n+=3)R.pg(q.slice(n,n+3),col)}
-  else if(g.k=='ci'){const q=T([g.x,g.y]),r=Math.max(g.r*s,1),n=14;R.pg(Array.from({length:n},(_,i)=>[q[0]+r*Math.cos(i/n*6.2832),q[1]+r*Math.sin(i/n*6.2832)]),col)}
-  else if(g.k=='tx'){const q=T([g.x,g.y]);R.tx(q[0],q[1],Math.max(g.h*s,5),g.s,col,g.cw/g.h,g.rot)}
+  else if(g.k=='ci'){const q=T([g.x,g.y]),r=Math.max(g.r*s,R.real?0:1),n=14;R.pg(Array.from({length:n},(_,i)=>[q[0]+r*Math.cos(i/n*6.2832),q[1]+r*Math.sin(i/n*6.2832)]),col)}
+  else if(g.k=='tx'){const q=T([g.x,g.y]);R.tx(q[0],q[1],Math.max(g.h*s,R.real?0:5),g.s,col,g.cw/g.h,g.rot)}
   else if(g.k=='nt'){if(g.s){const q=T([g.x,g.y]);R.tx(q[0]+(g.dx||0),q[1]+(g.dy||0),f.lh||11,g.s,col,1,0,1)}}
   else if(g.k=='dm'){const A=T(g.a),B=T(g.b),dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy);if(l<2)return;const ux=dx/l,uy=dy/l,nx=uy*g.side,ny=-ux*g.side,o=g.off,e=4;
    const A2=[A[0]+nx*o,A[1]+ny*o],B2=[B[0]+nx*o,B[1]+ny*o];
@@ -360,11 +365,22 @@ Object.keys(CFG.over).forEach(id=>{const x=BYID[id],o=CFG.over[id];if(!x||x.cust
 
 const MG=34;
 function cardPrims(en){const it=BYID[en.id],r=res(it,en.v);let P=[];try{P=it.gen(r)}catch(e){P=[nt(0,0,'圖示錯誤')]}return P}
-function cardText(en){const it=BYID[en.id],r=res(it,en.v);let ar;try{ar=expand(en).reduce((a,x)=>a+evl(x.it.e,x.r),0)}catch(e){ar=NaN}
+function cardText(en,s){const it=BYID[en.id],r=res(it,en.v);let ar;try{ar=(s?effExpand(s,en):expand(en)).reduce((a,x)=>a+evl(x.it.e,x.r),0)}catch(e){ar=NaN}
  const f=it.macro?'(組合,各項合計)':'('+subst(it.e,r)+')';return{ar:r3(ar),f:'A='+f.slice(0,60)+' = '+r3(ar)+'㎡'+(!it.macro&&it.lin&&it.lin[0]=='Q'&&r.Q>1?'  (×'+r.Q+'處)':'')}}
 // ===== 竣工圖(平面佈置) =====
 const toSheet=(a,x,y)=>{const r=a*Math.PI/180,c=Math.cos(r),sn=Math.sin(r);return q=>[x+q[0]*c+q[1]*sn,-y-q[0]*sn+q[1]*c]};
-function planPrims(en){const it=BYID[en.id],r=res(it,en.v),x=+en.x||0,y=+en.y||0,a=+en.a||0,M=toSheet(a,x,y),rad=a*Math.PI/180,P=[];
+const trOn=s=>!!(s&&s.tr&&s.ent.some(e=>e.id=='TR'));
+function clipOf(s,en){const it=BYID[en.id];if(!trOn(s)||!it||!it.pr||it.noarea||it.macro)return null;const r=res(it,en.v),L=+r.L||0,M=toSheet(+en.a||0,+en.x||0,+en.y||0),A=M([0,0]),B=M([L,0]);let iv=[];
+ s.ent.forEach(t=>{if(t.id!='TR')return;const tr=res(BYID.TR,t.v),tl=+tr.L||0,th=(+tr.W||0)/2,ra=(+t.a||0)*Math.PI/180,c=Math.cos(ra),sn=Math.sin(ra),loc=q=>{const dx=q[0]-(+t.x||0),dy=q[1]+(+t.y||0);return[dx*c-dy*sn,dx*sn+dy*c]},a=loc(A),b=loc(B),d=[b[0]-a[0],b[1]-a[1]];let t0=0,t1=1,ok=true;
+  [[-d[0],a[0]],[d[0],tl-a[0]],[-d[1],a[1]+th],[d[1],th-a[1]]].forEach(([pp,qq])=>{if(Math.abs(pp)<1e-12){if(qq<0)ok=false}else{const u=qq/pp;if(pp<0)t0=Math.max(t0,u);else t1=Math.min(t1,u)}});if(ok&&t1-t0>1e-6)iv.push([t0*L,t1*L])});
+ iv.sort((u,v)=>u[0]-v[0]);const m=[];iv.forEach(v=>{if(m.length&&v[0]<=m[m.length-1][1]+1e-9)m[m.length-1][1]=Math.max(m[m.length-1][1],v[1]);else m.push([v[0],v[1]])});
+ const rows=typeof it.pr=='function'?it.pr(r):it.pr,dr=rows.find(w=>w[3]),inI=(u,v)=>m.some(k=>Math.min(v,k[1])-Math.max(u,k[0])>.01);let N=0;if(dr){const pit=dr[3][0]+dr[3][1];for(let k=0;k*pit<L-1e-9;k++)if(inI(k*pit,Math.min(L,k*pit+dr[3][0])))N++}
+ const byN=!/\bL\b/.test(it.e),Lc=r3(m.reduce((u,v)=>u+v[1]-v[0],0));return{iv:m,L:byN&&!N?0:Lc,N,inI,byN}}
+function effExpand(s,en){const ci=clipOf(s,en);if(!ci)return expand(en);if(ci.L<=0)return[];return expand(en).map(x=>{const r={...x.r,L:ci.L};if('N' in r)r.N=ci.N;return{it:x.it,r}}).filter(x=>!('N' in x.r&&!/L/.test(x.it.e)&&x.r.N<=0))}
+function planPrims(en,ci){const it=BYID[en.id],r=res(it,en.v),x=+en.x||0,y=+en.y||0,a=+en.a||0,M=toSheet(a,x,y),rad=a*Math.PI/180,P=[];
+ if(it.pr&&ci){const rows=typeof it.pr=='function'?it.pr(r):it.pr,L=+r.L||0,c0=rows[0][2];
+  rows.forEach(([off,w,col,dash])=>{if(dash)dashes([[0,off],[L,off]],dash[0],dash[1]).forEach(sg=>P.push(pl(sg.map(M),w,ci.inI(sg[0][0],sg[1][0])?col:C.GY)));else{P.push(pl([[0,off],[L,off]].map(M),w,C.GY));ci.iv.forEach(v=>P.push(pl([[v[0],off],[v[1],off]].map(M),w,col)))}});
+  if(ci.L>0){const v=ci.iv[0],m=M([(v[0]+v[1])/2,0]),nx=Math.sin(rad),ny=Math.cos(rad);P.push({k:'nt',x:m[0],y:m[1],s:ci.byN?ci.N+'段':String(ci.L),c:c0==C.W?C.W:c0,dx:-nx*16,dy:-ny*16})}return P}
  if(it.pr){const rows=typeof it.pr=='function'?it.pr(r):it.pr,L=+r.L||0,c0=rows[0][2];
   rows.forEach(([off,w,col,dash])=>{(dash?dashes([[0,off],[L,off]],dash[0],dash[1]):[[[0,off],[L,off]]]).forEach(sg=>P.push(pl(sg.map(M),w,col)))});
   if(!it.noarea){const m=M([L/2,0]),nx=Math.sin(rad),ny=Math.cos(rad);P.push({k:'nt',x:m[0],y:m[1],s:String(r3(L)),c:c0==C.W?C.W:c0,dx:-nx*16,dy:-ny*16})}return P}
@@ -380,7 +396,7 @@ function drawCase(R,s,x,y,w,h,pr,fs0,idx,draft,hiEdit,fixed,opt){opt=opt||{};con
  R.box(x,y,w,h,false);R.tx(x+8,y+fs*1.4,fs*1.2,(s.no||'')+(s.no&&s.ad?'  ':'')+(s.ad||''),C.W,1,0,0,'l');
  const lines=[];calcLines(s).forEach(l=>wrap(l,w-16,fs*.95).forEach(t=>lines.push(t)));
  const rh=lines.length*fs*1.35+10,top=y+fs*2.4,P=[];
- s.ent.forEach((e,i)=>{if(i!=hiEdit)P.push(...planPrims(e))});if(draft)P.push(...planPrims(draft).map(q=>({...q,al:.5})));
+ s.ent.forEach((e,i)=>{if(i!=hiEdit)P.push(...planPrims(e,clipOf(s,e)))});if(draft)P.push(...planPrims(draft,clipOf(s,draft)).map(q=>({...q,al:.5})));
  let rgH=Math.max(40,h-(top-y)-rh-4);if(opt.maxH)rgH=Math.min(rgH,opt.maxH);let f=fixed?{...fixed}:fitT(P,x+4,top,w-8,rgH,14,16,8,opt.cap),ty=y+h-rh;
  if(opt.compact&&!fixed){const used=Math.min(rgH,f.bh*f.s+28);f=fitT(P,x+4,top,w-8,used,14,16,8,opt.cap);ty=top+used+fs*1.2}
  if(opt.vw&&!fixed)f=adjView(f,opt.vw,x+w/2,top+rgH/2);
@@ -424,16 +440,16 @@ function pv(){const it=cur();if(!it)return;const c=$('pv'),w=c.clientWidth||280,
  const en={id:it.id,v:formVals()},P=cardPrims(en);draw(P,CR(x,false),fitT(P,0,0,w,h-4,MG),false);const t=cardText(en);$('ar').textContent='面積:'+(isNaN(t.ar)?'—':t.ar+' ㎡')+'   '+t.f.slice(0,80);sheet()}
 function refresh(){
  $('site').innerHTML='';S.sites.forEach((s,i)=>$('site').add(new Option(title(i),i)));$('site').value=S.cur;$('no').value=site().no;$('ad').value=site().ad;if(document.activeElement!==$('ct'))$('ct').value=site().ct!=null?site().ct:report(site()).join('\n');if(document.activeElement!==$('cfs'))$('cfs').value=site().cfs||'';
- $('ents').innerHTML='';site().ent.forEach((e,k)=>{const d=document.createElement('div');d.className='e'+(k==edit?' h':'');const t=cardText(e);
-  d.innerHTML='<span>'+(k+1)+'. '+BYID[e.id].n.slice(0,15)+' '+t.ar+'㎡'+(e.rem?' ['+e.rem+']':'')+(hasBone(BYID[e.id])?' <b class="wr">[骨材標線]</b>':'')+'</span><span><a href="#" data-ed="'+k+'">編輯</a> <a href="#" data-cp="'+k+'">複製</a> <a href="#" data-k="'+k+'">✕</a></span>';$('ents').append(d)});
+ $('ents').innerHTML='';site().ent.forEach((e,k)=>{const d=document.createElement('div');d.className='e'+(k==edit?' h':'');const t=cardText(e,site()),cz=clipOf(site(),e);
+  d.innerHTML='<span>'+(k+1)+'. '+BYID[e.id].n.slice(0,15)+' '+t.ar+'㎡'+(e.rem?' ['+e.rem+']':'')+(hasBone(BYID[e.id])?' <b class="wr">[骨材標線]</b>':'')+(cz?(cz.L>0?' <span class="nt">(管溝內 '+(cz.byN?cz.N+'段':cz.L+'m')+')</span>':' <span class="nt">(不在管溝內,不計)</span>'):'')+'</span><span><a href="#" data-ed="'+k+'">編輯</a> <a href="#" data-cp="'+k+'">複製</a> <a href="#" data-k="'+k+'">✕</a></span>';$('ents').append(d)});
  $('R').textContent=S.sites.map((s,i)=>title(i)+'\n'+calcLines(s).join('\n')).join('\n\n');
- {const st=ctStale(site());$('ctw').hidden=!st}
+ {const st=ctStale(site());$('ctw').hidden=!st;$('trm').checked=!!site().tr}
  pv();try{localStorage.setItem('mk3',JSON.stringify(S))}catch(e){}
  {const j=JSON.stringify(S.sites),now=Date.now();if(!HS.length){HS=[j];HI=0}else if(j!==HS[HI]){if(now-HT<700&&HI>0&&HC&&JSON.stringify(JSON.parse(HS[HI])[0].ent)===JSON.stringify(S.sites[0].ent))HS[HI]=j;else{HS=HS.slice(0,HI+1);HS.push(j);if(HS.length>80)HS.shift();HI=HS.length-1}HC=true;HT=now}$('undo').disabled=HI<=0;$('redo').disabled=HI>=HS.length-1}}
 let HS=[],HI=0,HT=0,HC=false;
 function hist(d){const k=HI+d;if(k<0||k>=HS.length)return;HI=k;HC=false;S.sites=JSON.parse(HS[HI]);S.cur=0;stopEdit();buildForm();$('rem').value='';defPos();refresh()}
 const ctStale=s=>s.ct!=null&&s.ctb!=null&&report(s).join('\n')!==s.ctb;
-let RH=null,ROT=false;const aoff=()=>{const it=cur();return !it||it.pr||it.id=='TXT'||it.id=='REF'||/^ARC_/.test(it.id)||(it.lin&&it.lin[0]=='L')?0:90},n360=a=>((a%360)+360)%360;let hits=[],drag=null,fixed=null,VW={dx:0,dy:0,z:1};let VC=[0,0];const adjView=(f,v,cx,cy)=>{VC=[cx,cy];const z=v.z,dx=v.dx,dy=v.dy;return{...f,s:f.s*z,T:q=>{const a=f.T(q);return[cx+(a[0]-cx)*z+dx,cy+(a[1]-cy)*z+dy]},inv:p=>f.inv([cx+(p[0]-dx-cx)/z,cy+(p[1]-dy-cy)/z])}};const r1=v=>Math.round(v*10)/10;
+let RH=null,ROT=false;const aoff=()=>{const it=cur();return !it||it.pr||it.id=='TXT'||it.id=='REF'||it.id=='TR'||/^ARC_/.test(it.id)||(it.lin&&it.lin[0]=='L')?0:90},n360=a=>((a%360)+360)%360;let hits=[],drag=null,fixed=null,VW={dx:0,dy:0,z:1};let VC=[0,0];const adjView=(f,v,cx,cy)=>{VC=[cx,cy];const z=v.z,dx=v.dx,dy=v.dy;return{...f,s:f.s*z,T:q=>{const a=f.T(q);return[cx+(a[0]-cx)*z+dx,cy+(a[1]-cy)*z+dy]},inv:p=>f.inv([cx+(p[0]-dx-cx)/z,cy+(p[1]-dy-cy)/z])}};const r1=v=>Math.round(v*10)/10;
 function sheet(){const cv=$('cv'),M=$('M'),W=M.clientWidth,H=M.clientHeight,dpr=window.devicePixelRatio||1;if(!W||!H||!cur())return;
  cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#222';c.fillRect(0,0,W,H);
  view=drawCase(CR(c,false),site(),0,0,W,H,false,13,S.cur,$('gh').checked?draftEn():null,edit,fixed,{vw:VW});
@@ -457,11 +473,12 @@ $('ents').onclick=e=>{const t=e.target.dataset;e.preventDefault();
 function startEdit(k){const en=site().ent[k];edit=k;$('q').value='';fillItems();$('item').value=BYID[en.id].i;buildForm(en.v);$('rem').value=en.rem||'';$('px').value=en.x||0;$('py').value=en.y||0;$('pa').value=en.a||0;$('add').textContent='✔ 更新此圖';$('cancel').hidden=false;$('del').hidden=false;refresh()}
 function stopEdit(){edit=-1;$('add').textContent='＋加入此案件';$('cancel').hidden=true;$('del').hidden=true}
 $('cancel').onclick=()=>{stopEdit();buildForm();$('rem').value='';defPos();refresh()};
-$('add').onclick=()=>{const it=cur();if(!it)return;const en=draftEn();if(edit>=0)site().ent[edit]=en;else site().ent.push(en);stopEdit();$('rem').value='';defPos();refresh()};
+$('add').onclick=()=>{const it=cur();if(!it)return;const en=draftEn();if(it.id=='TR'&&site().tr==null)site().tr=true;if(edit>=0)site().ent[edit]=en;else site().ent.push(en);stopEdit();$('rem').value='';defPos();refresh()};
 $('item').onchange=()=>{if(edit>=0)stopEdit();buildForm();pv()};$('q').oninput=()=>{fillItems();buildForm();pv()};
 $('site').onchange=()=>{S.cur=+$('site').value;stopEdit();defPos();refresh()};
 $('ct').oninput=()=>{const s=site();if(s.ct==null||s.ctb==null)s.ctb=report(s).join('\n');s.ct=$('ct').value;refresh()};$('ctk').onclick=()=>{site().ctb=report(site()).join('\n');refresh()};$('undo').onclick=()=>hist(-1);$('redo').onclick=()=>hist(1);
 addEventListener('keydown',e=>{const t=e.target,inF=t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));if((e.ctrlKey||e.metaKey)&&!inF){const k=e.key.toLowerCase();if(k=='z'&&!e.shiftKey){e.preventDefault();hist(-1)}else if(k=='y'||(k=='z'&&e.shiftKey)){e.preventDefault();hist(1)}}else if((e.key=='Delete'||e.key=='Backspace')&&!inF&&edit>=0){e.preventDefault();$('del').click()}});
+$('trm').onchange=()=>{site().tr=$('trm').checked;refresh()};
 $('del').onclick=()=>{if(edit<0)return;site().ent.splice(edit,1);stopEdit();buildForm();$('rem').value='';defPos();refresh()};$('cfs').oninput=()=>{const v=+$('cfs').value;site().cfs=v>0?v:0;refresh()};$('ctr').onclick=()=>{delete site().ct;delete site().ctb;$('ct').blur();refresh()};
 $('no').oninput=()=>{site().no=$('no').value;refresh()};$('ad').oninput=()=>{site().ad=$('ad').value;refresh()};
 $('addSite').onclick=()=>{S.sites.push(S0());S.cur=S.sites.length-1;stopEdit();defPos();refresh()};
@@ -472,9 +489,9 @@ function dl(n,t,ty){const a=document.createElement('a');a.href=URL.createObjectU
 $('sv').onclick=()=>dl('標線專案.json',JSON.stringify(S),'application/json');
 $('ld').onclick=()=>$('fi').click();$('fi').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>{S=JSON.parse(t);S.sites=[S.sites[0]||S0()];S.cur=0;stopEdit();defPos();refresh()})};
 // ===== 分頁(PDF / DXF 共用) =====
-let PW=840;const ori=()=>$('ori').value[0]=='p',a4=()=>$('ori').value.slice(-1)=='4',sim=()=>$('sty').value=='s',pw=()=>sim()?(ori()?(a4()?680:482):(a4()?960:680)):a4()?(ori()?840:1188):(ori()?595:840),pk=()=>a4()?1.414:1,gopt=()=>ori()?(sim()?{cap:40*pk(),compact:false,lh:12}:{cap:30*pk(),compact:false}):sim()?{cap:40*pk(),compact:true,maxH:200*pk(),lh:12}:{cap:14*pk(),compact:true};
+let PW=840;const ori=()=>$('ori').value[0]=='p',a4=()=>$('ori').value.includes('4'),full=()=>ori()||$('ori').value.slice(-1)=='f',sim=()=>$('sty').value=='s',pw=()=>sim()?(ori()?(a4()?680:482):(a4()?960:680)):a4()?(ori()?840:1188):(ori()?595:840),pk=()=>a4()?1.414:1,gopt=()=>full()?(sim()?{cap:40*pk(),compact:false,lh:12}:{cap:30*pk(),compact:false}):sim()?{cap:40*pk(),compact:true,maxH:200*pk(),lh:12}:{cap:14*pk(),compact:true};
 const NOP=new Proxy({},{get:()=>()=>0});
-function pageH(s){const w=pw(),L=layoutInfo(),f=drawCase(NOP,s,0,0,w-28,5000,false,L.fs,0,null,-1,null,{...gopt(),compact:true}),h=Math.ceil(f.endY+28);return ori()?Math.max(h,Math.round(w*1.414)):h}
+function pageH(s){const w=pw(),L=layoutInfo(),f=drawCase(NOP,s,0,0,w-28,5000,false,L.fs,0,null,-1,null,{...gopt(),compact:true}),h=Math.ceil(f.endY+28);return full()?Math.max(h,Math.round(ori()?w*1.414:w/1.414)):h}
 function layoutInfo(){return{per:1,cols:1,rows:1,fs:sim()?20:11}}
 function drawPage(R,list,ox,pr,start){PW=pw();const L=layoutInfo(),M=14,PH=pageH(list[0]),cw=PW-2*M,ch=PH-2*M;R.box(ox,0,PW,PH);
  list.forEach((s,i)=>drawCase(R,s,ox+M+(i%L.cols)*cw,M+Math.floor(i/L.cols)*ch,cw,ch,pr,L.fs,start+i,null,-1,null,gopt()))}
@@ -518,13 +535,14 @@ function dxf(){const U=s=>String(s).replace(/[^\x00-\x7f]/g,c=>'\\U+'+c.charCode
  pg(p,col){const l=LY[col]||'WHITE';tri(p).forEach(t=>{g(0,'SOLID');H();g(8,l);g(100,'AcDbTrace');[0,1,2,2].forEach((k,i)=>{g(10+i,t[k][0]);g(20+i,-t[k][1]);g(30+i,0);bx(t[k][0],-t[k][1])})})},
  tx(x,y,h,s,col,wf,rot,small,al){const l=col==C.W&&al=='l'?'CALC':(LY[col]||'WHITE');g(0,'TEXT');H();g(8,l);g(100,'AcDbText');g(10,x);g(20,-y);g(30,0);g(40,h*.9);g(1,U(s));if(rot)g(50,-rot*180/Math.PI);if(wf&&wf!=1)g(41,wf);g(7,'Standard');g(72,al=='l'?0:1);g(11,x);g(21,-y);g(31,0);g(100,'AcDbText');g(73,2);bx(x,-y)},
  box(x,y,w,h){const p=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];g(0,'LWPOLYLINE');H();g(8,'FRAME');g(100,'AcDbPolyline');g(90,4);g(70,1);p.forEach(q=>{g(10,q[0]);g(20,-q[1]);bx(q[0],-q[1])})}};
- chunks().forEach(([st,l],pi)=>drawPage(R,l,pi*(PW+150),false,st));
+ let RR=R;if($('dxr').checked){PW=pw();const s0=S.sites[0],f0=drawCase(NOP,s0,14,14,PW-28,pageH(s0)-28,false,layoutInfo().fs,0,null,-1,null,gopt());if(f0&&f0.s>0&&s0.ent.length){const K=1/f0.s,t0=f0.T([0,0]),Q=q=>[(q[0]-t0[0])*K,(q[1]-t0[1])*K];RR={real:1,pl:(p,w,c,cl)=>R.pl(p.map(Q),w*K,c,cl),pg:(p,c)=>R.pg(p.map(Q),c),tx:(x,y,h,...a)=>{const q=Q([x,y]);R.tx(q[0],q[1],h*K,...a)},box:(x,y,w,h)=>{const q=Q([x,y]);R.box(q[0],q[1],w*K,h*K)}}}}
+ chunks().forEach(([st,l],pi)=>drawPage(RR,l,pi*(PW+150),false,st));
  if(B[0]>B[2]){B[0]=B[1]=0;B[2]=B[3]=100}
  const fnt=FONTS[$('font').value]||FONTS.mingliu,f=n=>Number(n.toFixed(4)),cx=(B[0]+B[2])/2,cy=(B[1]+B[3])/2,vh=Math.max(B[3]-B[1],(B[2]-B[0])*.6)*1.1;
  let hd=T2K.head.split('FONTFILEXX.ttc').join(fnt[0]).split('FONTFAMILYXX').join(fnt[1]).replace('$EXTMIN\n 10\n1e+20\n 20\n1e+20\n 30\n1e+20','$EXTMIN\n 10\n'+f(B[0])+'\n 20\n'+f(B[1])+'\n 30\n0').replace('$EXTMAX\n 10\n-1e+20\n 20\n-1e+20\n 30\n-1e+20','$EXTMAX\n 10\n'+f(B[2])+'\n 20\n'+f(B[3])+'\n 30\n0').replace('$LIMMAX\n 10\n420.0\n 20\n297.0','$LIMMAX\n 10\n'+f(B[2])+'\n 20\n'+f(B[3])).replace('333331.0',f(cx)).replace('333332.0',f(cy)).replace('444441.0',f(vh));
  return hd+o.join('\n')+'\n'+T2K.tail}
 $('dxf').onclick=()=>{if(ctStale(site())&&!confirm('計算式文字是手動修改的版本,與目前標線可能不一致,仍要匯出?'))return;dl((site().no||'標線竣工圖')+'.dxf',dxf(),'application/dxf')};
-$('cfgb').onclick=()=>openCfg();addEventListener('resize',()=>{pv()});$('gh').checked=(()=>{try{return localStorage.getItem('mkgh')!='0'}catch(e){return true}})();$('sb').checked=(()=>{try{return localStorage.getItem('mksb')!='0'}catch(e){return true}})();$('sb').onchange=()=>{try{localStorage.setItem('mksb',$('sb').checked?'1':'0')}catch(e){}sheet()};$('gh').onchange=()=>{try{localStorage.setItem('mkgh',$('gh').checked?'1':'0')}catch(e){}sheet()};
+$('cfgb').onclick=()=>openCfg();addEventListener('resize',()=>{pv()});$('gh').checked=(()=>{try{return localStorage.getItem('mkgh')!='0'}catch(e){return true}})();$('sb').checked=(()=>{try{return localStorage.getItem('mksb')!='0'}catch(e){return true}})();$('dxr').checked=(()=>{try{return localStorage.getItem('mkdxr')!='0'}catch(e){return true}})();$('dxr').onchange=()=>{try{localStorage.setItem('mkdxr',$('dxr').checked?'1':'0')}catch(e){}};$('sb').onchange=()=>{try{localStorage.setItem('mksb',$('sb').checked?'1':'0')}catch(e){}sheet()};$('gh').onchange=()=>{try{localStorage.setItem('mkgh',$('gh').checked?'1':'0')}catch(e){}sheet()};
 try{$('ori').value=localStorage.getItem('mkori')||'l'}catch(e){}try{$('sty').value=localStorage.getItem('mksty')||'n'}catch(e){}$('sty').onchange=()=>{try{localStorage.setItem('mksty',$('sty').value)}catch(e){}};$('ori').onchange=()=>{try{localStorage.setItem('mkori',$('ori').value)}catch(e){}};
 function mShow(on){$('M').style.display=on?'':'none';$('mt').textContent=on?'隱藏中間圖面':'顯示中間圖面';try{localStorage.setItem('mkm',on?'1':'0')}catch(e){}if(on)setTimeout(()=>dispatchEvent(new Event('resize')),0)}
 $('mt').onclick=()=>mShow($('M').style.display=='none');
@@ -538,22 +556,24 @@ let W,sel=null,dirty=false,q='';
 const CF={solid:[['w','線寬(m)',.1],['L','預設長度(m)',20]],dash:[['w','線寬(m)',.1],['on','段長(m)',4],['off','間距(m)',6],['L','預設總長(m)',30]],fixed:[['wd','圖形寬(m)',1],['ht','圖形高(m)',1],['area','每處面積(㎡,空白=寬×高)','']],rect:[['L','預設長(m)',5],['W','預設寬(m)',1],['k','厚度倍數(一般為1)',1]],text:[['t','預設文字','字'],['cw','單字寬(m)',.5],['ch','單字高(m)',.5],['coef','單字面積(㎡)',.25]]};
 function trial(x,e){if(!e)return'';return okExpr(x,e)?'以預設值試算:'+r3(evl(e,res(x,{})))+'㎡':'⚠ 公式無法計算(請檢查代號與符號)'}
 const CK={solid:'L=長度',dash:'L=總長;N=段數',fixed:'Q=處數',rect:'L=長;W=寬;N=數量',text:'N=字數'};
+function ord(){const ids=new Set(IT.map(x=>x.id).concat(W.custom.map(d=>String(d.id))));let o=(W.order||IT.map(x=>x.id)).map(String).filter(id=>ids.has(id));const has=new Set(o);IT.forEach(x=>{if(!has.has(x.id)){o.push(x.id);has.add(x.id)}});W.custom.forEach(d=>{const id=String(d.id);if(!has.has(id)){o.push(id);has.add(id)}});return o}
+function moveSel(d){if(!sel)return;const id=sel.slice(2),o=ord(),i=o.indexOf(id);if(i<0)return;let j=d=='top'?0:d=='end'?o.length-1:i+d;j=Math.max(0,Math.min(o.length-1,j));if(j==i)return;o.splice(i,1);o.splice(j,0,id);W.order=o;dirty=true;renderList();const el=document.querySelector('#cfL .ci.on');if(el)el.scrollIntoView({block:'nearest'})}
 function ov(id){return W.over[id]||(W.over[id]={})}
 function clean(id){const o=W.over[id];if(!o)return;if(o.d&&!Object.keys(o.d).length)delete o.d;if(!Object.keys(o).length)delete W.over[id]}
 function setOv(id,k,v,orig){const o=ov(id);if(v===''||v==orig)delete o[k];else o[k]=v;clean(id);dirty=true;renderList()}
 function setD(id,k,v,orig){const o=ov(id);o.d=o.d||{};if(v===''||+v===orig)delete o.d[k];else o.d[k]=+v;clean(id);dirty=true;renderList()}
 function open(){W=JSON.parse(JSON.stringify(CFG));sel=null;dirty=false;q='';let o=document.getElementById('cfg');if(o)o.remove();
  o=document.createElement('div');o.id='cfg';o.innerHTML=`<div class="cb"><div class="ch"><b>⚙ 標線項目設定</b><span style="flex:1"></span><button id="cfN">＋新增標線項目</button><button id="cfX">匯出設定</button><button id="cfI">匯入設定</button><button id="cfR">還原全部預設</button><button id="cfS" class="pri">儲存並套用</button><button id="cfC">關閉</button><input type="file" id="cfF" accept=".json" hidden></div>
-<div class="cm"><div class="cl"><input id="cfQ" placeholder="搜尋項目" style="width:100%"><div id="cfL"></div></div><div class="ce" id="cfE"><div class="nt">從左邊選一個標線項目,可修改它的名稱、說明、面積係數與參數預設值;或按「＋新增標線項目」建立新項目。修改後按「儲存並套用」(會重新載入工具,目前的案件資料會保留)。</div></div></div></div>`;
+<div class="cm"><div class="cl"><input id="cfQ" placeholder="搜尋項目" style="width:100%"><div style="display:flex;gap:4px;flex-wrap:wrap"><button id="cfU" type="button" title="把選取的項目往上移">↑ 上移</button><button id="cfD" type="button" title="把選取的項目往下移">↓ 下移</button><button id="cfT" type="button">⤒ 最前</button><button id="cfB" type="button">⤓ 最後</button></div><div id="cfL"></div></div><div class="ce" id="cfE"><div class="nt">從左邊選一個標線項目,可修改它的名稱、說明、面積係數與參數預設值;或按「＋新增標線項目」建立新項目。選取項目後可用「上移、下移」調整在清單中的順序,「顯示編號」可改成自己的編號。修改後按「儲存並套用」(會重新載入工具,目前的案件資料會保留)。</div></div></div></div>`;
  document.body.appendChild(o);
  o.querySelector('#cfQ').oninput=e=>{q=e.target.value.trim();renderList()};
  o.querySelector('#cfC').onclick=()=>{if(dirty&&!confirm('有尚未儲存的修改,確定關閉?'))return;o.remove()};
- o.querySelector('#cfS').onclick=save;
+ o.querySelector('#cfS').onclick=save;o.querySelector('#cfU').onclick=()=>moveSel(-1);o.querySelector('#cfD').onclick=()=>moveSel(1);o.querySelector('#cfT').onclick=()=>moveSel('top');o.querySelector('#cfB').onclick=()=>moveSel('end');
  o.querySelector('#cfN').onclick=()=>{const id=newId();W.custom.push({id,type:'solid',c:id,n:'新標線項目',col:'w',w:.1,L:20,rule:'',sp:''});sel='C:'+id;dirty=true;renderList();renderEditor()};
  o.querySelector('#cfX').onclick=()=>dl('標線設定.json',JSON.stringify(W,null,1),'application/json');
  o.querySelector('#cfI').onclick=()=>o.querySelector('#cfF').click();
- o.querySelector('#cfF').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);W={over:j.over||{},custom:Array.isArray(j.custom)?j.custom:[]};sel=null;dirty=true;renderList();renderEditor();alert('已匯入設定,請按「儲存並套用」')}catch(x){alert('設定檔格式錯誤')}};r.readAsText(f);e.target.value=''};
- o.querySelector('#cfR').onclick=()=>{if(confirm('所有項目修改與自訂項目都會清除,確定還原?')){W={over:{},custom:[]};sel=null;dirty=true;renderList();renderEditor()}};
+ o.querySelector('#cfF').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);W={over:j.over||{},custom:Array.isArray(j.custom)?j.custom:[],order:Array.isArray(j.order)?j.order:null};sel=null;dirty=true;renderList();renderEditor();alert('已匯入設定,請按「儲存並套用」')}catch(x){alert('設定檔格式錯誤')}};r.readAsText(f);e.target.value=''};
+ o.querySelector('#cfR').onclick=()=>{if(confirm('所有項目修改與自訂項目都會清除,確定還原?')){W={over:{},custom:[],order:null};sel=null;dirty=true;renderList();renderEditor()}};
  renderList()}
 function newId(){let i=1;const ids=new Set(IT.map(x=>x.id).concat(W.custom.map(x=>x.id)));while(ids.has('X'+i))i++;return 'X'+i}
 function save(){const seen=new Set(IT.filter(x=>!x.custom).map(x=>x.id));for(const d of W.custom){if(!d.id||!String(d.id).trim()){alert('有自訂項目沒有編號');return}if(seen.has(String(d.id))){alert('編號重複:'+d.id);return}seen.add(String(d.id))}
@@ -562,8 +582,7 @@ function save(){const seen=new Set(IT.filter(x=>!x.custom).map(x=>x.id));for(con
  try{localStorage.setItem(CFGK,JSON.stringify(W))}catch(e){alert('無法儲存設定');return}
  location.reload()}
 function renderList(){const L=document.getElementById('cfL');if(!L)return;
- const rows=[];IT.filter(x=>!x.custom).forEach(x=>{const m=W.over[x.id],badge=[m&&Object.keys(m).length?'已修改':'',m&&m.hide?'隱藏':''].filter(Boolean).join('、');rows.push({key:'B:'+x.id,t:x.c+' '+x.n,b:badge,s:x.c+x.n+x.id})});
- W.custom.forEach(d=>rows.push({key:'C:'+d.id,t:'＋ '+(d.c||d.id)+' '+(d.n||''),b:'自訂'+(d.hide?'、隱藏':''),s:(d.c||'')+(d.n||'')+d.id}));
+ const rows=[];ord().forEach(id=>{const d=W.custom.find(z=>String(z.id)==id);if(d){rows.push({key:'C:'+d.id,t:'＋ '+(d.c||d.id)+' '+(d.n||''),b:'自訂'+(d.hide?'、隱藏':''),s:(d.c||'')+(d.n||'')+d.id});return}const x=BYID[id];if(!x||x.custom)return;const m=W.over[x.id],badge=[m&&Object.keys(m).length?'已修改':'',m&&m.hide?'隱藏':''].filter(Boolean).join('、');rows.push({key:'B:'+x.id,t:(m&&m.c!=null&&m.c!==''?m.c:x.orig.c)+' '+(m&&m.n?m.n:x.orig.n),b:badge,s:x.c+x.n+x.id})});
  L.innerHTML=rows.filter(r=>!q||r.s.includes(q)).map(r=>`<div class="ci${r.key==sel?' on':''}" data-k="${esc(r.key)}"><span>${esc(r.t)}</span>${r.b?'<em>'+esc(r.b)+'</em>':''}</div>`).join('');
  L.querySelectorAll('.ci').forEach(el=>el.onclick=()=>{sel=el.dataset.k;renderList();renderEditor()})}
 function fld(label,val,attrs){return `<div class="f"><label>${esc(label)}</label><input ${attrs||''} value="${esc(val)}"></div>`}
@@ -579,7 +598,7 @@ function renderEditor(){const E=document.getElementById('cfE');if(!E||!sel)retur
   if(ps.length){h+='<h4>參數預設值(輸入時留空就用這個值)</h4>';ps.forEach(p=>{const cur=o.d&&o.d[p.k]!=null?o.d[p.k]:od.d[p.k];h+=`<div class="f"><label>${esc(p.l)} <small>(原預設 ${esc(od.d[p.k])})</small></label><input type="number" step="any" data-d="${esc(p.k)}" value="${esc(cur)}"></div>`})}
   h+=`<label class="chk"><input type="checkbox" data-f="bone" ${(o.bone!=null?o.bone:BONE_DEF.has(id))?'checked':''}> 以骨材標線計價(在選單說明、已加入清單與計算式加註提醒)</label><label class="chk"><input type="checkbox" data-f="hide" ${o.hide?'checked':''}> 隱藏此項目(不在項目清單出現)</label><div><button id="cfRI">還原此項目預設</button></div>`;
   E.innerHTML=h;
-  E.querySelectorAll('[data-f]').forEach(el=>el.oninput=el.onchange=()=>{const k=el.dataset.f;if(k=='bone'){const o2=ov(id);if(el.checked==BONE_DEF.has(id))delete o2.bone;else o2.bone=el.checked?1:0;clean(id);dirty=true;renderList();return}if(k=='hide'){const o2=ov(id);if(el.checked)o2.hide=1;else delete o2.hide;clean(id);dirty=true;renderList();return}setOv(id,k,el.value,k=='coef'?od.l1:od[k]);if(k=='e'){const t=E.querySelector('#cfT');if(t)t.textContent=trial(x,el.value||od.e)}});
+  E.querySelectorAll('[data-f]').forEach(el=>el.oninput=el.onchange=ev=>{if(ev&&ev.type=='change'&&el.type!='checkbox'&&el.tagName!='SELECT')return;const k=el.dataset.f;if(k=='bone'){const o2=ov(id);if(el.checked==BONE_DEF.has(id))delete o2.bone;else o2.bone=el.checked?1:0;clean(id);dirty=true;renderList();return}if(k=='hide'){const o2=ov(id);if(el.checked)o2.hide=1;else delete o2.hide;clean(id);dirty=true;renderList();return}setOv(id,k,el.value,k=='coef'?od.l1:od[k]);if(k=='e'){const t=E.querySelector('#cfT');if(t)t.textContent=trial(x,el.value||od.e)}});
   E.querySelectorAll('[data-d]').forEach(el=>el.oninput=()=>setD(id,el.dataset.d,el.value,od.d[el.dataset.d]));
   E.querySelector('#cfRI').onclick=()=>{delete W.over[id];dirty=true;renderList();renderEditor()};return}
  const d=W.custom.find(z=>String(z.id)==id);if(!d)return;const isNew=!IT.some(x=>x.id==d.id&&x.custom);
@@ -592,7 +611,7 @@ function renderEditor(){const E=document.getElementById('cfE');if(!E||!sel)retur
  h+=`<div class="f"><label>規格說明</label><textarea rows="2" data-c="sp">${esc(d.sp)}</textarea></div>`+fld('設置規則(法規條號)',d.rule,'data-c="rule"');
  h+=`<label class="chk"><input type="checkbox" data-c="bone" ${d.bone?'checked':''}> 以骨材標線計價(加註提醒)</label><label class="chk"><input type="checkbox" data-c="hide" ${d.hide?'checked':''}> 隱藏此項目</label><div><button id="cfDel" style="color:#b91c1c">刪除此自訂項目</button></div>`;
  E.innerHTML=h;
- E.querySelectorAll('[data-c]').forEach(el=>el.oninput=el.onchange=()=>{const k=el.dataset.c;if(k=='hide')d.hide=el.checked?1:0;else if(k=='bone')d.bone=el.checked?1:0;else d[k]=el.value;dirty=true;if(k=='id')sel='C:'+d.id;if(k=='type'){renderEditor()}renderList()});
+ E.querySelectorAll('[data-c]').forEach(el=>el.oninput=el.onchange=ev=>{if(ev&&ev.type=='change'&&el.type!='checkbox'&&el.tagName!='SELECT')return;const k=el.dataset.c;if(k=='hide')d.hide=el.checked?1:0;else if(k=='bone')d.bone=el.checked?1:0;else{if(k=='id'&&W.order)W.order=W.order.map(z=>String(z)==String(d.id)?el.value:z);d[k]=el.value}dirty=true;if(k=='id')sel='C:'+d.id;if(k=='type'){renderEditor()}renderList()});
  E.querySelector('#cfDel').onclick=()=>{if(confirm('刪除這個自訂項目?')){W.custom=W.custom.filter(z=>z!==d);sel=null;dirty=true;renderList();E.innerHTML='';}}}
 window.openCfg=open;
 })();
