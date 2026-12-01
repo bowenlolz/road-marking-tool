@@ -80,7 +80,7 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 <ul><li><b>管溝模式(自動裁切)</b>:先照現況把整個標線畫出來,再加入「管溝 管溝範圍」(填管溝長、寬,拖曳和旋轉到實際位置)。勾選「此案明細」上方的「管溝模式」後,只計算管溝範圍內的部分:
 <ul><li>線類標線(含虛線):只算管溝內的長度。</li><li>枕木紋、停車格、機慢車停等區、待轉區、減速標線等由線條組成的:以管溝內各段線的長度×線寬計算。</li><li>網狀線、槽化線、近障礙物線、磚紅底等面狀的:依管溝內所佔的比例計算,計算式會寫成「(原公式)×比例」。</li><li>箭頭、圖形:被管溝碰到就整個計算,沒碰到不計。標字:只算落在管溝內的字。</li><li>編輯畫面上,管溝外的標線以半透明顯示;匯出 PDF、DXF 和成果預覽時,只留下管溝內需復舊的標線,管溝外的標線和管溝範圍框都不會出現。</li></ul></li>
 <li><b>線類(不用管溝模式時)</b>:長度直接填挖損的那一段,預設 1 公尺(常見管溝寬)。</li>
-<li><b>虛線類</b>:以整段計算,預設 1 公尺會算 1 段;只補一小段請改用實線項目或 11-2。</li>
+<li><b>虛線類</b>:線段長和間距可以自己填(例如車道線預設 4 公尺、間距 6 公尺),不用管溝模式時以整段計算。</li>
 <li><b>枕木紋</b>:條紋長填挖到的長度,條數填被挖到的條數。</li>
 <li><b>網狀線</b>:全幅重畫用 13;只補一部分用 13-1(填外線長度)和 13-2(填內線區塊的寬、長)。</li>
 <li><b>槽化線、近障礙物線</b>:外框整段長 La 和包圍面積 A′ 可直接填量到的數字。</li>
@@ -156,7 +156,7 @@ function dashLine(p,c,w,on,off,L){const n=Math.min(p.N,3),pit=on+off,P=[];for(le
  P.push(dm([0,0],[on,0],fm(on),1,16));if(n>1)P.push(dm([on,0],[pit,0],fm(off),-1,16));P.push(dm([0,w/2],[0,-w/2],fm(w),1,14));
  if(p.N>3)P.push(nt(n*pit-off+.6,0,'… 共'+p.N+'段'));P.push(dm([0,0],[n*pit-off,0],'L='+fmm(p.L)+' (N='+p.N+')',1,34));return P}
 function lineSet(p,rows,ex){const s=Math.min(p.L,12),P=[];
- rows.forEach(([y,w,c,d])=>{if(d)dashes([[0,y],[s,y]],4,6).forEach(g=>P.push(pl(g,w,c)));else P.push(pl([[0,y],[s,y]],w,c))});
+ rows.forEach(([y,w,c,d])=>{if(d)dashes([[0,y],[s,y]],Array.isArray(d)?d[0]:4,Array.isArray(d)?d[1]:6).forEach(g=>P.push(pl(g,w,c)));else P.push(pl([[0,y],[s,y]],w,c))});
  if(p.L>12)P.push(...brk(s*.6,rows[0][0]));const y0=Math.min(...rows.map(r=>r[0])),r=rows[0];
  P.push(dm([0,y0],[s,y0],'L='+fmm(p.L),1,34),dm([s,r[0]-r[1]/2],[s,r[0]+r[1]/2],fm(r[1]),1,14));return P.concat(ex?ex(s):[])}
 function stalls(N,L,W,c,w=.1){const P=[pl([[0,0],[N*L,0]],w,c)];for(let j=0;j<=N;j++)P.push(pl([[j*L,0],[j*L,W]],w,c));
@@ -194,7 +194,7 @@ const QP=P_('Q','處數/組數',1);
 const IT=[];
 const add=o=>{IT.push(o)};
 const LI=(id,c,n,rule,sp,rows,coef,ex,chk)=>add({id,c,n,rule,sp,chk,p:[pL()],e:'L*'+coef,f:'A=La×'+coef,lin:['L',coef],gen:p=>lineSet(p,rows,ex)});
-const DI=(id,c,n,rule,sp,col,w,on,off)=>add({id,c,n,rule,sp,p:[pL('總長(m)',1),aN(p=>Math.max(1,Math.round((p.L+off)/(on+off)-1e-9)))],e:`N*${on}*${w}`,f:`A=N×${on}×${w}`,lin:['N',`${on}*${w}`],gen:p=>dashLine(p,col,w,on,off)});
+const DI=(id,c,n,rule,sp,col,w,on,off)=>add({id,c,n,rule,sp:sp+'(段長、間距可調整)',p:[pL('總長(m)',1),P_('on','線段長(m)',on),P_('off','間距(m)',off),aN(p=>Math.max(1,Math.round((p.L+(+p.off||off))/((+p.on||on)+(+p.off||off))-1e-9)))],e:`N*on*${w}`,f:`A=N×線段長×${w}`,pr:r=>[[0,w,col,[+r.on>0?+r.on:on,+r.off>=0&&r.off!==''&&r.off!=null?+r.off:off]]],gen:p=>dashLine(p,col,w,+p.on>0?+p.on:on,+p.off>=0?+p.off:off)});
 const FX=(id,c,n,rule,sp,col,area,gen,chk,k)=>add({id,c,n,rule,sp,chk,p:[QP],e:'Q*'+area,f:'A='+area,lin:['Q',area],gen:p=>gen(p),k});
 const PC={'19c':'0.06','19d':'0.9','19e':'0.9','19f':'0.06','20e':'0.5*0.5','21b':'1.0*2.5','22':'1.0*2.5','23':'1.0*2.5','31a':'1.0*2.5'};
 const TXF=(id,c,n,rule,sp,col,t,cw,ch,e,chk)=>{if(PC[id]){TXN(id,c,n,rule,sp,col,t,cw,ch,PC[id],false,chk);IT[IT.length-1].full=t;return}add({id,c,n,rule,sp,chk,p:[QP],e:'Q*'+e,f:'A='+e,lin:['Q',e],gen:p=>vtext(t,0,0,ch,cw,col,true)})};
@@ -214,9 +214,9 @@ LI('6','6','停止線','§170','白實線 線寬40cm',[[0,.4,C.W]],'0.4');
 LI('7a','7a','分向限制線:無分隔島','§165','雙黃實線 線寬10cm',[[-.1,.1,C.Y],[.1,.1,C.Y]],'2*0.1',s=>[nt(s/2,-.6,'← 行車方向'),nt(s/2,.65,'行車方向 →')]);
 LI('7b','7b','分向限制線:有分隔島','§165','單黃實線 線寬10cm',[[0,.1,C.Y]],'0.1',s=>[nt(s/2,-.6,'中央分隔島(單線計算)')]);
 LI('8a','8a','禁止超車線:雙向禁止','§166','雙黃實線 線寬10cm',[[-.1,.1,C.Y],[.1,.1,C.Y]],'2*0.1',s=>[nt(s/2,-.6,'← 行車方向'),nt(s/2,.65,'行車方向 →')]);
-add({id:'8b',c:'8b',n:'禁止超車線:單向禁止',rule:'§166',sp:'單黃實線+黃虛線 線寬10cm;虛:段長4m 間距6m',p:[pL(),aN(p=>Math.max(1,Math.round((p.L+6)/10)))],e:'L*0.1+N*4*0.1',f:'A=La×0.1+N×4×0.1',gen:p=>lineSet(p,[[-.1,.1,C.Y],[.1,.1,C.Y,1]],s=>[nt(s/2,.7,'上:實線 / 下:虛線 N='+p.N+'段')])});
+add({id:'8b',c:'8b',n:'禁止超車線:單向禁止',rule:'§166',sp:'單黃實線+黃虛線 線寬10cm;虛:段長4m 間距6m(可調整)',p:[pL(),P_('on','虛線段長(m)',4),P_('off','虛線間距(m)',6),aN(p=>Math.max(1,Math.round((p.L+(+p.off||6))/((+p.on||4)+(+p.off||6))-1e-9)))],e:'L*0.1+N*on*0.1',f:'A=La×0.1+N×段長×0.1',pr:r=>[[-.1,.1,C.Y],[.1,.1,C.Y,[+r.on>0?+r.on:4,+r.off>=0&&r.off!==''&&r.off!=null?+r.off:6]]],gen:p=>lineSet(p,[[-.1,.1,C.Y],[.1,.1,C.Y,[+p.on>0?+p.on:4,+p.off>=0?+p.off:6]]],s=>[nt(s/2,.7,'上:實線 / 下:虛線 N='+p.N+'段')])});
 LI('9a','9a','禁止變換車道線:雙向','§167','雙白實線 線寬10cm',[[-.1,.1,C.W],[.1,.1,C.W]],'2*0.1');
-add({id:'9b',c:'9b',n:'禁止變換車道線:單向',rule:'§167',sp:'單白實線+白虛線 線寬10cm;虛:段長4m 間距6m',p:[pL(),aN(p=>Math.max(1,Math.round((p.L+6)/10)))],e:'L*0.1+N*4*0.1',f:'A=La×0.1+N×4×0.1',gen:p=>lineSet(p,[[-.1,.1,C.W],[.1,.1,C.W,1]],s=>[nt(s/2,.65,'虛線 N='+p.N+'段')])});
+add({id:'9b',c:'9b',n:'禁止變換車道線:單向',rule:'§167',sp:'單白實線+白虛線 線寬10cm;虛:段長4m 間距6m(可調整)',p:[pL(),P_('on','虛線段長(m)',4),P_('off','虛線間距(m)',6),aN(p=>Math.max(1,Math.round((p.L+(+p.off||6))/((+p.on||4)+(+p.off||6))-1e-9)))],e:'L*0.1+N*on*0.1',f:'A=La×0.1+N×段長×0.1',pr:r=>[[-.1,.1,C.W],[.1,.1,C.W,[+r.on>0?+r.on:4,+r.off>=0&&r.off!==''&&r.off!=null?+r.off:6]]],gen:p=>lineSet(p,[[-.1,.1,C.W],[.1,.1,C.W,[+p.on>0?+p.on:4,+p.off>=0?+p.off:6]]],s=>[nt(s/2,.65,'虛線 N='+p.N+'段')])});
 LI('10','10','禁止停車線','§168','黃實線 線寬10cm;距路面邊緣30cm',[[0,.1,C.Y]],'0.1',s=>[pl([[-.2,-.3],[s+.2,-.3]],.02,C.GY),nt(s+.9,-.3,'路緣'),dm([s+.4,-.3],[s+.4,0],'D=30',1,14)]);
 LI('11','11','禁止臨時停車線','§169','紅色實線 線寬10cm;距路面邊緣30cm',[[0,.1,C.R]],'0.1',s=>[pl([[-.2,-.3],[s+.2,-.3]],.02,C.GY),nt(s+.9,-.3,'路緣'),dm([s+.4,-.3],[s+.4,0],'D=30',1,14)]);
 FX('12a','12a','讓路線:白色倒三角形','§172','白色倒三角形;寬120 全長300(上部60實心,其餘空心,框線15cm)',C.W,'1.26',p=>[pg([[-.6,0],[.6,0],[.48,.6],[-.48,.6]],C.W),pl([[-.39,.6],[.39,.6],[0,2.72]],.15,C.W,true),pg([[-.07,2.6],[.07,2.6],[0,3]],C.W),dm([-.6,0],[.6,0],'120',1,14),dm([.7,0],[.7,.6],'60',1,12),dm([-.7,0],[-.7,3],'300',-1,12)],'面積依原圖固定 1.26㎡');
@@ -351,7 +351,7 @@ const PRW={'1':[[0,.1,C.W,[4,6]]],'2':[[0,.1,C.Y,[4,6]]],'3':[[0,.15,C.W]],'4':[
 '7a':[[-.1,.1,C.Y],[.1,.1,C.Y]],'7b':[[0,.1,C.Y]],'8a':[[-.1,.1,C.Y],[.1,.1,C.Y]],'8b':[[-.1,.1,C.Y],[.1,.1,C.Y,[4,6]]],'9a':[[-.1,.1,C.W],[.1,.1,C.W]],'9b':[[-.1,.1,C.W],[.1,.1,C.W,[4,6]]],
 '10':[[0,.1,C.Y]],'11':[[0,.1,C.R]],'16a':[[-.55,.1,C.W],[.55,.1,C.W]],'18':[[0,.15,C.W,[1,2]]],'21a':[[0,.1,C.W,[.5,.5]]],'28':[[0,.1,C.W,[.5,.5]]],'34a':[[0,.15,C.W]],
 '31c':r=>[[0,.1,C.W],[r.W,.1,C.W]],'REF':r=>[[0,.05,C.GY,r.st=='d'?[2,1]:null]]};
-Object.keys(PRW).forEach(k=>BYID[k].pr=PRW[k]);
+Object.keys(PRW).forEach(k=>{if(!BYID[k].pr)BYID[k].pr=PRW[k]});
 IT.forEach(x=>{x.orig={c:x.c,n:x.n,sp:x.sp,rule:x.rule,e:x.e,l1:x.lin?x.lin[1]:null,d:Object.fromEntries((x.p||[]).map(p=>[p.k,p.d]))}});
 const okExpr=(x,e)=>{try{if(!/^[\w+\-*/().,\s<>=?:%&|!]*$/.test(e))return false;const v=evl(e,res(x,{}));return typeof v=='number'&&isFinite(v)}catch(_){return false}};
 const setExpr=(x,e)=>{x.e=e;x.lin=null;x.f='A='+e.replace(/\*/g,'×')};
