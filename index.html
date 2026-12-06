@@ -14,17 +14,25 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 #M{position:relative}#cv{touch-action:none}#zb{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:6px;z-index:5}#zb button{width:38px;height:38px;font-size:19px;border-radius:8px;border:1px solid #888;background:rgba(40,40,40,.85);color:#fff;margin:0}
 #pw{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:60;display:flex;flex-direction:column}#pw .ph{display:flex;gap:6px;align-items:center;padding:8px 10px;background:#fff;border-bottom:1px solid #ccc;flex-wrap:wrap}#pw .ph button{padding:6px 12px;margin:0}#pw .pb{flex:1;overflow:auto;padding:10px;text-align:center;-webkit-overflow-scrolling:touch}#pw img{max-width:100%;height:auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.5);cursor:zoom-in}#pw img.z{max-width:none;width:200%;cursor:zoom-out}#pw .pn{font-size:12px;color:#555}
 #hp{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:flex;align-items:center;justify-content:center}#hp .hb{background:#fff;width:min(860px,96vw);height:92vh;height:92dvh;border-radius:8px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.4)}#hp .hh{display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid #ccc;font-size:15px}#hp .hc{flex:1;overflow:auto;padding:6px 18px 24px;font-size:14px;line-height:1.7}#hp h2{font-size:19px;margin:12px 0 4px}#hp h3{font-size:15px;margin:18px 0 6px;border-bottom:2px solid #2563eb;padding-bottom:2px}#hp .hl{background:#eff6ff;padding:8px 10px;border-radius:6px}#hp table{border-collapse:collapse;width:100%;font-size:13px}#hp th,#hp td{border:1px solid #ccc;padding:4px 6px;text-align:left}#hp th{background:#f3f4f6}#hp ul,#hp ol{padding-left:22px;margin:4px 0}
+.topb{display:flex;align-items:center;gap:4px;margin:0 0 6px;padding-bottom:5px;border-bottom:1px solid #d1d5db;flex-wrap:wrap}.topb .ttl{font-weight:bold;font-size:13.5px;color:#111827}.ver{font-size:11px;padding:1px 6px;border-radius:10px;background:#dbeafe;color:#1d4ed8;border:1px solid #93c5fd;line-height:1.4}.ver:hover{background:#bfdbfe}.ver.new{position:relative}.ver.new::after{content:'';position:absolute;top:-2px;right:-2px;width:7px;height:7px;border-radius:50%;background:#ef4444;border:1px solid #fff}
+.cbar{background:#e5e7eb;border:1px solid #cbd5e1;border-radius:6px;padding:5px 6px;margin:2px 0 6px}.cbar .crow{display:flex;gap:4px;align-items:center}.cbar select{flex:1;min-width:0;background:#fff;border:1px solid #9ca3af;border-radius:4px;padding:2px 4px;margin:0}.cbar .cact{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}.cbar .cact button{flex:1;min-width:0;padding:3px 5px;font-size:12px;margin:0;white-space:nowrap}
+#cm,#clg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:62;display:flex;align-items:center;justify-content:center}#cm .mb,#clg .mb{background:#f8fafc;width:min(860px,96vw);max-height:90vh;max-height:90dvh;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 34px rgba(0,0,0,.4)}#cm .mh,#clg .mh{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid #cbd5e1;background:#fff;flex-wrap:wrap}#cm .mh b,#clg .mh b{font-size:15px}#cm .pri,#clg .pri{background:#2563eb;color:#fff;border:1px solid #1d4ed8;border-radius:5px;padding:4px 10px}#cm .pri:hover,#clg .pri:hover{background:#1d4ed8}#cm .mf{display:flex;gap:6px;align-items:center;padding:8px 14px;background:#fff;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}#cm .mf input{flex:1;min-width:160px;padding:5px 8px;border:1px solid #cbd5e1;border-radius:5px;margin:0}#cm .tabs{display:flex;gap:4px}#cm .tab{padding:4px 10px;border-radius:14px;border:1px solid #cbd5e1;background:#f1f5f9;font-size:12px;margin:0}#cm .tab.on{background:#2563eb;color:#fff;border-color:#2563eb}#cm .ml{flex:1;overflow:auto;padding:10px 14px;display:flex;flex-direction:column;gap:8px}#cm .card{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;transition:border-color .15s,box-shadow .15s;cursor:pointer}#cm .card:hover{border-color:#93c5fd;box-shadow:0 2px 8px rgba(37,99,235,.08)}#cm .card.on{border:2px solid #2563eb;background:#eff6ff}#cm .cinfo{min-width:0;flex:1}#cm .cttl{font-weight:bold;font-size:14px;color:#0f172a;display:flex;align-items:center;gap:6px;flex-wrap:wrap}#cm .cmeta{font-size:12px;color:#475569;margin-top:3px;display:flex;gap:10px;flex-wrap:wrap}#cm .bdg{font-size:11px;padding:1px 6px;border-radius:10px;font-weight:normal}#cm .bdg.cur{background:#2563eb;color:#fff}#cm .bdg.tpl{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}#cm .bdg.tr{background:#ffedd5;color:#9a3412}#cm .cbtns{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;flex:none}#cm .cbtns button{padding:4px 8px;font-size:12px;margin:0;border-radius:5px;border:1px solid #cbd5e1;background:#fff}#cm .cbtns button:hover{background:#f1f5f9}#cm .cbtns .dng{color:#b91c1c;border-color:#fecaca}#cm .cbtns .dng:hover{background:#fef2f2}#cm .empty{text-align:center;color:#64748b;padding:30px 10px;font-size:13px}
+#clg .mb{width:min(680px,95vw)}#clg .clb{flex:1;overflow:auto;padding:14px 18px 18px;background:#fff}#clg .clban{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:13px;line-height:1.6}#clg .clv{border-left:3px solid #cbd5e1;padding:2px 0 12px 14px;margin-bottom:10px;position:relative}#clg .clv.lat{border-left-color:#2563eb}#clg .clv::before{content:'';position:absolute;left:-7px;top:5px;width:11px;height:11px;border-radius:50%;background:#94a3b8;border:2px solid #fff}#clg .clv.lat::before{background:#2563eb}#clg .clvh{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}#clg .clvh strong{font-size:15px;color:#0f172a}#clg .clvh .dt{font-size:12px;color:#64748b}#clg .clvh .tag{font-size:11px;padding:1px 7px;border-radius:10px;background:#dbeafe;color:#1d4ed8;font-weight:bold}#clg .clv ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.7;color:#1e293b}#clg .clv li{margin:2px 0}#clg .clft{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-top:1px solid #e2e8f0;background:#f8fafc;gap:8px;flex-wrap:wrap}#clg .clft .nt{margin:0}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.92);color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;z-index:80;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:opacity .2s}#toast.on{opacity:1}
+@media(max-width:700px){#cm .card{flex-direction:column;align-items:stretch}#cm .cbtns{justify-content:flex-start}}
 @media(max-width:900px){body{flex-direction:column}#M{order:1;flex:none;height:44vh;height:44dvh;width:100%}#L{order:2;flex:1;width:100%;min-height:0;padding:10px 12px;font-size:15px}#R{display:none;order:3;width:100%;flex:none;max-height:30vh;border-left:0;border-top:1px solid #ccc}
- #L input,#L select,#L textarea{font-size:16px}#L button{padding:8px 12px;font-size:15px;margin:3px 2px}#L .f input,#L .f select{width:46%}#L .f label{font-size:14px}.nt{font-size:12.5px}.e{font-size:14px;padding:6px 0}.e a{padding:4px 6px;display:inline-block}#item{height:190px}#pv{height:180px}}
+ #L input,#L select,#L textarea{font-size:16px}#L button{padding:8px 12px;font-size:15px;margin:3px 2px}#L .ver{padding:3px 8px;font-size:12px}#L .cbar .cact button{padding:6px 8px;font-size:14px;margin:0}#L .f input,#L .f select{width:46%}#L .f label{font-size:14px}.nt{font-size:12.5px}.e{font-size:14px;padding:6px 0}.e a{padding:4px 6px;display:inline-block}#item{height:190px}#pv{height:180px}}
 #P{display:none}
 @media print{body>*:not(#P){display:none!important}#P{display:block!important}#P img{max-width:100%;max-height:136mm;display:block;margin:0 auto;page-break-after:always}#P pre{font:11px "Microsoft JhengHei";white-space:pre-wrap}@page{size:A5 landscape;margin:6mm}}
 </style></head><body>
 <div id="L">
-<h4>案號 / 地址 <button id="cfgb" type="button" style="float:right" title="標線項目設定">⚙ 設定</button><button id="hpb" type="button" style="float:right" title="使用說明">📖 說明</button></h4><select id="site" style="display:none"></select>
+<div class="topb"><span class="ttl">標線竣工圖</span><button id="verb" class="ver" type="button" title="查看版本與更新日誌">v1.3.0</button><span style="flex:1"></span><button id="hpb" type="button" title="使用說明">📖 說明</button><button id="cfgb" type="button" title="標線項目設定">⚙ 設定</button></div>
+<div class="cbar"><div class="crow"><select id="site" title="快速切換案件"></select></div><div class="cact"><button id="addSite" type="button" title="建立新的空白案件">＋新案</button><button id="dupSite" type="button" title="複製目前案件作為新案/範本">📋 複製</button><button id="mngSite" type="button" title="開啟多案件管理視窗">📁 管理(1)</button></div></div>
+<h4>案號 / 地址</h4>
 <div class="nt" style="margin:0">下方計算式文字可直接修改(留空白格式請用換行),字級可調。</div><input id="no" placeholder="案號 例:A000000001" style="width:100%"><input id="ad" placeholder="地址 例:中正路100號" style="width:100%">
 <h4>計算式文字</h4><textarea id="ct" rows="5" style="width:100%;font:12px monospace"></textarea>
 <div class="f"><label>文字大小(空白=預設)</label><input id="cfs" type="number" step="1" min="4" placeholder="例:16"></div><button id="ctr" type="button">還原自動產生</button><div id="ctw" class="wr" hidden style="margin:4px 0">⚠ 標線內容已變動,但計算式文字是手動修改的版本,可能對不上。請按「還原自動產生」重算,或確認無誤後按 <button id="ctk" type="button">已確認,保留手動文字</button></div>
-<button id="addSite" style="display:none"></button><button id="delSite" style="display:none"></button>
+<button id="delSite" style="display:none"></button>
 <div class="f"><input id="rn" placeholder="路名(例:中正路)" style="width:130px"><label style="flex:none"><input id="rnv" type="checkbox" style="width:auto"> 直排</label><button id="rnb">＋路名</button></div>
 <h4>標線項目</h4><input id="q" placeholder="搜尋名稱/編號(例:停車、箭頭)" style="width:100%">
 <select id="item" size="6" style="width:100%"></select>
@@ -104,9 +112,10 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 <li>選取項目後按「上移、下移、最前、最後」可調整清單順序。</li>
 <li>可新增自訂項目:實線、虛線、固定圖形、矩形、標字。</li>
 <li>修改後按「儲存並套用」。建議按「匯出設定」備份,換裝置時用「匯入設定」帶過去。</li></ul>
-<h3>九、存檔與備份</h3>
-<ul><li>案件會自動存在這台裝置的這個瀏覽器,一次一個案件。</li>
-<li>清除瀏覽資料、換瀏覽器或換裝置,資料不會跟著走。重要案件請按「儲存專案(JSON)」存成檔案,之後用「開啟專案」讀回。</li>
+<h3>九、多案件管理、存檔與備份</h3>
+<ul><li>支援<b>多案件管理</b>:瀏覽器會自動保存多筆案件,可在左上角快速切換、按「＋新案」開新案、按「📋 複製」以現有路口當範本複製,或按「📁 管理」開啟完整案件清單。</li>
+<li>在「📁 管理」中可搜尋案號/地址、將常用路口標記為「⭐ 範本」、批次匯出全部案件 PDF、以及一次備份或匯入全部案件(JSON)。</li>
+<li>清除瀏覽資料、換瀏覽器或換裝置,資料不會跟著走。重要案件請按「儲存專案(JSON)」或到「📁 管理」按「備份全部(JSON)」存成檔案,之後用「開啟專案」讀回(匯入會加入清單,不會覆蓋現有案件)。</li>
 <li>手機和電腦的資料各自獨立,要互通請用專案檔搬移。</li></ul>
 <h3>十、注意事項</h3>
 <ul><li>面積公式依契約圖說的標線面積計算式。網狀線全幅(13)的內線採 (W−0.4)(B−0.4)。</li>
@@ -115,7 +124,34 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 </template>
 <div id="R"></div>
 <div id="P"></div>
+<div id="toast"></div>
 <script>
+// ===== 版本與更新日誌 =====
+const APP_VER='1.3.0',VER_KEY='mkver';
+const CHANGELOG=[
+ {v:'1.3.0',d:'2026-12-06',t:'多案件管理與版本更新日誌',items:[
+  '新增「多案件管理」:瀏覽器內建多筆案件清單,左上角可快速切換、新增空白案件、複製目前案件作為範本。',
+  '新增「📁 案件管理」視窗:支援搜尋案號/地址、區分一般案件與「⭐ 範本」、一鍵「複製為新案」、批次匯出全部案件 PDF 與全案備份/匯入(JSON)。',
+  '改進專案匯入/存檔:單案存檔以案號自動命名;匯入專案檔時會加入案件清單,避免意外覆蓋既有案件。',
+  '修正多案件切換後的復原/重做(Undo/Redo)與匯出範圍(預覽、PDF、DXF 皆精準對應目前案件)。',
+  '新增版本號徽章與「更新日誌」視窗:新版本發佈首次開啟會自動提示更新重點,並可隨時查閱歷史更新紀錄。'
+ ]},
+ {v:'1.2.0',d:'2026-12-01',t:'管溝模式與 1:1 真實尺寸 DXF',items:[
+  '新增「管溝模式」:自動裁切各類標線(含整組標線分項計算),重疊管溝不再重複計量,匯出時自動隱藏管溝外圖元與管溝框。',
+  '虛線標線支援自訂線段長與間距;DXF 預設改以 1:1 真實尺寸(1 單位 = 1 公尺)輸出。',
+  '設定視窗支援調整標線項目清單順序;畫布點擊判定與懸停外框最佳化。'
+ ]},
+ {v:'1.1.0',d:'2026-11-20',t:'旋轉把手、成果預覽與 A4 匯出',items:[
+  '新增畫布橘色 ↻ 旋轉把手(自動對齊 45° 倍數)與四向朝向按鈕。',
+  '新增「👁 成果預覽」視窗與圖片下載,支援手機縮放檢視。',
+  '新增 A4 橫/直式與滿版匯出選項、骨材標線獨立合計與平方符號(²)顯示。'
+ ]},
+ {v:'1.0.0',d:'2026-11-17',t:'初始版本上線',items:[
+  '內建台灣道路標線法規項目與面積計算公式,即時繪製平面竣工圖。',
+  '支援 AutoCAD DXF 與 PDF 列印匯出、瀏覽器自動存檔與 PWA 主畫面圖示。'
+ ]}
+];
+let _tt=null;function toast(msg){const el=document.getElementById('toast');if(!el)return;el.textContent=msg;el.classList.add('on');clearTimeout(_tt);_tt=setTimeout(()=>el.classList.remove('on'),2200)}
 // ===== 顏色 =====
 const C={W:'#fff',Y:'#fd0',R:'#f44',G:'#2c6',B:'#4af',P:'#e4e',BR:'#c65',GY:'#999',D:'#6cf'};
 const PR={'#fff':'#000','#fd0':'#d19a00','#f44':'#d00','#2c6':'#1a7','#4af':'#06c','#e4e':'#b0b','#c65':'#b55','#999':'#777','#6cf':'#06a'};
@@ -459,11 +495,13 @@ function CR(c,pr){const m=x=>pr?(PR[x]||x):x;return{
  box(x,y,w,h,hi){c.strokeStyle=pr?'#444':'#777';c.lineWidth=1;c.strokeRect(x,y,w,h)}}}
 // ===== 狀態與介面 =====
 const $=i=>document.getElementById(i);
-const S0=()=>({no:'',ad:'',ent:[]});let S={sites:[S0()],cur:0},sel=null,edit=-1,view=null;
+const S0=()=>({no:'',ad:'',ent:[],ts:Date.now()});let S={sites:[S0()],cur:0},sel=null,edit=-1,view=null;
 try{const j=localStorage.getItem('mk3');if(j){S=JSON.parse(j)}}catch(e){}
-S.sites=[S.sites[0]||S0()];S.cur=0;
+if(!S||!Array.isArray(S.sites)||!S.sites.length)S={sites:[S0()],cur:0};
+S.sites=S.sites.map(s=>({no:'',ad:'',ent:[],...(s||{})}));S.cur=Math.max(0,Math.min(S.sites.length-1,+S.cur||0));
 try{const f=localStorage.getItem('mkfont');if(f)$('font').value=f}catch(e){}
 const site=()=>S.sites[S.cur],cur=()=>IT[+$('item').value],title=i=>(S.sites[i].no||'')+(S.sites[i].no&&S.sites[i].ad?'  ':'')+(S.sites[i].ad||'')||'(未填案號)';
+const siteLabel=i=>{const s=S.sites[i];return(i+1)+'. '+(s.tpl?'⭐ ':'')+title(i)+' ('+(s.ent?s.ent.length:0)+'項)'};
 const num=id=>{const v=parseFloat($(id).value);return isNaN(v)?0:v};
 function fillItems(){const q=$('q').value.trim();$('item').innerHTML='';IT.map((x,i)=>[x,i]).sort((a,b)=>(b[0].noarea?1:0)-(a[0].noarea?1:0)).forEach(([x,i])=>{if(!x.hide&&(!q||(x.c+x.n+x.id).includes(q)))$('item').add(new Option(x.c+' '+x.n,i))});if($('item').options.length)$('item').selectedIndex=0}
 function buildForm(v){const it=cur();$('form').innerHTML='';if(!it)return;
@@ -481,15 +519,16 @@ function defPos(){const l=site().ent[site().ent.length-1];$('px').value=l?l.x||0
 function pv(){const it=cur();if(!it)return;const c=$('pv'),w=c.clientWidth||280,h=c.clientHeight||200,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#222';x.fillRect(0,0,w,h);
  const en={id:it.id,v:formVals()},P=cardPrims(en);draw(P,CR(x,false),fitT(P,0,0,w,h-4,MG),false);const t=cardText(en);$('ar').textContent='面積:'+(isNaN(t.ar)?'—':t.ar+' ㎡')+'   '+t.f.slice(0,80);sheet()}
 function refresh(){
- $('site').innerHTML='';S.sites.forEach((s,i)=>$('site').add(new Option(title(i),i)));$('site').value=S.cur;$('no').value=site().no;$('ad').value=site().ad;if(document.activeElement!==$('ct'))$('ct').value=site().ct!=null?site().ct:report(site()).join('\n');if(document.activeElement!==$('cfs'))$('cfs').value=site().cfs||'';
+ $('site').innerHTML='';S.sites.forEach((s,i)=>$('site').add(new Option(siteLabel(i),i)));$('site').value=S.cur;if($('mngSite'))$('mngSite').textContent='📁 管理('+S.sites.length+')';$('no').value=site().no;$('ad').value=site().ad;if(document.activeElement!==$('ct'))$('ct').value=site().ct!=null?site().ct:report(site()).join('\n');if(document.activeElement!==$('cfs'))$('cfs').value=site().cfs||'';
  $('ents').innerHTML='';site().ent.forEach((e,k)=>{const d=document.createElement('div');d.className='e'+(k==edit?' h':'');const t=cardText(e,site()),cz=clipOf(site(),e),tz=cz?null:trSplit(site(),e);
   d.innerHTML='<span>'+(k+1)+'. '+BYID[e.id].n.slice(0,15)+' '+t.ar+'㎡'+(e.rem?' ['+e.rem+']':'')+(hasBone(BYID[e.id])?' <b class="wr">[骨材標線]</b>':'')+(cz?(cz.L>0?' <span class="nt">(管溝內 '+(cz.byN?cz.Ld:cz.L)+'m'+')</span>':' <span class="nt">(不在管溝內,不計)</span>'):'')+(trOn(site())&&BYID[e.id].macro?(t.ar>0?' <span class="nt">(管溝內)</span>':' <span class="nt">(不在管溝內,不計)</span>'):'')+(tz?(t.ar>0?' <span class="nt">(管溝內'+(tz.hasGeo&&tz.k<1?' 部分':'')+')</span>':' <span class="nt">(不在管溝內,不計)</span>'):'')+'</span><span><a href="#" data-ed="'+k+'">編輯</a> <a href="#" data-cp="'+k+'">複製</a> <a href="#" data-k="'+k+'">✕</a></span>';$('ents').append(d)});
- $('R').textContent=S.sites.map((s,i)=>title(i)+'\n'+calcLines(s).join('\n')).join('\n\n');
+ $('R').textContent=title(S.cur)+'\n'+calcLines(site()).join('\n');
  {const st=ctStale(site());$('ctw').hidden=!st;$('trm').checked=!!site().tr}
- pv();try{localStorage.setItem('mk3',JSON.stringify(S))}catch(e){}
- {const j=JSON.stringify(S.sites),now=Date.now();if(!HS.length){HS=[j];HI=0}else if(j!==HS[HI]){if(now-HT<700&&HI>0&&HC&&JSON.stringify(JSON.parse(HS[HI])[0].ent)===JSON.stringify(S.sites[0].ent))HS[HI]=j;else{HS=HS.slice(0,HI+1);HS.push(j);if(HS.length>80)HS.shift();HI=HS.length-1}HC=true;HT=now}$('undo').disabled=HI<=0;$('redo').disabled=HI>=HS.length-1}}
+ pv();
+ {const k=JSON.stringify(S.sites.map(({ts,...r})=>r)),now=Date.now();if(!HS.length){HS=[{k,raw:JSON.stringify(S.sites),cur:S.cur}];HI=0}else if(k!==HS[HI].k){site().ts=now;const raw=JSON.stringify(S.sites),prev=JSON.parse(HS[HI].raw);if(now-HT<700&&HI>0&&HC&&HS[HI].cur===S.cur&&prev.length===S.sites.length&&JSON.stringify(prev[S.cur].ent)===JSON.stringify(S.sites[S.cur].ent))HS[HI]={k,raw,cur:S.cur};else{HS=HS.slice(0,HI+1);HS.push({k,raw,cur:S.cur});if(HS.length>80)HS.shift();HI=HS.length-1}HC=true;HT=now}$('undo').disabled=HI<=0;$('redo').disabled=HI>=HS.length-1}
+ try{localStorage.setItem('mk3',JSON.stringify(S))}catch(e){}}
 let HS=[],HI=0,HT=0,HC=false;
-function hist(d){const k=HI+d;if(k<0||k>=HS.length)return;HI=k;HC=false;S.sites=JSON.parse(HS[HI]);S.cur=0;stopEdit();buildForm();$('rem').value='';defPos();refresh()}
+function hist(d){const k=HI+d;if(k<0||k>=HS.length)return;HI=k;HC=false;S.sites=JSON.parse(HS[HI].raw);S.cur=Math.max(0,Math.min(S.sites.length-1,HS[HI].cur||0));VW={dx:0,dy:0,z:1};stopEdit();buildForm();$('rem').value='';defPos();refresh()}
 const ctStale=s=>s.ct!=null&&s.ctb!=null&&report(s).join('\n')!==s.ctb;
 let RH=null,ROT=false;const aoff=()=>{const it=cur();return !it||it.pr||it.id=='TXT'||it.id=='REF'||it.id=='TR'||/^ARC_/.test(it.id)||(it.lin&&it.lin[0]=='L')?0:90},n360=a=>((a%360)+360)%360;let hits=[],drag=null,fixed=null,VW={dx:0,dy:0,z:1};let VC=[0,0];const adjView=(f,v,cx,cy)=>{VC=[cx,cy];const z=v.z,dx=v.dx,dy=v.dy;return{...f,s:f.s*z,T:q=>{const a=f.T(q);return[cx+(a[0]-cx)*z+dx,cy+(a[1]-cy)*z+dy]},inv:p=>f.inv([cx+(p[0]-dx-cx)/z,cy+(p[1]-dy-cy)/z])}};const r1=v=>Math.round(v*10)/10;
 function sheet(){const cv=$('cv'),M=$('M'),W=M.clientWidth,H=M.clientHeight,dpr=window.devicePixelRatio||1;if(!W||!H||!cur())return;
@@ -523,19 +562,25 @@ function stopEdit(){edit=-1;$('add').textContent='＋加入此案件';$('cancel'
 $('cancel').onclick=()=>{stopEdit();buildForm();$('rem').value='';defPos();refresh()};
 $('add').onclick=()=>{const it=cur();if(!it)return;const en=draftEn();if(it.id=='TR'&&site().tr==null)site().tr=true;if(edit>=0)site().ent[edit]=en;else site().ent.push(en);stopEdit();$('rem').value='';defPos();refresh()};
 $('item').onchange=()=>{if(edit>=0)stopEdit();buildForm();pv()};$('q').oninput=()=>{fillItems();buildForm();pv()};
-$('site').onchange=()=>{S.cur=+$('site').value;stopEdit();defPos();refresh()};
+function switchSite(i){i=Math.max(0,Math.min(S.sites.length-1,+i||0));S.cur=i;VW={dx:0,dy:0,z:1};stopEdit();defPos();refresh()}
+function addBlankSite(){S.sites.push(S0());switchSite(S.sites.length-1);toast('已新增空白案件')}
+function dupSite(i){const src=S.sites[i];if(!src)return;const cp=JSON.parse(JSON.stringify(src));cp.tpl=false;cp.no=src.tpl?'':(src.no?src.no+'-複製':'');cp.ts=Date.now();S.sites.push(cp);switchSite(S.sites.length-1);toast(src.tpl?'已從範本建立新案件':'已複製為新案件')}
+function delSiteAt(i){const nm=title(i);if(S.sites.length<=1){if(!confirm('這是唯一一筆案件,要清空內容並重設嗎?'))return;S.sites=[S0()];switchSite(0);toast('已清空案件');return}if(!confirm('確定刪除案件「'+nm+'」?'))return;S.sites.splice(i,1);if(S.cur>=S.sites.length)S.cur=S.sites.length-1;else if(i<S.cur)S.cur--;switchSite(S.cur);toast('已刪除案件')}
+function importJsonText(t,mode){let j;try{j=JSON.parse(t)}catch(e){alert('專案檔格式錯誤');return false}const list=Array.isArray(j.sites)?j.sites:(j&&Array.isArray(j.ent)?[j]:null);if(!list||!list.length){alert('找不到有效的案件資料');return false}const clean=list.map(s=>({no:'',ad:'',ent:[],...(s||{}),ent:((s&&s.ent)||[]).filter(e=>BYID[e.id]),ts:(s&&s.ts)||Date.now()}));if(mode=='replace'){if(!confirm('確定以匯入的 '+clean.length+' 筆案件覆蓋目前全部 '+S.sites.length+' 筆案件?'))return false;S.sites=clean;switchSite(0);toast('已覆蓋匯入 '+clean.length+' 筆案件');return true}const soleEmpty=S.sites.length===1&&!S.sites[0].no&&!S.sites[0].ad&&!S.sites[0].ent.length&&!S.sites[0].tpl;const start=soleEmpty?0:S.sites.length;if(soleEmpty)S.sites=clean;else S.sites.push(...clean);switchSite(start);toast('已匯入 '+clean.length+' 筆案件並切換');return true}
+$('site').onchange=()=>switchSite($('site').value);
 $('ct').oninput=()=>{const s=site();if(s.ct==null||s.ctb==null)s.ctb=report(s).join('\n');s.ct=$('ct').value;refresh()};$('ctk').onclick=()=>{site().ctb=report(site()).join('\n');refresh()};$('undo').onclick=()=>hist(-1);$('redo').onclick=()=>hist(1);
-addEventListener('keydown',e=>{const t=e.target,inF=t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));if((e.ctrlKey||e.metaKey)&&!inF){const k=e.key.toLowerCase();if(k=='z'&&!e.shiftKey){e.preventDefault();hist(-1)}else if(k=='y'||(k=='z'&&e.shiftKey)){e.preventDefault();hist(1)}}else if((e.key=='Delete'||e.key=='Backspace')&&!inF&&edit>=0){e.preventDefault();$('del').click()}});
+addEventListener('keydown',e=>{const t=e.target,inF=t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));if(e.key=='Escape'){['clg','cm','hp','pw'].some(id=>{const el=$(id);if(el){if(id=='clg')markVerSeen();el.remove();return true}});return}if((e.ctrlKey||e.metaKey)&&!inF){const k=e.key.toLowerCase();if(k=='z'&&!e.shiftKey){e.preventDefault();hist(-1)}else if(k=='y'||(k=='z'&&e.shiftKey)){e.preventDefault();hist(1)}}else if((e.key=='Delete'||e.key=='Backspace')&&!inF&&edit>=0){e.preventDefault();$('del').click()}});
 $('trm').onchange=()=>{site().tr=$('trm').checked;refresh()};
 $('del').onclick=()=>{if(edit<0)return;site().ent.splice(edit,1);stopEdit();buildForm();$('rem').value='';defPos();refresh()};$('cfs').oninput=()=>{const v=+$('cfs').value;site().cfs=v>0?v:0;refresh()};$('ctr').onclick=()=>{delete site().ct;delete site().ctb;$('ct').blur();refresh()};
 $('no').oninput=()=>{site().no=$('no').value;refresh()};$('ad').oninput=()=>{site().ad=$('ad').value;refresh()};
-$('addSite').onclick=()=>{S.sites.push(S0());S.cur=S.sites.length-1;stopEdit();defPos();refresh()};
-$('delSite').onclick=()=>{if(S.sites.length>1&&confirm('刪除此案件?')){S.sites.splice(S.cur,1);S.cur=0;stopEdit();defPos();refresh()}};
+$('addSite').onclick=()=>addBlankSite();
+$('dupSite').onclick=()=>dupSite(S.cur);
+$('delSite').onclick=()=>delSiteAt(S.cur);
 $('rnb').onclick=()=>{const t=$('rn').value.trim();if(!t)return;site().ent.push({id:'TXT',v:{t,h:1.5,v:$('rnv').checked?'v':'h',col:'b'},x:num('px'),y:num('py'),a:num('pa')});$('rn').value='';defPos();refresh()};
 $('font').onchange=()=>{try{localStorage.setItem('mkfont',$('font').value)}catch(e){}};
 function dl(n,t,ty){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:ty}));a.download=n;a.click()}
-$('sv').onclick=()=>dl('標線專案.json',JSON.stringify(S),'application/json');
-$('ld').onclick=()=>$('fi').click();$('fi').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>{S=JSON.parse(t);S.sites=[S.sites[0]||S0()];S.cur=0;stopEdit();defPos();refresh()})};
+$('sv').onclick=()=>dl((site().no||'標線專案')+'.json',JSON.stringify({sites:[site()],cur:0,ver:APP_VER}),'application/json');
+$('ld').onclick=()=>$('fi').click();$('fi').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>importJsonText(t,'append'));e.target.value=''};
 // ===== 分頁(PDF / DXF 共用) =====
 let PW=840;const ori=()=>$('ori').value[0]=='p',a4=()=>$('ori').value.includes('4'),full=()=>ori()||$('ori').value.slice(-1)=='f',sim=()=>$('sty').value=='s',pw=()=>sim()?(ori()?(a4()?680:482):(a4()?960:680)):a4()?(ori()?840:1188):(ori()?595:840),pk=()=>a4()?1.414:1,gopt=()=>({...gopt0(),exp:true}),gopt0=()=>full()?(sim()?{cap:40*pk(),compact:false,lh:12}:{cap:30*pk(),compact:false}):sim()?{cap:40*pk(),compact:true,maxH:200*pk(),lh:12}:{cap:14*pk(),compact:true};
 const NOP=new Proxy({},{get:()=>()=>0});
@@ -543,16 +588,17 @@ function pageH(s){const w=pw(),L=layoutInfo(),f=drawCase(NOP,s,0,0,w-28,5000,fal
 function layoutInfo(){return{per:1,cols:1,rows:1,fs:sim()?20:11}}
 function drawPage(R,list,ox,pr,start){PW=pw();const L=layoutInfo(),M=14,PH=pageH(list[0]),cw=PW-2*M,ch=PH-2*M;R.box(ox,0,PW,PH);
  list.forEach((s,i)=>drawCase(R,s,ox+M+(i%L.cols)*cw,M+Math.floor(i/L.cols)*ch,cw,ch,pr,L.fs,start+i,null,-1,null,gopt()))}
-const chunks=()=>{const L=layoutInfo(),o=[];for(let i=0;i<S.sites.length;i+=L.per)o.push([i,S.sites.slice(i,i+L.per)]);return o};
-$('prv').onclick=()=>{const l=chunks()[0],c=document.createElement('canvas'),W0=pw(),H0=pageH(l[1][0]);c.width=W0*2;c.height=H0*2;const x=c.getContext('2d');x.scale(2,2);x.fillStyle='#fff';x.fillRect(0,0,W0,H0);drawPage(CR(x,true),l[1],0,true,l[0]);const u=c.toDataURL('image/png');
+const chunks=(list)=>{const arr=list||[site()],L=layoutInfo(),o=[];for(let i=0;i<arr.length;i+=L.per)o.push([i,arr.slice(i,i+L.per)]);return o};
+function exportPDF(list){const arr=list||[site()];if(arr.some(ctStale)&&!confirm('有案件的計算式文字是手動修改的版本,與目前標線可能不一致,仍要匯出?'))return;const imgs=chunks(arr).map(([st,l])=>{const c=document.createElement('canvas');const W0=pw(),H0=pageH(l[0]);c.width=W0*2;c.height=H0*2;const x=c.getContext('2d');x.scale(2,2);x.fillStyle='#fff';x.fillRect(0,0,W0,H0);drawPage(CR(x,true),l,0,true,st);return c.toDataURL()});
+ const pg=ori();let st=$('pgs');if(!st){st=document.createElement('style');st.id='pgs';document.head.appendChild(st)}st.textContent='@media print{@page{size:'+(a4()?'A4':'A5')+' '+(pg?'portrait':'landscape')+';margin:6mm}#P img{max-height:'+(a4()?(pg?'285mm':'198mm'):(pg?'198mm':'136mm'))+'!important}}';
+ $('P').innerHTML=imgs.map(u=>'<img src="'+u+'">').join('');setTimeout(()=>print(),300)}
+$('prv').onclick=()=>{const l=chunks([site()])[0],c=document.createElement('canvas'),W0=pw(),H0=pageH(l[1][0]);c.width=W0*2;c.height=H0*2;const x=c.getContext('2d');x.scale(2,2);x.fillStyle='#fff';x.fillRect(0,0,W0,H0);drawPage(CR(x,true),l[1],0,true,l[0]);const u=c.toDataURL('image/png');
  let o=$('pw');if(o)o.remove();o=document.createElement('div');o.id='pw';const nm=$('ori').selectedOptions[0].textContent+' / '+$('sty').selectedOptions[0].textContent;
  o.innerHTML='<div class="ph"><b>👁 成果預覽</b><span class="pn"></span><span style="flex:1"></span><button id="pwz" type="button">放大/縮小</button><button id="pwd" type="button">下載圖片</button><button id="pwc" type="button">關閉</button></div><div class="pb"><img alt="成果預覽"></div>';
  o.querySelector('.pn').textContent=nm+(ctStale(site())?'  ⚠ 計算式為手動版本,與標線可能不一致':'');const im=o.querySelector('img');im.src=u;document.body.appendChild(o);
  const tz=()=>im.classList.toggle('z');im.onclick=tz;o.querySelector('#pwz').onclick=tz;o.querySelector('#pwc').onclick=()=>o.remove();
  o.querySelector('#pwd').onclick=()=>c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(site().no||'標線竣工圖')+'.png';a.click()},'image/png')};
-$('pdf').onclick=()=>{if(ctStale(site())&&!confirm('計算式文字是手動修改的版本,與目前標線可能不一致,仍要匯出?'))return;const imgs=chunks().map(([st,l])=>{const c=document.createElement('canvas');const W0=pw(),H0=pageH(l[0]);c.width=W0*2;c.height=H0*2;const x=c.getContext('2d');x.scale(2,2);x.fillStyle='#fff';x.fillRect(0,0,W0,H0);drawPage(CR(x,true),l,0,true,st);return c.toDataURL()});
- const pg=ori();let st=$('pgs');if(!st){st=document.createElement('style');st.id='pgs';document.head.appendChild(st)}st.textContent='@media print{@page{size:'+(a4()?'A4':'A5')+' '+(pg?'portrait':'landscape')+';margin:6mm}#P img{max-height:'+(a4()?(pg?'285mm':'198mm'):(pg?'198mm':'136mm'))+'!important}}';
- $('P').innerHTML=imgs.map(u=>'<img src="'+u+'">').join('');setTimeout(()=>print(),300)};
+$('pdf').onclick=()=>exportPDF([site()]);
 // ===== DXF =====
 function tri(pts){let P=pts.slice(),a=0;for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length];a+=p[0]*q[1]-q[0]*p[1]}if(a<0)P.reverse();const out=[],cr=(a,b,c)=>(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);
  const inT=(p,a,b,c)=>{const d1=cr(a,b,p),d2=cr(b,c,p),d3=cr(c,a,p);return d1>=-1e-9&&d2>=-1e-9&&d3>=-1e-9};let g=0;
@@ -583,8 +629,8 @@ function dxf(){const U=s=>String(s).replace(/[^\x00-\x7f]/g,c=>'\\U+'+c.charCode
  pg(p,col){const l=LY[col]||'WHITE';tri(p).forEach(t=>{g(0,'SOLID');H();g(8,l);g(100,'AcDbTrace');[0,1,2,2].forEach((k,i)=>{g(10+i,t[k][0]);g(20+i,-t[k][1]);g(30+i,0);bx(t[k][0],-t[k][1])})})},
  tx(x,y,h,s,col,wf,rot,small,al){const l=col==C.W&&al=='l'?'CALC':(LY[col]||'WHITE');g(0,'TEXT');H();g(8,l);g(100,'AcDbText');g(10,x);g(20,-y);g(30,0);g(40,h*.9);g(1,U(s));if(rot)g(50,-rot*180/Math.PI);if(wf&&wf!=1)g(41,wf);g(7,'Standard');g(72,al=='l'?0:1);g(11,x);g(21,-y);g(31,0);g(100,'AcDbText');g(73,2);bx(x,-y)},
  box(x,y,w,h){const p=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];g(0,'LWPOLYLINE');H();g(8,'FRAME');g(100,'AcDbPolyline');g(90,4);g(70,1);p.forEach(q=>{g(10,q[0]);g(20,-q[1]);bx(q[0],-q[1])})}};
- let RR=R;if($('dxr').checked){PW=pw();const s0=S.sites[0],f0=drawCase(NOP,s0,14,14,PW-28,pageH(s0)-28,false,layoutInfo().fs,0,null,-1,null,gopt());if(f0&&f0.s>0&&s0.ent.length){const K=1/f0.s,t0=f0.T([0,0]),Q=q=>[(q[0]-t0[0])*K,(q[1]-t0[1])*K];RR={real:1,pl:(p,w,c,cl)=>R.pl(p.map(Q),w*K,c,cl),pg:(p,c)=>R.pg(p.map(Q),c),tx:(x,y,h,...a)=>{const q=Q([x,y]);R.tx(q[0],q[1],h*K,...a)},box:(x,y,w,h)=>{const q=Q([x,y]);R.box(q[0],q[1],w*K,h*K)}}}}
- chunks().forEach(([st,l],pi)=>drawPage(RR,l,pi*(PW+150),false,st));
+ let RR=R;if($('dxr').checked){PW=pw();const s0=site(),f0=drawCase(NOP,s0,14,14,PW-28,pageH(s0)-28,false,layoutInfo().fs,0,null,-1,null,gopt());if(f0&&f0.s>0&&s0.ent.length){const K=1/f0.s,t0=f0.T([0,0]),Q=q=>[(q[0]-t0[0])*K,(q[1]-t0[1])*K];RR={real:1,pl:(p,w,c,cl)=>R.pl(p.map(Q),w*K,c,cl),pg:(p,c)=>R.pg(p.map(Q),c),tx:(x,y,h,...a)=>{const q=Q([x,y]);R.tx(q[0],q[1],h*K,...a)},box:(x,y,w,h)=>{const q=Q([x,y]);R.box(q[0],q[1],w*K,h*K)}}}}
+ chunks([site()]).forEach(([st,l],pi)=>drawPage(RR,l,pi*(PW+150),false,st));
  if(B[0]>B[2]){B[0]=B[1]=0;B[2]=B[3]=100}
  const fnt=FONTS[$('font').value]||FONTS.mingliu,f=n=>Number(n.toFixed(4)),cx=(B[0]+B[2])/2,cy=(B[1]+B[3])/2,vh=Math.max(B[3]-B[1],(B[2]-B[0])*.6)*1.1;
  let hd=T2K.head.split('FONTFILEXX.ttc').join(fnt[0]).split('FONTFAMILYXX').join(fnt[1]).replace('$EXTMIN\n 10\n1e+20\n 20\n1e+20\n 30\n1e+20','$EXTMIN\n 10\n'+f(B[0])+'\n 20\n'+f(B[1])+'\n 30\n0').replace('$EXTMAX\n 10\n-1e+20\n 20\n-1e+20\n 30\n-1e+20','$EXTMAX\n 10\n'+f(B[2])+'\n 20\n'+f(B[3])+'\n 30\n0').replace('$LIMMAX\n 10\n420.0\n 20\n297.0','$LIMMAX\n 10\n'+f(B[2])+'\n 20\n'+f(B[3])).replace('333331.0',f(cx)).replace('333332.0',f(cy)).replace('444441.0',f(vh));
@@ -625,7 +671,7 @@ function open(){W=JSON.parse(JSON.stringify(CFG));sel=null;dirty=false;q='';let 
  renderList()}
 function newId(){let i=1;const ids=new Set(IT.map(x=>x.id).concat(W.custom.map(x=>x.id)));while(ids.has('X'+i))i++;return 'X'+i}
 function save(){const seen=new Set(IT.filter(x=>!x.custom).map(x=>x.id));for(const d of W.custom){if(!d.id||!String(d.id).trim()){alert('有自訂項目沒有編號');return}if(seen.has(String(d.id))){alert('編號重複:'+d.id);return}seen.add(String(d.id))}
- const used=new Set((S.sites[0].ent||[]).map(e=>e.id)),gone=[...used].filter(id=>BYID[id]&&BYID[id].custom&&!W.custom.some(d=>String(d.id)==id));
+ const used=new Set(S.sites.flatMap(s=>(s.ent||[]).map(e=>e.id))),gone=[...used].filter(id=>BYID[id]&&BYID[id].custom&&!W.custom.some(d=>String(d.id)==id));
  if(gone.length&&!confirm('目前案件使用了已刪除的自訂項目('+gone.join('、')+'),套用後這些標線會從案件中移除,確定?'))return;
  try{localStorage.setItem(CFGK,JSON.stringify(W))}catch(e){alert('無法儲存設定');return}
  location.reload()}
@@ -664,8 +710,74 @@ function renderEditor(){const E=document.getElementById('cfE');if(!E||!sel)retur
 window.openCfg=open;
 })();
 
-S.sites[0].ent=(S.sites[0].ent||[]).filter(e=>BYID[e.id]);
+S.sites.forEach(s=>{s.ent=(s.ent||[]).filter(e=>BYID[e.id])});
 fillItems();buildForm();defPos();refresh();
+// ===== 多案件管理視窗 & 更新日誌視窗 =====
+const escH=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fmtTs(ts){if(!ts)return '';const d=new Date(ts),p=n=>String(n).padStart(2,'0');return p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function siteSummary(s){let g=0,b=0;s.ent.forEach(e=>{if(!BYID[e.id])return;effExpand(s,e).forEach(x=>{const a=areaR(x.it,x.r);if(x.it.bone)b+=a;else g+=a})});return{g:r3(g),b:r3(b)}}
+function openCaseMgr(){let o=$('cm');if(o)o.remove();let q='',tab='all';
+ o=document.createElement('div');o.id='cm';
+ o.innerHTML='<div class="mb"><div class="mh"><b id="cmT">📁 案件管理</b><span style="flex:1"></span><button id="cmAdd" class="pri" type="button">＋新增空白案件</button><button id="cmImp" type="button" title="從 JSON 檔案匯入案件加入清單">📥 匯入加入</button><button id="cmBak" type="button" title="將全部案件備份為一個 JSON 檔">💾 備份全部</button><button id="cmPdf" type="button" title="將所有非範本案件一次匯出成多頁 PDF">🖨 全部匯出PDF</button><button id="cmC" type="button">關閉</button><input id="cmFi" type="file" accept=".json" hidden></div><div class="mf"><input id="cmQ" placeholder="搜尋案號、地址或備註..."><div class="tabs"><button class="tab on" data-t="all" type="button">全部</button><button class="tab" data-t="case" type="button">案件</button><button class="tab" data-t="tpl" type="button">⭐ 範本</button></div></div><div class="ml" id="cmL"></div></div>';
+ document.body.appendChild(o);
+ const close=()=>o.remove();
+ o.onclick=e=>{if(e.target===o)close()};o.querySelector('#cmC').onclick=close;
+ o.querySelector('#cmAdd').onclick=()=>{addBlankSite();close()};
+ o.querySelector('#cmImp').onclick=()=>o.querySelector('#cmFi').click();
+ o.querySelector('#cmFi').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>{if(importJsonText(t,'append'))render()});e.target.value=''};
+ o.querySelector('#cmBak').onclick=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0'),ds=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());dl('標線全部案件_'+ds+'.json',JSON.stringify({...S,ver:APP_VER}),'application/json');toast('已匯出全部 '+S.sites.length+' 筆案件備份')};
+ o.querySelector('#cmPdf').onclick=()=>{const cases=S.sites.filter(s=>!s.tpl),list=cases.length?cases:S.sites;close();exportPDF(list)};
+ o.querySelector('#cmQ').oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
+ o.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.t;o.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));render()});
+ function render(){
+  const nAll=S.sites.length,nTpl=S.sites.filter(s=>s.tpl).length,nCase=nAll-nTpl;
+  o.querySelector('#cmT').textContent='📁 案件管理（共 '+nAll+' 筆）';
+  o.querySelector('[data-t="all"]').textContent='全部 ('+nAll+')';
+  o.querySelector('[data-t="case"]').textContent='案件 ('+nCase+')';
+  o.querySelector('[data-t="tpl"]').textContent='⭐ 範本 ('+nTpl+')';
+  const rows=S.sites.map((s,i)=>({s,i})).filter(({s})=>{
+   if(tab=='tpl'&&!s.tpl)return false;if(tab=='case'&&s.tpl)return false;
+   if(!q)return true;
+   const txt=((s.no||'')+' '+(s.ad||'')+' '+(s.ent||[]).map(e=>e.rem||'').join(' ')).toLowerCase();
+   return txt.includes(q);
+  }).sort((a,b)=>(b.s.tpl?1:0)-(a.s.tpl?1:0)||(b.s.ts||0)-(a.s.ts||0));
+  const L=o.querySelector('#cmL');
+  if(!rows.length){L.innerHTML='<div class="empty">找不到符合條件的案件</div>';return}
+  L.innerHTML=rows.map(({s,i})=>{
+   const sum=siteSummary(s),on=i===S.cur,tstr=fmtTs(s.ts);
+   return `<div class="card${on?' on':''}" data-go="${i}"><div class="cinfo"><div class="cttl"><span>${escH(title(i))}</span>${on?'<span class="bdg cur">使用中</span>':''}${s.tpl?'<span class="bdg tpl">⭐ 範本</span>':''}${s.tr?'<span class="bdg tr">管溝模式</span>':''}</div><div class="cmeta"><span>標線 ${s.ent.length} 項</span><span>一般 ${sum.g} ㎡</span>${sum.b>0?'<span>骨材 '+sum.b+' ㎡</span>':''}${tstr?'<span>更新 '+tstr+'</span>':''}</div></div><div class="cbtns">${on?'':'<button type="button" data-go="'+i+'">開啟</button>'}<button type="button" data-dup="${i}" title="${s.tpl?'以此範本建立新案件':'複製一份作為新案件'}">📋 ${s.tpl?'套用範本':'複製'}</button><button type="button" data-tpl="${i}" title="將常用路口標記為範本">${s.tpl?'取消範本':'⭐ 範本'}</button><button type="button" data-exp="${i}" title="單獨匯出此案件 JSON">⬇ JSON</button><button type="button" class="dng" data-del="${i}">刪除</button></div></div>`;
+  }).join('');
+  L.querySelectorAll('.card').forEach(el=>{
+   el.onclick=e=>{
+    const b=e.target.closest('button');
+    if(b){
+     e.stopPropagation();
+     if(b.dataset.go!=null){switchSite(+b.dataset.go);close()}
+     else if(b.dataset.dup!=null){dupSite(+b.dataset.dup);close()}
+     else if(b.dataset.tpl!=null){const idx=+b.dataset.tpl;S.sites[idx].tpl=!S.sites[idx].tpl;refresh();render();toast(S.sites[idx].tpl?'已標記為範本':'已取消範本標記')}
+     else if(b.dataset.exp!=null){const idx=+b.dataset.exp,sc=S.sites[idx];dl((sc.no||'標線專案')+'.json',JSON.stringify({sites:[sc],cur:0,ver:APP_VER}),'application/json')}
+     else if(b.dataset.del!=null){delSiteAt(+b.dataset.del);render()}
+     return;
+    }
+    switchSite(+el.dataset.go);close();
+   };
+  });
+ }
+ render();
+}
+$('mngSite').onclick=()=>openCaseMgr();
+function markVerSeen(){try{localStorage.setItem(VER_KEY,APP_VER)}catch(e){}if($('verb'))$('verb').classList.remove('new')}
+function openChangelog(isAuto){let o=$('clg');if(o)o.remove();
+ o=document.createElement('div');o.id='clg';
+ const body=CHANGELOG.map((c,idx)=>`<div class="clv${idx==0?' lat':''}"><div class="clvh"><strong>v${escH(c.v)}</strong>${idx==0?'<span class="tag">最新</span>':''}<span class="dt">${escH(c.d)}</span><span>${escH(c.t)}</span></div><ul>${c.items.map(it=>'<li>'+escH(it)+'</li>').join('')}</ul></div>`).join('');
+ o.innerHTML=`<div class="mb"><div class="mh"><b>✨ 版本更新日誌</b><span class="ver">v${escH(APP_VER)}</span><span style="flex:1"></span><button id="clC" type="button">關閉</button></div><div class="clb">${isAuto?'<div class="clban"><b>標線竣工圖工具已更新至 v'+escH(APP_VER)+'！</b><br>以下是本次新增與優化的功能，之後可隨時點擊左上角版本徽章查看完整歷史紀錄。</div>':''}${body}</div><div class="clft"><span class="nt">目前版本：v${escH(APP_VER)}（所有案件資料均儲存在本機瀏覽器）</span><button id="clOk" class="pri" type="button">我知道了</button></div></div>`;
+ document.body.appendChild(o);
+ const close=()=>{markVerSeen();o.remove()};
+ o.querySelector('#clC').onclick=close;o.querySelector('#clOk').onclick=close;o.onclick=e=>{if(e.target===o)close()};
+}
+$('verb').textContent='v'+APP_VER;
+$('verb').onclick=()=>openChangelog(false);
+(()=>{let seen='';try{seen=localStorage.getItem(VER_KEY)||''}catch(e){}if(seen!==APP_VER){$('verb').classList.add('new');setTimeout(()=>openChangelog(true),250)}})();
 // ===== 觸控縮放 / 縮放按鈕 / 使用說明 =====
 (()=>{const cv=$('cv'),PT=new Map();let pin=null,was=false;
  const zoomAt=(p,z)=>{const z0=VW.z,r=z/z0;VW.dx=(p[0]-VC[0])-(p[0]-VC[0]-VW.dx)*r;VW.dy=(p[1]-VC[1])-(p[1]-VC[1]-VW.dy)*r;VW.z=z;sheet()};
