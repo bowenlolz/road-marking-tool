@@ -197,14 +197,14 @@ function dashLine(p,c,w,on,off,L){const n=Math.min(p.N,3),pit=on+off,P=[];for(le
 function lineSet(p,rows,ex){const s=Math.min(p.L,12),P=[];
  rows.forEach(([y,w,c,d])=>{if(d)dashes([[0,y],[s,y]],Array.isArray(d)?d[0]:4,Array.isArray(d)?d[1]:6).forEach(g=>P.push(pl(g,w,c)));else P.push(pl([[0,y],[s,y]],w,c))});
  if(p.L>12)P.push(...brk(s*.6,rows[0][0]));const y0=Math.min(...rows.map(r=>r[0])),r=rows[0];
- P.push(dm([0,y0],[s,y0],'L='+fmm(p.L),1,34),dm([s,r[0]-r[1]/2],[s,r[0]+r[1]/2],fm(r[1]),1,14));return P.concat(ex?ex(s):[])}
+ P.push(dm([0,y0],[s,y0],(p.nm||'La')+'='+fmm(p.L),1,34),dm([s,r[0]-r[1]/2],[s,r[0]+r[1]/2],fm(r[1]),1,14));return P.concat(ex?ex(s):[])}
 function stalls(N,L,W,c,w=.1){const P=[pl([[0,0],[N*L,0]],w,c)];for(let j=0;j<=N;j++)P.push(pl([[j*L,0],[j*L,W]],w,c));
  P.push(pl([[-.4,W],[N*L+.4,W]],.03,C.GY),nt(N*L+1,W,'路緣'),dm([0,0],[L,0],'L='+fmm(L),1,16),dm([N*L,0],[N*L,W],'W='+fmm(W),1,16),dm([0,-.05],[0,.05],'10',-1,12));return P}
 function uBox(N,Li,Wi,c,nd){const P=[];for(let j=0;j<N;j++){const x=j*(Li+.2)+.1;P.push(pl([[x,.1+Wi],[x,.1],[x+Li,.1],[x+Li,.1+Wi]],.1,c))}
  if(!nd)P.push(dm([.1,.1],[.1+Li,.1],'Li='+fmm(Li),1,16),dm([N*(Li+.2),.1],[N*(Li+.2),.1+Wi],'Wi='+fmm(Wi),1,16));return P}
 function crossG(p,zebra){const P=[],h=(p.N-1)*1.2+.4;if(zebra)P.push(rect(0,0,p.Ld,h,C.G));for(let i=0;i<p.N;i++)P.push(rect(0,i*1.2,p.Ld,.4,C.W));
  P.push(dm([0,0],[p.Ld,0],'Ld='+fmm(p.Ld),1,16),dm([0,h],[0,0],'La='+fmm(h),1,16),dm([p.Ld,0],[p.Ld,.4],'40',1,14),dm([p.Ld,.4],[p.Ld,1.2],'80',1,14),nt(p.Ld/2,h+.5,'N='+p.N+'條'));return P}
-function guideG(L){const P=[];[-.1,0,.1].forEach(y=>P.push(pl([[0,y],[Math.min(L,12),y]],.05,C.W)));P.push(dm([0,.1],[Math.min(L,12),.1],'L='+fmm(L),-1,16),dm([Math.min(L,12),-.125],[Math.min(L,12),.125],'5/5/5',1,14));if(L>12)P.push(...brk(Math.min(L,12)*.6,0));return P}
+function guideG(L){const P=[];[-.1,0,.1].forEach(y=>P.push(pl([[0,y],[Math.min(L,12),y]],.05,C.W)));P.push(dm([0,.1],[Math.min(L,12),.1],'Ld='+fmm(L),-1,16),dm([Math.min(L,12),-.125],[Math.min(L,12),.125],'5/5/5',1,14));if(L>12)P.push(...brk(Math.min(L,12)*.6,0));return P}
 function polyCalc(p){return p.shape=='dia'?[[0,p.b/2],[p.a/2,0],[p.a,p.b/2],[p.a/2,p.b]]:polyShape(p)}
 function polyShape(p){const a=p.a,b=p.b;return p.shape=='rect'?[[0,0],[a,0],[a,b],[0,b]]:p.shape=='dia'?(()=>{const h=b/2,R=(a*a/4+h*h)/(2*h),t=Math.asin(Math.min(1,a/2/R)),n=14,o=[];for(let i=0;i<=n;i++){const u=-t+2*t*i/n;o.push([a/2+R*Math.sin(u),b/2-(R*Math.cos(u)-(R-h))])}for(let i=n-1;i>0;i--){const u=-t+2*t*i/n;o.push([a/2+R*Math.sin(u),b/2+(R*Math.cos(u)-(R-h))])}return o})():[[0,b],[a,b],[0,0]]}
 function perim(pts){let s=0;for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];s+=Math.hypot(b[0]-a[0],b[1]-a[1])}return s}
@@ -218,7 +218,7 @@ function polyG(p,w,pitch,hw,ang,mode){const pts=polyShape(p),c=p.col=='y'?C.Y:C.
   for(let t=-R;t<L;t+=st){const A=[m0[0]+ux*t,m0[1]+uy*t];[[1,-1],[1,1]].forEach(d=>{const sg=clipSeg(pts,A,[A[0]+d[0]*R,A[1]+d[1]*R]);if(sg)P.push(pl(sg,hw,c))})}}
  else if(pitch)hatch(pts,ang,pitch).forEach(s=>P.push(pl(s,hw,c)));
  P.push(dm([0,p.b],[p.a,p.b],'a='+fmm(p.a),-1,16),dm([0,0],[0,p.b],'b='+fmm(p.b),-1,16),nt(p.a/2,-.5,"La="+fmm(p.La)+"  A'="+fmm(p.A)+"㎡"));return P}
-function gen14(p,icons){const W=p.W,H=p.H,c=C.W,P=[rect(0,0,W,.2,c),rect(0,H-.2,W,.2,c),rect(0,0,.1,H,c),rect(W-.1,0,.1,H,c),dm([0,0],[W,0],'W='+fmm(W),1,16),dm([0,0],[0,H],'H='+fmm(H),-1,16),dm([W,0],[W,.2],'20',1,12),dm([W-.1,H/2],[W,H/2],'10',-1,12)];
+function gen14(p,icons){const W=p.W,H=p.H,c=C.W,P=[rect(0,0,W,.2,c),rect(0,H-.2,W,.2,c),rect(0,0,.1,H,c),rect(W-.1,0,.1,H,c),dm([0,0],[W,0],'Lf='+fmm(W),1,16),dm([0,0],[0,H],'Ls='+fmm(H),-1,16),dm([W,0],[W,.2],'20',1,12),dm([W-.1,H/2],[W,H/2],'10',-1,12)];
  if(icons){P.push(...mv(zm(rider(),Math.min(W,H)*.2),W/2,H*.45),...mv(smallArrow('a'),W*.25,H-.5),...mv(smallArrow('b'),W*.75,H-.5))}return P}
 function gen16(p,full,ref){const L=p.L,W=p.W,lc=ref?C.GY:C.W,P=[pl([[0,0],[0,L]],.1,lc),pl([[W,0],[W,L]],.1,lc),dm([0,L],[W,L],'W='+fmm(W),-1,16),dm([0,0],[0,L],'L='+fmm(p.L),-1,16)];
  if(full){P.push(rect(.05,0,W-.1,L,C.BR));if(!ref)for(let i=0;i<(p.n||1);i++)P.push(...mv(zm(bike(),.9),W/2,Math.min(L/2,1+i*3)))}return P}
@@ -232,16 +232,16 @@ const selCol=P_('col','顏色','w',{t:'sel',o:[['w','白色(於車道線)'],['y'
 const QP=P_('Q','處數/組數',1);
 const IT=[];
 const add=o=>{IT.push(o)};
-const LI=(id,c,n,rule,sp,rows,coef,ex,chk)=>add({id,c,n,rule,sp,chk,p:[pL()],e:'L*'+coef,f:'A=La×'+coef,lin:['L',coef],gen:p=>lineSet(p,rows,ex)});
+const LI=(id,c,n,rule,sp,rows,coef,ex,chk)=>add({id,c,n,rule,sp,chk,p:[pL()],e:'L*'+coef,f:'A=La×'+coef.replace(/\*/g,'×'),lin:['L',coef],gen:p=>lineSet(p,rows,ex)});
 const DI=(id,c,n,rule,sp,col,w,on,off)=>add({id,c,n,rule,sp:sp+'(段長、間距可調整)',p:[pL('總長(m)',1),P_('on','線段長(m)',on),P_('off','間距(m)',off),aN(p=>Math.max(1,Math.round((p.L+(+p.off||off))/((+p.on||on)+(+p.off||off))-1e-9)))],e:`N*on*${w}`,f:`A=N×線段長×${w}`,pr:r=>[[0,w,col,[+r.on>0?+r.on:on,+r.off>=0&&r.off!==''&&r.off!=null?+r.off:off]]],gen:p=>dashLine(p,col,w,+p.on>0?+p.on:on,+p.off>=0?+p.off:off)});
-const FX=(id,c,n,rule,sp,col,area,gen,chk,k)=>add({id,c,n,rule,sp,chk,p:[QP],e:'Q*'+area,f:'A='+area,lin:['Q',area],gen:p=>gen(p),k});
+const FX=(id,c,n,rule,sp,col,area,gen,chk,k)=>add({id,c,n,rule,sp,chk,p:[QP],e:'Q*'+area,f:'A='+area.replace(/\*/g,'×')+'(每處)',lin:['Q',area],gen:p=>gen(p),k});
 const PC={'19c':'0.06','19d':'0.9','19e':'0.9','19f':'0.06','20e':'0.5*0.5','21b':'1.0*2.5','22':'1.0*2.5','23':'1.0*2.5','31a':'1.0*2.5'};
 const TXF=(id,c,n,rule,sp,col,t,cw,ch,e,chk)=>{if(PC[id]){TXN(id,c,n,rule,sp,col,t,cw,ch,PC[id],false,chk);IT[IT.length-1].full=t;return}add({id,c,n,rule,sp,chk,p:[QP],e:'Q*'+e,f:'A='+e,lin:['Q',e],gen:p=>vtext(t,0,0,ch,cw,col,true)})};
-const TXN=(id,c,n,rule,sp,col,t,cw,ch,coef,horiz,chk)=>add({id,c,n,rule,sp,chk,p:[P_('t','標字內容',t,{t:'txt'}),P_('N','字數 N(空白=依內容)',null,{auto:p=>String(p.t||'').length||1})],e:'N*'+coef,f:'A=字數N×'+coef,lin:['N',coef],gen:p=>{const s=(p.t||'').padEnd(p.N,'○').slice(0,p.N);return horiz?htext(s,0,0,ch,cw,col):vtext(s,0,0,ch,cw,col,true)}});
+const TXN=(id,c,n,rule,sp,col,t,cw,ch,coef,horiz,chk)=>add({id,c,n,rule,sp,chk,p:[P_('t','標字內容',t,{t:'txt'}),P_('N','字數 N(空白=依內容)',null,{auto:p=>String(p.t||'').length||1})],e:'N*'+coef,f:'A=字數N×'+coef.replace(/\*/g,'×'),lin:['N',coef],gen:p=>{const s=(p.t||'').padEnd(p.N,'○').slice(0,p.N);return horiz?htext(s,0,0,ch,cw,col):vtext(s,0,0,ch,cw,col,true)}});
 [['w','路面邊線(圓弧轉彎)','§183',0.15,'白實線 線寬15cm',C.W],['y','禁止停車線(圓弧轉彎)','§168',0.1,'黃實線 線寬10cm',C.Y],['r','禁止臨時停車線(圓弧轉彎)','§169',0.1,'紅色實線 線寬10cm',C.R]].forEach(([k,n,rule,w,sp,col])=>add({id:'ARC_'+k,c:{w:'3-1',y:'10-1',r:'11-1'}[k],n,rule,sp:sp+';轉彎圓弧,弧長=半徑×轉角(也可直接填弧長)',
  p:[P_('R','半徑 R(m)',6),P_('A','轉角(度)',90),P_('dir','轉向(沿行進方向)','l',{t:'sel',o:[['l','向左轉'],['r','向右轉']]}),P_('L','弧長 L(m,空白=半徑×轉角)',null,{auto:p=>r3((+p.R||0)*(+p.A||0)*Math.PI/180)})],
  e:'L*'+w,f:'A=弧長L×'+w,lin:['L',''+w],
- gen:p=>{const R=+p.R||0,A=+p.A||0,n=Math.max(2,Math.ceil(A/5)),sg=p.dir=='r'?1:-1,pts=[];for(let i=0;i<=n;i++){const t=A*i/n*Math.PI/180;pts.push([R*Math.sin(t),sg*R*(1-Math.cos(t))])}return[pl(pts,w,col),dm([0,0],[0,sg*R],'R='+r3(R),1,16)]}}));
+ gen:p=>{const R=+p.R||0,A=+p.A||0,n=Math.max(2,Math.ceil(A/5)),sg=p.dir=='r'?1:-1,pts=[];for(let i=0;i<=n;i++){const t=A*i/n*Math.PI/180;pts.push([R*Math.sin(t),sg*R*(1-Math.cos(t))])}return[pl(pts,w,col),dm([0,0],[0,sg*R],'R='+r3(R),1,16),nt(R*.55,sg*R*.2,'弧長 L='+fmm(p.L))]}}));
 DI('1','1','車道線','§182','白虛線 線寬10cm;段長4m 間距6m',C.W,.1,4,6);
 DI('2','2','行車分向線','§181','黃虛線 線寬10cm;段長4m 間距6m',C.Y,.1,4,6);
 LI('3','3','路面邊線','§183','白實線 線寬15cm',[[0,.15,C.W]],'0.15',s=>[pl([[-.2,-.45],[s+.2,-.45]],.02,C.GY),nt(s+.9,-.45,'路緣')]);
@@ -339,10 +339,10 @@ const SUBS={
 function subsOf(en){const it=BYID[en.id];if(!it||!it.macro||!SUBS[it.id])return null;const r=res(it,en.v),x=+en.x||0,y=+en.y||0,a=+en.a||0,ra=a*Math.PI/180,c=Math.cos(ra),sn=Math.sin(ra);return SUBS[it.id](r).map(([id,v,lx,ly,la])=>({id,v,x:x+lx*c+ly*sn,y:y+lx*sn-ly*c,a:a+la}))}
 MC.forEach(m=>{if(SUBS[m.id])m.gen=p=>planPrims({id:m.id,v:p,x:0,y:0,a:0}).filter(g=>g.k!='nt');m.macro=1;m.c={M14:'14組',M16:'16組',M5a:'5組',M20a:'20a組',M20d:'20d組',M31:'31組'}[m.id]||'★';IT.push(m)});
 const BNC={w:['白色',C.W],y:['黃色',C.Y],r:['紅色',C.R],b:['藍色',C.B],g:['綠色',C.G],p:['粉紅色',C.P]};
-add({id:'BN',c:'11-2',n:'直線標線(顏色可選)',rule:'依設計/派工',sp:'骨材標線實線;顏色、線寬可選;面積=長度×線寬',p:[pL('長度 L(m)',1),P_('w','線寬(m)',.1),P_('col','顏色','w',{t:'sel',o:Object.keys(BNC).map(k=>[k,BNC[k][0]])})],e:'L*w',f:'A=L×線寬',pr:r=>[[0,+r.w||.1,(BNC[r.col]||BNC.w)[1]]],gen:p=>lineSet({L:p.L},[[0,+p.w||.1,(BNC[p.col]||BNC.w)[1]]])});
+add({id:'BN',c:'11-2',n:'直線標線(顏色可選)',rule:'依設計/派工',sp:'骨材標線實線;顏色、線寬可選;面積=長度×線寬',p:[pL('長度 L(m)',1),P_('w','線寬(m)',.1),P_('col','顏色','w',{t:'sel',o:Object.keys(BNC).map(k=>[k,BNC[k][0]])})],e:'L*w',f:'A=L×線寬',pr:r=>[[0,+r.w||.1,(BNC[r.col]||BNC.w)[1]]],gen:p=>lineSet({L:p.L,nm:'L'},[[0,+p.w||.1,(BNC[p.col]||BNC.w)[1]]])});
 add({id:'TR',c:'管溝',n:'管溝範圍(不計面積)',sp:'標示管溝開挖範圍;開啟「管溝模式」後,線類標線只計算落在管溝內的長度',noarea:1,p:[pL('管溝長 L(m)',5),P_('W','管溝寬 W(m)',1)],e:'0',f:'',gen:p=>{const L=+p.L||0,h=(+p.W||0)/2,q=[[0,-h],[L,-h],[L,h],[0,h],[0,-h]],P=[];dashes(q,.3,.2).forEach(g=>P.push(pl(g,.04,C.BR)));P.push(dm([0,-h],[L,-h],'L='+fmm(L),1,14),dm([L,-h],[L,h],'W='+fmm(2*h),1,14));return P}});
 add({id:'TXT',c:'註記',n:'路名/文字註記(不計面積)',sp:'自訂路名/文字(可選顏色、字高、直排),僅標示於竣工圖',noarea:1,p:[P_('t','文字','中正路',{t:'txt'}),P_('h','字高(m)',1.5),P_('v','排列','h',{t:'sel',o:[['h','橫排'],['v','直排']]}),P_('col','顏色','b',{t:'sel',o:[['b','藍色'],['w','白/黑色'],['r','紅色'],['y','黃色']]})],e:'0',f:'',gen:p=>{const t=String(p.t||''),h=+p.h||1.5,c={b:C.B,w:C.W,r:C.R,y:C.Y}[p.col]||C.B;return[...t].map((ch,i)=>p.v=='v'?tx(0,(i+.5)*h*1.1,h,ch,c,h):tx((i+.5)*h*1.05,0,h,ch,c,h))}});
-add({id:'REF',c:'參考',n:'參考線(道路邊界/中心線,不計面積)',sp:'灰色參考線,僅標示於竣工圖',noarea:1,p:[pL('長度(m)',20),P_('st','線型','d',{t:'sel',o:[['d','虛線'],['s','實線']]})],e:'0',f:'',gen:p=>lineSet(p,[[0,.05,C.GY]])});
+add({id:'REF',c:'參考',n:'參考線(道路邊界/中心線,不計面積)',sp:'灰色參考線,僅標示於竣工圖',noarea:1,p:[pL('長度(m)',20),P_('st','線型','d',{t:'sel',o:[['d','虛線'],['s','實線']]})],e:'0',f:'',gen:p=>lineSet({...p,nm:'L'},[[0,.05,C.GY]])});
 const CFGK='mkcfg';let CFG={over:{},custom:[]};try{const j=JSON.parse(localStorage.getItem(CFGK)||'null');if(j&&typeof j=='object')CFG={over:j.over||{},custom:Array.isArray(j.custom)?j.custom:[],order:Array.isArray(j.order)?j.order:null}}catch(e){}
 const CCOL={w:C.W,y:C.Y,r:C.R,g:C.G,b:C.B},CCOLN={w:'白色',y:'黃色',r:'紅色',g:'綠色',b:'藍色'};
 const CTYPES={solid:'實線(長度×線寬)',dash:'虛線(總長、段長、間距)',fixed:'固定圖形(每處面積)',rect:'矩形(長×寬×數量)',text:'標字(字數×單字面積)'};
@@ -414,7 +414,7 @@ Object.keys(CFG.over).forEach(id=>{const x=BYID[id],o=CFG.over[id];if(!x||x.cust
 
 
 // ===== 數字對照(示意圖下方說明) =====
-const XLN=w=>['La＝標線的整段長度(圖上 L)',w];
+const XLN=w=>['La＝標線的整段長度(圖上 La)',w];
 const XST=['N＝格數;L＝每格長(圖上 L);W＝格寬(圖上 W)','N×L＝靠車道側的長邊線','(N+1)×W＝各格之間與兩端的橫線','0.1＝線寬10cm'];
 const XDS=(w,a,b)=>['N＝線段數(空白時依總長自動算)','線段長＝每段實線的長度(圖上 '+a+');間距＝圖上 '+b,w+'＝線寬(圖上線旁的數字,單位公分)'];
 const XPL=(w,k,kt)=>['La＝外框整段長(三邊或四邊的周長,空白時由 a、b 自動算)',w+'＝外框線寬',"A'＝外框包圍的面積(空白時由 a、b 自動算)"].concat(k?[k+'＝'+kt]:[]);
@@ -425,14 +425,14 @@ const XP={_Q:['算式的數字＝每處的面積(㎡);有乘號者為圖上標�
 '7a':XLN('2×0.1＝2條×線寬10cm'),'8a':XLN('2×0.1＝2條×線寬10cm'),'9a':XLN('2×0.1＝2條×線寬10cm'),'16a':XLN('2×0.1＝2條×線寬10cm'),
 '8b':['La＝整段長度(實線)','N×段長＝虛線的實際線段總長','0.1＝線寬10cm'],'9b':['La＝整段長度(實線)','N×段長＝虛線的實際線段總長','0.1＝線寬10cm'],
 'ARC_w':['弧長L＝半徑R×轉角×π÷180(可直接填實量弧長)','0.15＝線寬15cm'],'ARC_y':['弧長L＝半徑R×轉角×π÷180(可直接填實量弧長)','0.1＝線寬10cm'],'ARC_r':['弧長L＝半徑R×轉角×π÷180(可直接填實量弧長)','0.1＝線寬10cm'],
-'BN':['L＝長度','線寬＝輸入的線寬(公尺)'],
+'BN':['L＝長度(圖上 L)','線寬＝輸入的線寬(公尺)'],
 '5a':['N＝條紋數(空白時依行穿道寬 La 自動算)','Ld＝每條條紋的長度(圖上 Ld)','0.4＝條紋寬40cm(圖上 40);條紋間隔80cm(圖上 80)'],
 '5b':['Ld×La＝綠底整塊面積(圖上 Ld、La)','A(白)＝白條紋面積＝N×Ld×0.4,綠色面積要扣掉'],
-'5c':['Ld＝引導線長度(圖上 L)','0.05＝每條線寬5cm','第一個 ×3＝3條','第二個 ×3＝厚度6mm÷標準厚2mm'],
+'5c':['Ld＝引導線長度(圖上 Ld)','0.05＝每條線寬5cm','第一個 ×3＝3條','第二個 ×3＝厚度6mm÷標準厚2mm'],
 '12b':['N＝每排段數×排數','0.6＝每段長60cm(圖上 60)','0.3＝線寬30cm(圖上 30);段與段間距40cm(圖上 40)'],
 '13':['W、B＝外框的寬與長(圖上 W、B)','(W+B)×2×0.2＝外線周長×外線寬20cm','(W−0.4)(B−0.4)＝扣掉兩側外線後的內部面積','÷D²×(D²−(D−0.1)²)＝內線(寬10cm、間隔D、兩個方向交叉)所佔的比例'],
 '13i':['W、B＝復舊區塊的寬與長(不含外線)','÷D²×(D²−(D−0.1)²)＝內線(寬10cm、間隔D、兩個方向交叉)所佔的比例'],
-'14a':['Lf＝前後線的計價長度(圖上 W 方向,線寬20cm)','0.2＝前後線寬','Ls＝二側線的計價長度(圖上 H 方向,線寬10cm)','0.1＝二側線寬'],
+'14a':['Lf＝前後線的計價長度(圖上 Lf,線寬20cm)','0.2＝前後線寬','Ls＝二側線的計價長度(圖上 Ls,線寬10cm)','0.1＝二側線寬','注意:圖上前後、二側各畫2條,算式只算 Lf、Ls 各一次;若前後(或二側)兩條都要計價,Lf(或 Ls)請填兩條的合計長度'],
 '15':['L1＝每格長(圖上 L1)','L2−0.3＝寬扣掉上下兩條線寬(2×15cm)','×2＝對邊各2條','0.15＝線寬15cm(圖上 15)'],
 '16c':['W＝兩條白線的中心距(圖上 W)','W−0.1＝扣掉兩側各半條線寬','L＝長度(圖上 L)'],
 '19a':XST,'20a_w':XST,'20d_w':XST,'25a':XST,
@@ -570,6 +570,7 @@ function pv(){const it=cur();if(!it)return;const err=draftError();$('inputError'
 function explainHTML(it,en,t){const r=res(it,en.v),ar=isNaN(t.ar)?'—':t.ar+' ㎡';let h='<b style="font-size:13px">面積:'+ar+'</b>';
  if(it.macro){let ps=[];try{ps=expand(en)}catch(e){}h+='<br>整組,以下各項分別計算後合計:'+ps.map(x=>'<br>・'+htmlSafe(x.it.c+' '+x.it.n)+':'+htmlSafe((x.it.f||'').replace(/^A=/,''))+' = '+r3(areaR(x.it,x.r))+'㎡').join('')}
  else if(!it.noarea){let sb='';try{sb=subst(it.e,r).replace(/\*/g,'×').replace(/\//g,'÷')}catch(e){}h+='<br>算式:'+htmlSafe(it.f||'')+'<br>代入:'+htmlSafe(sb)+' = '+ar}
+ if(trOn(site())&&!it.noarea)h+='<br><span class="wr">管溝模式開啟中:這裡是整個圖形的面積;加入後,明細與計算式只計管溝內的部分。</span>';
  const xs=it.x||(XP[it.id]||(it.lin&&it.lin[0]=='Q'?XP._Q:null));if(xs&&xs.length)h+='<div class="xp"><b>數字對照(圖上標註的位置)</b>'+xs.map(z=>'<br>・'+htmlSafe(z)).join('')+'</div>';return h}
 function refresh(){
  $('site').innerHTML='';S.sites.forEach((s,i)=>$('site').add(new Option(siteLabel(i),i)));$('site').value=S.cur;if($('mngSite'))$('mngSite').textContent='📁 管理('+S.sites.length+')';$('no').value=site().no;$('ad').value=site().ad;if(document.activeElement!==$('ct'))$('ct').value=site().ct!=null?site().ct:report(site()).join('\n');if(document.activeElement!==$('cfs'))$('cfs').value=site().cfs||'';
