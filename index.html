@@ -26,7 +26,7 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 @media print{body>*:not(#P){display:none!important}#P{display:block!important}#P img{max-width:100%;max-height:136mm;display:block;margin:0 auto;page-break-after:always}#P pre{font:11px "Microsoft JhengHei";white-space:pre-wrap}@page{size:A5 landscape;margin:6mm}}
 </style></head><body>
 <div id="L">
-<div class="topb"><span class="ttl">標線竣工圖</span><button id="verb" class="ver" type="button" title="查看版本與更新日誌">v1.4.1</button><span style="flex:1"></span><button id="hpb" type="button" title="使用說明">📖 說明</button><button id="cfgb" type="button" title="標線項目設定">⚙ 設定</button></div>
+<div class="topb"><span class="ttl">標線竣工圖</span><button id="verb" class="ver" type="button" title="查看版本與更新日誌">v1.4.2</button><span style="flex:1"></span><button id="hpb" type="button" title="使用說明">📖 說明</button><button id="cfgb" type="button" title="標線項目設定">⚙ 設定</button></div>
 <div id="saveState" class="nt" role="status" aria-live="polite">準備讀取案件…</div><div class="cbar"><div class="crow"><select id="site" title="快速切換案件"></select></div><div class="cact"><button id="addSite" type="button" title="建立新的空白案件">＋新案</button><button id="dupSite" type="button" title="複製目前案件作為新案/範本">📋 複製</button><button id="mngSite" type="button" title="開啟多案件管理視窗">📁 管理(1)</button></div></div>
 <h4>案號 / 地址</h4>
 <div class="nt" style="margin:0">下方計算式文字可直接修改(留空白格式請用換行),字級可調。</div><input id="no" placeholder="案號 例:A000000001" style="width:100%"><input id="ad" placeholder="地址 例:中正路100號" style="width:100%">
@@ -128,8 +128,9 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 <div id="toast"></div>
 <script>
 // ===== 版本與更新日誌 =====
-const APP_VER='1.4.1',VER_KEY='mkver';
+const APP_VER='1.4.2',VER_KEY='mkver';
 const CHANGELOG=[
+ {v:'1.4.2',d:'2026-12-20',t:'虛線改以實際線段長度計算',items:['虛線(車道線、行車分向線、穿越虛線、轉彎線、公車停靠區導引線,以及單向禁止超車、單向禁止變換車道線的虛線部分)改為「總長範圍內實際有畫線的長度×線寬」,最後一段不滿整段時只算實際長度;一般模式與管溝模式算法一致。','原本的「段數 N」欄改為「虛線實際線段總長 Lp」,空白自動計算,也可直接填實量長度。','舊案件:手動填過段數的保留原面積;段數留空白的會改用實際長度,面積可能略減。']},
  {v:'1.4.1',d:'2026-12-20',t:'枕木紋白條+綠底整組',items:['新增「5a+5b組 枕木紋行人穿越道整組(白條+綠底,面積分開計)」:一次畫出白條紋與綠底,白條紋算進一般標線合計,綠底以骨材標線另計。']},
  {v:'1.4.0',d:'2026-12-20',t:'示意圖數字對照',items:['示意圖移到「輸入尺寸」正下方,並放大尺寸標註。','示意圖下方新增「算式、代入、數字對照」:說明算式裡每個代號與數字對應圖上的哪個位置。','項目說明的設置規則條號旁新增「查條文」連結。','自行車穿越道兩線中心距預設值由 1.1 改為 1.3 公尺(設置規則:兩線間隔至少 1.2 公尺);舊案件中寬度留空白的自行車穿越道會跟著改用 1.3,有填數字的不變。','機慢車停等區線(14a、14組):改成先填框寬、框深來畫圖,另填 Lf、Ls 為實際要畫的 20cm 線、10cm 線總長;空白時以四條線都畫計算。舊案件維持原本的面積。','虛線(車道線、行車分向線、穿越虛線等)的自動段數改為「圖上實際畫出幾段就算幾段」,修正總長 10、20、30 公尺等長度多算一段的問題;段數留空白的舊案件會跟著更正。','網狀線(13)內線與親子車格標字(20e)改回契約原算式:(W−0.2)(B−0.2)、每處 0.25㎡;舊案件的這兩項面積會跟著改變。','線類標線的長度改為必填:沒填長度不能加入,避免誤用預設的 1 公尺;舊案件不受影響。','綠斑馬(5b):綠底改畫滿整個長度 La,圖面與算式一致;管溝模式改為「管溝內綠底−管溝內白條」,只挖到白條時不再計入綠色面積。','管溝模式的線類標線:管溝只要碰到線寬的任一部分,該段就以整個線寬計(原本只看中心線,壓到線邊會漏算)。','修正計算式中 L1、L2 等代號沒有換成數字的問題(機慢車左轉待轉區線)。']},
  {v:'1.3.1',d:'2026-12-19',t:'計算與資料防呆',items:['檢查標線尺寸與數量，防止負面積或無效輸入。','管溝模式缺少管溝時顯示警告，匯出前要求確認。','自動存檔狀態提示；專案匯入先驗證格式與標線項目，避免無聲遺失。','限制自訂公式的運算內容，並安全顯示備註與項目文字。']},
@@ -192,9 +193,9 @@ function vtext(s,cx,cy,ch,cw,c,dim){const n=s.length,gap=ch*.4,H=n*ch+(n-1)*gap,
 function htext(s,cx,cy,ch,cw,c){const n=s.length,gap=cw*.15,W=n*cw+(n-1)*gap,P=[];for(let i=0;i<n;i++)P.push(tx(cx-W/2+i*(cw+gap)+cw/2,cy,ch,s[i],c,cw));
  P.push(dm([cx-W/2,cy+ch/2],[cx-W/2+cw,cy+ch/2],fm(cw),-1,12),dm([cx+W/2+.05,cy-ch/2],[cx+W/2+.05,cy+ch/2],fm(ch),1,12));return P}
 // ===== 共用產生器 =====
-function dashLine(p,c,w,on,off,L){const n=Math.min(p.N,3),pit=on+off,P=[];for(let i=0;i<n;i++)P.push(pl([[i*pit,0],[i*pit+on,0]],w,c));
+function dashLine(p,c,w,on,off,L){const pit=on+off,Nn=dashCnt(p.L,on,off),n=Math.min(Nn,3),P=[];for(let i=0;i<n;i++)P.push(pl([[i*pit,0],[Math.min(i*pit+on,Nn<=3?+p.L||i*pit+on:1e9),0]],w,c));
  P.push(dm([0,0],[on,0],fm(on),1,16));if(n>1)P.push(dm([on,0],[pit,0],fm(off),-1,16));P.push(dm([0,w/2],[0,-w/2],fm(w),1,14));
- if(p.N>3)P.push(nt(n*pit-off+.6,0,'… 共'+p.N+'段'));P.push(dm([0,0],[n*pit-off,0],'L='+fmm(p.L)+' (N='+p.N+')',1,34));return P}
+ if(Nn>3)P.push(nt(n*pit-off+.8,.5,'…(以下相同)'));P.push(dm([0,0],[Nn<=3?Math.max(+p.L||0,.01):n*pit-off,0],'L='+fmm(p.L),1,34),nt((Nn<=3?+p.L||1:n*pit-off)/2,-1.1,'實際線段總長 Lp='+fmm(p.Lp)));return P}
 function lineSet(p,rows,ex){const s=Math.min(p.L,12),P=[];
  rows.forEach(([y,w,c,d])=>{if(d)dashes([[0,y],[s,y]],Array.isArray(d)?d[0]:4,Array.isArray(d)?d[1]:6).forEach(g=>P.push(pl(g,w,c)));else P.push(pl([[0,y],[s,y]],w,c))});
  if(p.L>12)P.push(...brk(s*.6,rows[0][0]));const y0=Math.min(...rows.map(r=>r[0])),r=rows[0];
@@ -229,13 +230,14 @@ function genNet(p){const W=p.W,B=p.B,c=C.Y,R=[[0,0],[W,0],[W,B],[0,B]],P=[pl(R,.
 const P_=(k,l,d,o)=>({k,l,d,...o});
 const pL=(l,d)=>P_('L',l||'整段長 La(m)',d||1,(d||1)==1?{req:1}:{});
 const dashCnt=(L,on,off)=>Math.max(1,Math.ceil((+L||0)/(on+off)-1e-9));
-const aN=(f)=>P_('N','段數 N(空白=圖上畫出的段數)',null,{auto:f});
+const dashLen=(L,on,off)=>{L=+L||0;const pit=on+off,n=Math.floor(L/pit+1e-9);return r3(n*on+Math.min(Math.max(L-n*pit,0),on))};
+const aN=(f)=>P_('Lp','虛線實際線段總長 Lp(m,空白=自動)',null,{auto:f});
 const selCol=P_('col','顏色','w',{t:'sel',o:[['w','白色(於車道線)'],['y','黃色(其餘)']]});
 const QP=P_('Q','處數/組數',1);
 const IT=[];
 const add=o=>{IT.push(o)};
 const LI=(id,c,n,rule,sp,rows,coef,ex,chk)=>add({id,c,n,rule,sp,chk,p:[pL()],e:'L*'+coef,f:'A=La×'+coef.replace(/\*/g,'×'),lin:['L',coef],gen:p=>lineSet(p,rows,ex)});
-const DI=(id,c,n,rule,sp,col,w,on,off)=>add({id,c,n,rule,sp:sp+'(段長、間距可調整)',p:[pL('總長(m)',1),P_('on','線段長(m)',on),P_('off','間距(m)',off),aN(p=>dashCnt(p.L,+p.on>0?+p.on:on,+p.off>=0&&p.off!==''&&p.off!=null?+p.off:off))],e:`N*on*${w}`,f:`A=N×線段長×${w}`,pr:r=>[[0,w,col,[+r.on>0?+r.on:on,+r.off>=0&&r.off!==''&&r.off!=null?+r.off:off]]],gen:p=>dashLine(p,col,w,+p.on>0?+p.on:on,+p.off>=0?+p.off:off)});
+const DI=(id,c,n,rule,sp,col,w,on,off)=>add({id,c,n,rule,sp:sp+'(段長、間距可調整)',p:[pL('總長(m)',1),P_('on','線段長(m)',on),P_('off','間距(m)',off),aN(p=>dashLen(p.L,+p.on>0?+p.on:on,+p.off>=0&&p.off!==''&&p.off!=null?+p.off:off))],e:`Lp*${w}`,f:`A=Lp×${w}`,lin:['Lp',''+w],pr:r=>[[0,w,col,[+r.on>0?+r.on:on,+r.off>=0&&r.off!==''&&r.off!=null?+r.off:off]]],gen:p=>dashLine(p,col,w,+p.on>0?+p.on:on,+p.off>=0?+p.off:off)});
 const FX=(id,c,n,rule,sp,col,area,gen,chk,k)=>add({id,c,n,rule,sp,chk,p:[QP],e:'Q*'+area,f:'A='+area.replace(/\*/g,'×')+'(每處)',lin:['Q',area],gen:p=>gen(p),k});
 const PC={'19c':'0.06','19d':'0.9','19e':'0.9','19f':'0.06','21b':'1.0*2.5','22':'1.0*2.5','23':'1.0*2.5','31a':'1.0*2.5'};
 const TXF=(id,c,n,rule,sp,col,t,cw,ch,e,chk)=>{if(PC[id]){TXN(id,c,n,rule,sp,col,t,cw,ch,PC[id],false,chk);IT[IT.length-1].full=t;return}add({id,c,n,rule,sp,chk,p:[QP],e:'Q*'+e,f:'A='+e.replace(/\*/g,'×')+'(每處)',lin:['Q',e],gen:p=>vtext(t,0,0,ch,cw,col,true)})};
@@ -255,9 +257,9 @@ LI('6','6','停止線','§170','白實線 線寬40cm',[[0,.4,C.W]],'0.4');
 LI('7a','7a','分向限制線:無分隔島','§165','雙黃實線 線寬10cm',[[-.1,.1,C.Y],[.1,.1,C.Y]],'2*0.1',s=>[nt(s/2,-.6,'← 行車方向'),nt(s/2,.65,'行車方向 →')]);
 LI('7b','7b','分向限制線:有分隔島','§165','單黃實線 線寬10cm',[[0,.1,C.Y]],'0.1',s=>[nt(s/2,-.6,'中央分隔島(單線計算)')]);
 LI('8a','8a','禁止超車線:雙向禁止','§166','雙黃實線 線寬10cm',[[-.1,.1,C.Y],[.1,.1,C.Y]],'2*0.1',s=>[nt(s/2,-.6,'← 行車方向'),nt(s/2,.65,'行車方向 →')]);
-add({id:'8b',c:'8b',n:'禁止超車線:單向禁止',rule:'§166',sp:'單黃實線+黃虛線 線寬10cm;虛:段長4m 間距6m(可調整)',p:[pL(),P_('on','虛線段長(m)',4),P_('off','虛線間距(m)',6),aN(p=>dashCnt(p.L,+p.on>0?+p.on:4,+p.off>=0&&p.off!==''&&p.off!=null?+p.off:6))],e:'L*0.1+N*on*0.1',f:'A=La×0.1+N×段長×0.1',pr:r=>[[-.1,.1,C.Y],[.1,.1,C.Y,[+r.on>0?+r.on:4,+r.off>=0&&r.off!==''&&r.off!=null?+r.off:6]]],gen:p=>lineSet(p,[[-.1,.1,C.Y],[.1,.1,C.Y,[+p.on>0?+p.on:4,+p.off>=0?+p.off:6]]],s=>[nt(s/2,.7,'上:實線 / 下:虛線 N='+p.N+'段')])});
+add({id:'8b',c:'8b',n:'禁止超車線:單向禁止',rule:'§166',sp:'單黃實線+黃虛線 線寬10cm;虛:段長4m 間距6m(可調整)',p:[pL(),P_('on','虛線段長(m)',4),P_('off','虛線間距(m)',6),aN(p=>dashLen(p.L,+p.on>0?+p.on:4,+p.off>=0&&p.off!==''&&p.off!=null?+p.off:6))],e:'L*0.1+Lp*0.1',f:'A=La×0.1+Lp×0.1',pr:r=>[[-.1,.1,C.Y],[.1,.1,C.Y,[+r.on>0?+r.on:4,+r.off>=0&&r.off!==''&&r.off!=null?+r.off:6]]],gen:p=>lineSet(p,[[-.1,.1,C.Y],[.1,.1,C.Y,[+p.on>0?+p.on:4,+p.off>=0?+p.off:6]]],s=>[nt(s/2,.7,'上:實線 / 下:虛線(實際線段總長 Lp='+fmm(p.Lp)+')')])});
 LI('9a','9a','禁止變換車道線:雙向','§167','雙白實線 線寬10cm',[[-.1,.1,C.W],[.1,.1,C.W]],'2*0.1');
-add({id:'9b',c:'9b',n:'禁止變換車道線:單向',rule:'§167',sp:'單白實線+白虛線 線寬10cm;虛:段長4m 間距6m(可調整)',p:[pL(),P_('on','虛線段長(m)',4),P_('off','虛線間距(m)',6),aN(p=>dashCnt(p.L,+p.on>0?+p.on:4,+p.off>=0&&p.off!==''&&p.off!=null?+p.off:6))],e:'L*0.1+N*on*0.1',f:'A=La×0.1+N×段長×0.1',pr:r=>[[-.1,.1,C.W],[.1,.1,C.W,[+r.on>0?+r.on:4,+r.off>=0&&r.off!==''&&r.off!=null?+r.off:6]]],gen:p=>lineSet(p,[[-.1,.1,C.W],[.1,.1,C.W,[+p.on>0?+p.on:4,+p.off>=0?+p.off:6]]],s=>[nt(s/2,.65,'虛線 N='+p.N+'段')])});
+add({id:'9b',c:'9b',n:'禁止變換車道線:單向',rule:'§167',sp:'單白實線+白虛線 線寬10cm;虛:段長4m 間距6m(可調整)',p:[pL(),P_('on','虛線段長(m)',4),P_('off','虛線間距(m)',6),aN(p=>dashLen(p.L,+p.on>0?+p.on:4,+p.off>=0&&p.off!==''&&p.off!=null?+p.off:6))],e:'L*0.1+Lp*0.1',f:'A=La×0.1+Lp×0.1',pr:r=>[[-.1,.1,C.W],[.1,.1,C.W,[+r.on>0?+r.on:4,+r.off>=0&&r.off!==''&&r.off!=null?+r.off:6]]],gen:p=>lineSet(p,[[-.1,.1,C.W],[.1,.1,C.W,[+p.on>0?+p.on:4,+p.off>=0?+p.off:6]]],s=>[nt(s/2,.65,'虛線實際線段總長 Lp='+fmm(p.Lp))])});
 LI('10','10','禁止停車線','§168','黃實線 線寬10cm;距路面邊緣30cm',[[0,.1,C.Y]],'0.1',s=>[pl([[-.2,-.3],[s+.2,-.3]],.02,C.GY),nt(s+.9,-.3,'路緣'),dm([s+.4,-.3],[s+.4,0],'D=30',1,14)]);
 LI('11','11','禁止臨時停車線','§169','紅色實線 線寬10cm;距路面邊緣30cm',[[0,.1,C.R]],'0.1',s=>[pl([[-.2,-.3],[s+.2,-.3]],.02,C.GY),nt(s+.9,-.3,'路緣'),dm([s+.4,-.3],[s+.4,0],'D=30',1,14)]);
 FX('12a','12a','讓路線:白色倒三角形','§172','白色倒三角形;寬120 全長300(上部60實心,其餘空心,框線15cm)',C.W,'1.26',p=>[pg([[-.6,0],[.6,0],[.48,.6],[-.48,.6]],C.W),pl([[-.39,.6],[.39,.6],[0,2.72]],.15,C.W,true),pg([[-.07,2.6],[.07,2.6],[0,3]],C.W),dm([-.6,0],[.6,0],'120',1,14),dm([.7,0],[.7,.6],'60',1,12),dm([-.7,0],[-.7,3],'300',-1,12)],'面積依原圖固定 1.26㎡');
@@ -420,14 +422,14 @@ Object.keys(CFG.over).forEach(id=>{const x=BYID[id],o=CFG.over[id];if(!x||x.cust
 // ===== 數字對照(示意圖下方說明) =====
 const XLN=w=>['La＝標線的整段長度(圖上 La)',w];
 const XST=['N＝格數;L＝每格長(圖上 L);W＝格寬(圖上 W)','N×L＝靠車道側的長邊線','(N+1)×W＝各格之間與兩端的橫線','0.1＝線寬10cm'];
-const XDS=(w,a,b)=>['N＝線段數(空白時依總長自動算)','線段長＝每段實線的長度(圖上 '+a+');間距＝圖上 '+b,w+'＝線寬(圖上線旁的數字,單位公分)'];
+const XDS=(w,a,b)=>['Lp＝總長 L 範圍內實際有畫線的長度合計(不含間距;最後一段不滿整段只算實際長度)','空白時依總長、線段長、間距自動算;也可直接填實量的線段總長','線段長＝每段實線的長度(圖上 '+a+');間距＝圖上 '+b,w+'＝線寬(圖上線旁的數字,單位公分)'];
 const XPL=(w,k,kt)=>['La＝外框整段長(三邊或四邊的周長,空白時由 a、b 自動算)',w+'＝外框線寬',"A'＝外框包圍的面積(空白時由 a、b 自動算)"].concat(k?[k+'＝'+kt]:[]);
 const XTX=(a,t)=>['字數N＝實際繪設的字數(空白時依標字內容)',a+'＝每字面積('+t+',圖上標註為公分)'];
 const XP={_Q:['算式的數字＝每處的面積(㎡);有乘號者為圖上標註的寬×長(公分換算成公尺)','處數＝圖形的個數','處數填 2 以上時圖面仍只畫 1 個;要讓竣工圖和管溝模式逐個對應,請每處各加入一筆'],
 '1':XDS('0.1','400','600'),'2':XDS('0.1','400','600'),'18':XDS('0.15','100','200'),'21a':XDS('0.1','50','50'),'28':XDS('0.1','50','50'),
 '3':XLN('0.15＝線寬15cm(圖上 15)'),'4':XLN('0.1＝線寬10cm'),'6':XLN('0.4＝線寬40cm'),'7b':XLN('0.1＝線寬10cm(單線)'),'10':XLN('0.1＝線寬10cm;D=30 為距路緣30cm'),'11':XLN('0.1＝線寬10cm;D=30 為距路緣30cm'),'34a':XLN('0.15＝線寬15cm'),'13o':XLN('0.2＝外線線寬20cm'),
 '7a':XLN('2×0.1＝2條×線寬10cm'),'8a':XLN('2×0.1＝2條×線寬10cm'),'9a':XLN('2×0.1＝2條×線寬10cm'),'16a':XLN('2×0.1＝2條×線寬10cm'),
-'8b':['La＝整段長度(實線)','N×段長＝虛線的實際線段總長','0.1＝線寬10cm'],'9b':['La＝整段長度(實線)','N×段長＝虛線的實際線段總長','0.1＝線寬10cm'],
+'8b':['La＝整段長度(實線)','Lp＝虛線實際有畫線的長度合計(空白時自動算,不滿整段只算實際長度)','0.1＝線寬10cm'],'9b':['La＝整段長度(實線)','Lp＝虛線實際有畫線的長度合計(空白時自動算,不滿整段只算實際長度)','0.1＝線寬10cm'],
 'ARC_w':['弧長L＝半徑R×轉角×π÷180(可直接填實量弧長)','0.15＝線寬15cm'],'ARC_y':['弧長L＝半徑R×轉角×π÷180(可直接填實量弧長)','0.1＝線寬10cm'],'ARC_r':['弧長L＝半徑R×轉角×π÷180(可直接填實量弧長)','0.1＝線寬10cm'],
 'BN':['L＝長度(圖上 L)','線寬＝輸入的線寬(公尺)'],
 '5a':['N＝條紋數(空白時依行穿道寬 La 自動算)','Ld＝每條條紋的長度(圖上 Ld)','0.4＝條紋寬40cm(圖上 40);條紋間隔80cm(圖上 80)'],
@@ -492,7 +494,7 @@ function trSplit(s,en){const it=BYID[en.id];if(!trOn(s)||!it||it.id=='TR'||it.no
 function entPrims(s,en,ghost){const it=BYID[en.id];if(!trOn(s)||!it||it.id=='TR'||it.noarea)return planPrims(en);{const sb=subsOf(en);if(sb)return sb.flatMap(e=>entPrims(s,e,ghost))}if(it.pr)return planPrims(en,clipOf(s,en),ghost);
  const t=trSplit(s,en),P=[];if(!it.macro&&it.lin&&it.lin[0]=='Q'&&!it.p.some(q=>q.k=='t')){if(t.figT||t.k>0)return t.G;return ghost?t.G.map(g=>({...g,al:.28})):[]}if(ghost)t.G.forEach(g=>P.push({...g,al:.28}));P.push(...t.ins);if(t.figT)P.push(...t.fig);P.push(...t.txIn);return P}
 function effExpand(s,en){if(trOn(s)){const sb=subsOf(en);if(sb)return sb.flatMap(e=>effExpand(s,e))}const it=BYID[en.id],ci=clipOf(s,en);if(ci){if(ci.L<=0)return[];if(ci.same)return expand(en).map(x=>({it:x.it,r:{...x.r,L:ci.L}}));
-  const rows=typeof it.pr=='function'?it.pr(res(it,en.v)):it.pr,dr=rows.find(w=>w[3]),Lr=dr?(dr[3][0]+dr[3][1])*10:10,rr=res(it,{...en.v,L:Lr,N:null}),S0=rows.reduce((a,[o,w,c,d])=>a+(d?10*d[0]:Lr)*w,0),F0=S0>0?evl(it.e,rr)/S0:1,F=[1,2,3].find(v=>Math.abs(F0-v)<=.06*v)||1;
+  const rows=typeof it.pr=='function'?it.pr(res(it,en.v)):it.pr,dr=rows.find(w=>w[3]),Lr=dr?(dr[3][0]+dr[3][1])*10:10,rr=res(it,{...en.v,L:Lr,N:null,Lp:null}),S0=rows.reduce((a,[o,w,c,d])=>a+(d?10*d[0]:Lr)*w,0),F0=S0>0?evl(it.e,rr)/S0:1,F=[1,2,3].find(v=>Math.abs(F0-v)<=.06*v)||1;
   const gr={};ci.ri.forEach(o=>{const k=r3(o.w),g=gr[k]||(gr[k]={w:k,ls:[]});if(o.len>.005)g.ls.push(o.len)});const gs=Object.values(gr),A=r3(gs.reduce((a,g)=>a+g.ls.reduce((u,v)=>u+v,0)*g.w,0)*F);if(A<=0)return[];
   return expand(en).map(x=>({it:x.it,r:{...x.r,__len:{A,txt:lenTxt(gs,F)}}}))}
  const t=trSplit(s,en);if(!t)return expand(en);
@@ -542,7 +544,7 @@ function CR(c,pr){const m=x=>pr?(PR[x]||x):x;return{
  tx(x,y,h,s,col,wf,rot,small,al){c.save();c.translate(x,y);c.rotate(rot||0);c.scale(wf||1,1);c.fillStyle=m(col);c.font=(small?'':'bold ')+h+'px "Microsoft JhengHei",sans-serif';c.textAlign=al=='l'?'left':'center';c.textBaseline='middle';c.fillText(s,0,0);c.restore()},
  box(x,y,w,h,hi){c.strokeStyle=pr?'#444':'#777';c.lineWidth=1;c.strokeRect(x,y,w,h)}}}
 // 1.3.x 以前的機慢車停等區:Lf、Ls 同時是框的寬深與計價長度,轉成新欄位並保留原面積
-function fix14(s){if(s&&Array.isArray(s.ent))s.ent.forEach(e=>{if(e&&(e.id=='14a'||e.id=='M14')&&e.v&&typeof e.v=='object'&&!('W' in e.v)){const lf=typeof e.v.Lf=='number'?e.v.Lf:2.5,ls=typeof e.v.Ls=='number'?e.v.Ls:4;e.v={W:lf,H:ls,Lf:lf,Ls:ls}}});return s}
+function fix14(s){if(s&&Array.isArray(s.ent))s.ent.forEach(e=>{if(e&&e.v&&typeof e.v=='object'&&typeof e.id=='string'&&Object.hasOwn(BYID,e.id)&&BYID[e.id].p.some(q=>q.k=='Lp')&&!BYID[e.id].p.some(q=>q.k=='N')&&'N' in e.v){const on=BYID[e.id].p.find(q=>q.k=='on'),o=typeof e.v.on=='number'&&e.v.on>0?e.v.on:(on?on.d:0);if(typeof e.v.N=='number'&&e.v.N>0&&e.v.Lp==null)e.v.Lp=Math.round(e.v.N*o*1000)/1000;delete e.v.N}if(e&&(e.id=='14a'||e.id=='M14')&&e.v&&typeof e.v=='object'&&!('W' in e.v)){const lf=typeof e.v.Lf=='number'?e.v.Lf:2.5,ls=typeof e.v.Ls=='number'?e.v.Ls:4;e.v={W:lf,H:ls,Lf:lf,Ls:ls}}});return s}
 // ===== 狀態與介面 =====
 const $=i=>document.getElementById(i);
 const S0=()=>({no:'',ad:'',ent:[],ts:Date.now()});let S={sites:[S0()],cur:0},sel=null,edit=-1,view=null;
