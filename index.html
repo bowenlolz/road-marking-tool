@@ -130,7 +130,7 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 // ===== 版本與更新日誌 =====
 const APP_VER='1.4.0',VER_KEY='mkver';
 const CHANGELOG=[
- {v:'1.4.0',d:'2026-12-20',t:'示意圖數字對照',items:['示意圖移到「輸入尺寸」正下方,並放大尺寸標註。','示意圖下方新增「算式、代入、數字對照」:說明算式裡每個代號與數字對應圖上的哪個位置。','項目說明的設置規則條號旁新增「查條文」連結。','自行車穿越道兩線中心距預設值由 1.1 改為 1.3 公尺(設置規則:兩線間隔至少 1.2 公尺);舊案件中寬度留空白的自行車穿越道會跟著改用 1.3,有填數字的不變。','修正計算式中 L1、L2 等代號沒有換成數字的問題(機慢車左轉待轉區線)。']},
+ {v:'1.4.0',d:'2026-12-20',t:'示意圖數字對照',items:['示意圖移到「輸入尺寸」正下方,並放大尺寸標註。','示意圖下方新增「算式、代入、數字對照」:說明算式裡每個代號與數字對應圖上的哪個位置。','項目說明的設置規則條號旁新增「查條文」連結。','自行車穿越道兩線中心距預設值由 1.1 改為 1.3 公尺(設置規則:兩線間隔至少 1.2 公尺);舊案件中寬度留空白的自行車穿越道會跟著改用 1.3,有填數字的不變。','機慢車停等區線(14a、14組):改成先填框寬、框深來畫圖,另填 Lf、Ls 為實際要畫的 20cm 線、10cm 線總長;空白時以四條線都畫計算。舊案件維持原本的面積。','修正計算式中 L1、L2 等代號沒有換成數字的問題(機慢車左轉待轉區線)。']},
  {v:'1.3.1',d:'2026-12-19',t:'計算與資料防呆',items:['檢查標線尺寸與數量，防止負面積或無效輸入。','管溝模式缺少管溝時顯示警告，匯出前要求確認。','自動存檔狀態提示；專案匯入先驗證格式與標線項目，避免無聲遺失。','限制自訂公式的運算內容，並安全顯示備註與項目文字。']},
  {v:'1.3.0',d:'2026-12-06',t:'多案件管理與版本更新日誌',items:[
   '新增「多案件管理」:瀏覽器內建多筆案件清單,左上角可快速切換、新增空白案件、複製目前案件作為範本。',
@@ -218,7 +218,7 @@ function polyG(p,w,pitch,hw,ang,mode){const pts=polyShape(p),c=p.col=='y'?C.Y:C.
   for(let t=-R;t<L;t+=st){const A=[m0[0]+ux*t,m0[1]+uy*t];[[1,-1],[1,1]].forEach(d=>{const sg=clipSeg(pts,A,[A[0]+d[0]*R,A[1]+d[1]*R]);if(sg)P.push(pl(sg,hw,c))})}}
  else if(pitch)hatch(pts,ang,pitch).forEach(s=>P.push(pl(s,hw,c)));
  P.push(dm([0,p.b],[p.a,p.b],'a='+fmm(p.a),-1,16),dm([0,0],[0,p.b],'b='+fmm(p.b),-1,16),nt(p.a/2,-.5,"La="+fmm(p.La)+"  A'="+fmm(p.A)+"㎡"));return P}
-function gen14(p,icons){const W=p.W,H=p.H,c=C.W,P=[rect(0,0,W,.2,c),rect(0,H-.2,W,.2,c),rect(0,0,.1,H,c),rect(W-.1,0,.1,H,c),dm([0,0],[W,0],'Lf='+fmm(W),1,16),dm([0,0],[0,H],'Ls='+fmm(H),-1,16),dm([W,0],[W,.2],'20',1,12),dm([W-.1,H/2],[W,H/2],'10',-1,12)];
+function gen14(p,icons){const W=p.W,H=p.H,c=C.W,P=[rect(0,0,W,.2,c),rect(0,H-.2,W,.2,c),rect(0,0,.1,H,c),rect(W-.1,0,.1,H,c),dm([0,0],[W,0],'框寬 W='+fmm(W),1,16),dm([0,0],[0,H],'框深 H='+fmm(H),-1,16),dm([W,0],[W,.2],'20',1,12),dm([W-.1,H/2],[W,H/2],'10',-1,12)];if(p.Lf!=null)P.push(nt(W/2,H+.55,'計價:20cm線 Lf='+fmm(p.Lf)+'、10cm線 Ls='+fmm(p.Ls)));
  if(icons){P.push(...mv(zm(rider(),Math.min(W,H)*.2),W/2,H*.45),...mv(smallArrow('a'),W*.25,H-.5),...mv(smallArrow('b'),W*.75,H-.5))}return P}
 function gen16(p,full,ref){const L=p.L,W=p.W,lc=ref?C.GY:C.W,P=[pl([[0,0],[0,L]],.1,lc),pl([[W,0],[W,L]],.1,lc),dm([0,L],[W,L],'W='+fmm(W),-1,16),dm([0,0],[0,L],'L='+fmm(p.L),-1,16)];
  if(full){P.push(rect(.05,0,W-.1,L,C.BR));if(!ref)for(let i=0;i<(p.n||1);i++)P.push(...mv(zm(bike(),.9),W/2,Math.min(L/2,1+i*3)))}return P}
@@ -263,7 +263,7 @@ add({id:'12b',c:'12b',n:'讓路線:平行白虛線',rule:'§172',sp:'白虛線 �
 add({id:'13',c:'13',n:'網狀線(外線+內線)',rule:'§173',sp:'黃實線;外線寬20cm,內線寬10cm依行車方向成45°,間隔D',p:[P_('W','寬 W(m)',6),P_('B','長 B(m)',3),P_('D','內線間隔 D(m)',1)],e:'(W+B)*2*0.2+(W-0.4)*(B-0.4)/D**2*(D**2-(D-0.1)**2)',f:'A=(W+B)×2×0.2+(W−0.4)(B−0.4)/D²×(D²−(D−0.1)²)',gen:genNet,chk:'已更正:內線面積應扣除外線寬,為(W−0.4)(B−0.4)(後續年度公式);契約原式 (W−0.2)(B−0.2) 偏大'});
 LI('13o','13-1','網狀線:外線(部分復舊)','§173','黃實線 外線寬20cm;填實際復舊的外線長度',[[0,.2,C.Y]],'0.2');IT[IT.length-1].pr=[[0,.2,C.Y]];
 add({id:'13i',c:'13-2',n:'網狀線:內線(部分復舊)',rule:'§173',sp:'黃實線 內線寬10cm 斜45° 間隔D;填復舊區塊的寬與長(不含外線)',p:[P_('W','復舊區塊寬 W(m)',1),P_('B','復舊區塊長 B(m)',3),P_('D','內線間隔 D(m)',1)],e:'W*B/D**2*(D**2-(D-0.1)**2)',f:'A=W×B/D²×(D²−(D−0.1)²)',gen:p=>{const W=+p.W||0,B=+p.B||0,d=+p.D||1,R=[[0,0],[W,0],[W,B],[0,B]],P=[pl(R,.02,C.GY,true)];[Math.PI/4,-Math.PI/4].forEach(g=>hatch(R,g,d).forEach(s=>P.push(pl(s,.1,C.Y))));P.push(dm([0,B],[W,B],'W='+fmm(W),-1,16),dm([0,0],[0,B],'B='+fmm(B),-1,16),nt(W/2,-.5,'內線 45° 間隔 D='+fmm(d)));return P}});
-add({id:'14a',c:'14a',n:'機慢車停等區線',rule:'§174-2',sp:'白實線;前後線寬20cm,二側線寬10cm',p:[P_('Lf','前後段長 Lf(m)',2.5),P_('Ls','二側段長 Ls(m)',4)],e:'Lf*0.2+Ls*0.1',f:'A=Lf×0.2+Ls×0.1',gen:p=>gen14({W:p.Lf,H:p.Ls},false),chk:'依契約計算式 A=Lf×0.2+Ls×0.1;Lf、Ls 請填實際計價長度'});
+add({id:'14a',c:'14a',n:'機慢車停等區線',rule:'§174-2',sp:'白實線;前後線寬20cm,二側線寬10cm;Lf、Ls 為實際要畫的線的總長(與停止線、車道線共用的不計)',p:[P_('W','框寬 W(m,繪圖用)',2.5),P_('H','框深 H(m,繪圖用)',4),P_('Lf','20cm線計價總長 Lf(m,空白=框寬×2)',null,{auto:p=>r3(2*(+p.W||0))}),P_('Ls','10cm線計價總長 Ls(m,空白=框深×2)',null,{auto:p=>r3(2*(+p.H||0))})],e:'Lf*0.2+Ls*0.1',f:'A=Lf×0.2+Ls×0.1',gen:p=>gen14({W:p.W,H:p.H,Lf:p.Lf,Ls:p.Ls},false)});
 FX('14b','14b','機車圖案參考圖','§174-2','白色圖形 寬90 長250',C.W,'0.9*2.5',()=>rider());
 FX('14c','14c','縮小型指向線(直線箭頭)','§174-2','白色圖形;寬30 長100',C.W,'0.15',()=>smallArrow('a').concat([dm([-.15,-1],[.15,-1],'30',1,12),dm([.35,-1],[.35,0],'100',1,12)]),'面積依原圖固定');
 FX('14d','14d','縮小型指向線(弧形箭頭)','§174-2','白色圖形',C.W,'0.1',()=>smallArrow('b'),'面積依原圖固定');
@@ -322,7 +322,7 @@ TXN('35a','35a','標字:人行道','§174-3','白色變體字 高90 寬60',C.W,'
 FX('35b','35b','人行道圖示','§174-3','白色圖形 寬60 長100',C.W,'0.6*1',()=>ped());
 // ===== 組合(一張圖含多項) =====
 const MC=[
-{id:'M14',n:'★機慢車停等區整組(含機車圖案+指向箭頭)',p:[P_('Lf','前後段長 Lf(m)',2.5),P_('Ls','二側段長 Ls(m)',4)],gen:p=>gen14({W:p.Lf,H:p.Ls},true),parts:p=>[['14a',{Lf:p.Lf,Ls:p.Ls}],['14b',{Q:1}],['14c',{Q:1}],['14d',{Q:1}]]},
+{id:'M14',n:'★機慢車停等區整組(含機車圖案+指向箭頭)',p:[P_('W','框寬 W(m,繪圖用)',2.5),P_('H','框深 H(m,繪圖用)',4),P_('Lf','20cm線計價總長 Lf(m,空白=框寬×2)',null,{auto:p=>r3(2*(+p.W||0))}),P_('Ls','10cm線計價總長 Ls(m,空白=框深×2)',null,{auto:p=>r3(2*(+p.H||0))})],gen:p=>gen14({W:p.W,H:p.H},true),parts:p=>[['14a',{W:p.W,H:p.H,Lf:p.Lf,Ls:p.Ls}],['14b',{Q:1}],['14c',{Q:1}],['14d',{Q:1}]]},
 {id:'M16',n:'★自行車穿越道整組(兩線+磚紅底+圖形)',p:[P_('W','兩線中心距 W(m,至少1.3)',1.3),P_('L','長 L(m)',6),P_('n','自行車圖形數',1)],gen:p=>gen16(p,true),parts:p=>[['16a',{L:p.L}],['16c',{W:p.W,L:p.L}],['16b',{Q:p.n}]]},
 {id:'M5a',n:'★枕木紋行人穿越道整組(含視障引導線)',p:[P_('Ld','條紋長 Ld(m)',3),P_('La','行穿道寬 La(m)',4)],gen:p=>{const N=Math.max(1,Math.floor((p.La+.8)/1.2+1e-6)),h=(N-1)*1.2+.4;return crossG({Ld:p.Ld,La:p.La,N},false).concat([pl([[p.Ld-.35,0],[p.Ld-.35,h]],.05,C.B),nt(p.Ld-.35,-.45,'引導線')])},parts:p=>{const N=Math.max(1,Math.floor((p.La+.8)/1.2+1e-6));return[['5a',{Ld:p.Ld,La:p.La,N}],['5c',{L:p.La}]]}},
 {id:'M20a',n:'★身心障礙停車位整組(白線+藍線+圖形)',p:[P_('N','格數 N',1),P_('L','每格長 L(m)',6),P_('W','寬 W(m)',2.5)],gen:p=>stalls(p.N,p.L,p.W,C.W).concat(uBox(p.N,p.L-.2,p.W-.1,C.B,1),mv(zm(wheel(),Math.min(p.W,p.L)*.35),p.L/2,p.W/2)),parts:p=>[['20a_w',{N:p.N,L:p.L,W:p.W}],['20a_b',{Li:p.L-.2,Wi:p.W-.1,N:p.N}],['20b',{Q:p.N}]]},
@@ -330,7 +330,7 @@ const MC=[
 {id:'M31',n:'★機車優先車道整組(分隔線+標字+機車圖形)',p:[P_('L','整段長 La(m)',20),P_('W','車道寬 W(m)',2),P_('n','組數',1)],gen:p=>{const P=lineSet({L:p.L},[[0,.1,C.W],[p.W,.1,C.W]],()=>[dm([-.3,0],[-.3,p.W],'W='+fmm(p.W),-1,16)]);for(let i=0;i<p.n;i++){const x=Math.min(p.L,12)*(i+1)/(p.n+1);P.push(...mv(zm(rider(),p.W*.28),x-.9,p.W/2),...mv(htext('機車優先',0,0,.3,.28,C.W).filter(g=>g.k!='dm'),x+.8,p.W/2))}return P},parts:p=>[['31c',{L:p.L,W:p.W}],['31a',{Q:p.n}],['31b',{Q:p.n*2}]]}
 ];
 const SUBS={
- M14:p=>{const W=+p.Lf||0,H=+p.Ls||0;return[['14a',{Lf:W,Ls:H},0,0,0],['14b',{Q:1},W/2,Math.min(H/2,1.65),0],['14c',{Q:1},W*.25,H-.35,0],['14d',{Q:1},W*.75,H-.35,0]]},
+ M14:p=>{const W=+p.W||0,H=+p.H||0;return[['14a',{W,H,Lf:p.Lf,Ls:p.Ls},0,0,0],['14b',{Q:1},W/2,Math.min(H/2,1.65),0],['14c',{Q:1},W*.25,H-.35,0],['14d',{Q:1},W*.75,H-.35,0]]},
  M16:p=>{const W=+p.W||1.3,L=+p.L||0,o=[['16c',{W,L},0,0,0],['16a',{L,W},W/2,0,270]];for(let i=0;i<(p.n||1);i++)o.push(['16b',{Q:1},W/2,Math.min(L/2,1+i*3),0]);return o},
  M5a:p=>{const N=Math.max(1,Math.floor((p.La+.8)/1.2+1e-6));return[['5a',{Ld:p.Ld,La:p.La,N},0,0,0],['5c',{L:p.La},p.Ld-.35,0,270]]},
  M20a:p=>{const N=Math.max(1,+p.N||1),L=+p.L,W=+p.W,o=[['20a_w',{N,L,W},0,0,0],['20a_b',{Li:L-.2,Wi:W-.1,N},0,0,0]];for(let j=0;j<N;j++)o.push(['20b',{Q:1},j*L+L/2,W/2,0]);return o},
@@ -432,7 +432,7 @@ const XP={_Q:['算式的數字＝每處的面積(㎡);有乘號者為圖上標�
 '12b':['N＝每排段數×排數','0.6＝每段長60cm(圖上 60)','0.3＝線寬30cm(圖上 30);段與段間距40cm(圖上 40)'],
 '13':['W、B＝外框的寬與長(圖上 W、B)','(W+B)×2×0.2＝外線周長×外線寬20cm','(W−0.4)(B−0.4)＝扣掉兩側外線後的內部面積','÷D²×(D²−(D−0.1)²)＝內線(寬10cm、間隔D、兩個方向交叉)所佔的比例'],
 '13i':['W、B＝復舊區塊的寬與長(不含外線)','÷D²×(D²−(D−0.1)²)＝內線(寬10cm、間隔D、兩個方向交叉)所佔的比例'],
-'14a':['Lf＝前後線的計價長度(圖上 Lf,線寬20cm)','0.2＝前後線寬','Ls＝二側線的計價長度(圖上 Ls,線寬10cm)','0.1＝二側線寬','注意:圖上前後、二側各畫2條,算式只算 Lf、Ls 各一次;若前後(或二側)兩條都要計價,Lf(或 Ls)請填兩條的合計長度'],
+'14a':['框寬 W、框深 H＝停等區外框的寬與深(圖上 W、H),只用來畫圖','Lf＝實際要畫的 20cm 線(前後橫線)總長;空白時＝框寬×2(前後各一條)','Ls＝實際要畫的 10cm 線(二側縱線)總長;空白時＝框深×2(左右各一條)','與停止線、車道線共用而不計價的線,請自行從 Lf、Ls 扣掉','0.2、0.1＝線寬20cm、10cm(圖上 20、10)'],
 '15':['L1＝每格長(圖上 L1)','L2−0.3＝寬扣掉上下兩條線寬(2×15cm)','×2＝對邊各2條','0.15＝線寬15cm(圖上 15)'],
 '16c':['W＝兩條白線的中心距(圖上 W)','W−0.1＝扣掉兩側各半條線寬','L＝長度(圖上 L)'],
 '19a':XST,'20a_w':XST,'20d_w':XST,'25a':XST,
@@ -534,12 +534,14 @@ function CR(c,pr){const m=x=>pr?(PR[x]||x):x;return{
  pg(p,col){c.fillStyle=m(col);c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill()},
  tx(x,y,h,s,col,wf,rot,small,al){c.save();c.translate(x,y);c.rotate(rot||0);c.scale(wf||1,1);c.fillStyle=m(col);c.font=(small?'':'bold ')+h+'px "Microsoft JhengHei",sans-serif';c.textAlign=al=='l'?'left':'center';c.textBaseline='middle';c.fillText(s,0,0);c.restore()},
  box(x,y,w,h,hi){c.strokeStyle=pr?'#444':'#777';c.lineWidth=1;c.strokeRect(x,y,w,h)}}}
+// 1.3.x 以前的機慢車停等區:Lf、Ls 同時是框的寬深與計價長度,轉成新欄位並保留原面積
+function fix14(s){if(s&&Array.isArray(s.ent))s.ent.forEach(e=>{if(e&&(e.id=='14a'||e.id=='M14')&&e.v&&typeof e.v=='object'&&!('W' in e.v)){const lf=typeof e.v.Lf=='number'?e.v.Lf:2.5,ls=typeof e.v.Ls=='number'?e.v.Ls:4;e.v={W:lf,H:ls,Lf:lf,Ls:ls}}});return s}
 // ===== 狀態與介面 =====
 const $=i=>document.getElementById(i);
 const S0=()=>({no:'',ad:'',ent:[],ts:Date.now()});let S={sites:[S0()],cur:0},sel=null,edit=-1,view=null;
 try{const j=localStorage.getItem('mk3');if(j){S=JSON.parse(j)}}catch(e){}
 if(!S||!Array.isArray(S.sites)||!S.sites.length)S={sites:[S0()],cur:0};
-S.sites=S.sites.map(s=>({no:'',ad:'',ent:[],...(s||{})}));S.cur=Math.max(0,Math.min(S.sites.length-1,+S.cur||0));
+S.sites=S.sites.map(s=>({no:'',ad:'',ent:[],...(s||{})})).map(fix14);S.cur=Math.max(0,Math.min(S.sites.length-1,+S.cur||0));
 try{const f=localStorage.getItem('mkfont');if(f)$('font').value=f}catch(e){}
 const site=()=>S.sites[S.cur],cur=()=>$('item').selectedIndex<0?null:IT[+$('item').value],title=i=>(S.sites[i].no||'')+(S.sites[i].no&&S.sites[i].ad?'  ':'')+(S.sites[i].ad||'')||'(未填案號)';
 const siteLabel=i=>{const s=S.sites[i];return(i+1)+'. '+(s.tpl?'⭐ ':'')+title(i)+' ('+(s.ent?s.ent.length:0)+'項)'};
@@ -620,7 +622,7 @@ function switchSite(i){i=Math.max(0,Math.min(S.sites.length-1,+i||0));S.cur=i;VW
 function addBlankSite(){S.sites.push(S0());switchSite(S.sites.length-1);toast('已新增空白案件')}
 function dupSite(i){const src=S.sites[i];if(!src)return;const cp=JSON.parse(JSON.stringify(src));cp.tpl=false;cp.no=src.tpl?'':(src.no?src.no+'-複製':'');cp.ts=Date.now();S.sites.push(cp);switchSite(S.sites.length-1);toast(src.tpl?'已從範本建立新案件':'已複製為新案件')}
 function delSiteAt(i){const nm=title(i);if(S.sites.length<=1){if(!confirm('這是唯一一筆案件,要清空內容並重設嗎?'))return;S.sites=[S0()];switchSite(0);toast('已清空案件');return}if(!confirm('確定刪除案件「'+nm+'」?'))return;S.sites.splice(i,1);if(S.cur>=S.sites.length)S.cur=S.sites.length-1;else if(i<S.cur)S.cur--;switchSite(S.cur);toast('已刪除案件')}
-function importJsonText(t,mode){let j;try{j=JSON.parse(t)}catch(e){alert('專案檔格式錯誤');return false}const list=record(j)&&Array.isArray(j.sites)?j.sites:(record(j)&&Array.isArray(j.ent)?[j]:null);if(!list||!list.length){alert('找不到有效的案件資料');return false}const issues=[],clean=[];for(const [i,s] of list.entries()){if(!record(s)||!Array.isArray(s.ent)){issues.push('案件 '+(i+1)+' 格式錯誤');continue}const c={no:'',ad:'',...s,ent:[],ts:Number.isFinite(s.ts)?s.ts:Date.now()};if(['no','ad','ct','ctb'].some(k=>c[k]!=null&&typeof c[k]!=='string')){issues.push('案件 '+(i+1)+' 文字欄位格式錯誤');continue}for(const [k,e] of s.ent.entries()){if(!record(e)||typeof e.id!=='string'||!Object.hasOwn(BYID,e.id)){issues.push('案件 '+(i+1)+' 第 '+(k+1)+' 項：缺少標線 '+String(e?.id??'')+'（請先匯入對應設定）');continue}if(!record(e.v)){issues.push('案件 '+(i+1)+' 第 '+(k+1)+' 項：參數格式錯誤');continue}const it=BYID[e.id];const v=Object.fromEntries(it.p.filter(p=>Object.hasOwn(e.v,p.k)).map(p=>[p.k,e.v[p.k]]));const en={...e,v};const err=entryError(en);if(err){issues.push('案件 '+(i+1)+' 第 '+(k+1)+' 項：'+err);continue}c.ent.push(en)}clean.push(c)}if(issues.length){alert('匯入取消，未修改任何案件。請先處理以下問題：\n'+issues.slice(0,10).join('\n')+(issues.length>10?'\n另有 '+(issues.length-10)+' 項錯誤':''));return false}if(mode=='replace'){if(!confirm('確定以匯入的 '+clean.length+' 筆案件覆蓋目前全部 '+S.sites.length+' 筆案件?'))return false;S.sites=clean;switchSite(0);toast('已覆蓋匯入 '+clean.length+' 筆案件');return true}const soleEmpty=S.sites.length===1&&!S.sites[0].no&&!S.sites[0].ad&&!S.sites[0].ent.length&&!S.sites[0].tpl;const start=soleEmpty?0:S.sites.length;if(soleEmpty)S.sites=clean;else S.sites.push(...clean);switchSite(start);toast('已匯入 '+clean.length+' 筆案件並切換');return true}
+function importJsonText(t,mode){let j;try{j=JSON.parse(t)}catch(e){alert('專案檔格式錯誤');return false}let list=record(j)&&Array.isArray(j.sites)?j.sites:(record(j)&&Array.isArray(j.ent)?[j]:null);if(list)list=list.map(s=>record(s)&&Array.isArray(s.ent)?fix14({...s,ent:s.ent.map(e=>record(e)?{...e}:e)}):s);if(!list||!list.length){alert('找不到有效的案件資料');return false}const issues=[],clean=[];for(const [i,s] of list.entries()){if(!record(s)||!Array.isArray(s.ent)){issues.push('案件 '+(i+1)+' 格式錯誤');continue}const c={no:'',ad:'',...s,ent:[],ts:Number.isFinite(s.ts)?s.ts:Date.now()};if(['no','ad','ct','ctb'].some(k=>c[k]!=null&&typeof c[k]!=='string')){issues.push('案件 '+(i+1)+' 文字欄位格式錯誤');continue}for(const [k,e] of s.ent.entries()){if(!record(e)||typeof e.id!=='string'||!Object.hasOwn(BYID,e.id)){issues.push('案件 '+(i+1)+' 第 '+(k+1)+' 項：缺少標線 '+String(e?.id??'')+'（請先匯入對應設定）');continue}if(!record(e.v)){issues.push('案件 '+(i+1)+' 第 '+(k+1)+' 項：參數格式錯誤');continue}const it=BYID[e.id];const v=Object.fromEntries(it.p.filter(p=>Object.hasOwn(e.v,p.k)).map(p=>[p.k,e.v[p.k]]));const en={...e,v};const err=entryError(en);if(err){issues.push('案件 '+(i+1)+' 第 '+(k+1)+' 項：'+err);continue}c.ent.push(en)}clean.push(c)}if(issues.length){alert('匯入取消，未修改任何案件。請先處理以下問題：\n'+issues.slice(0,10).join('\n')+(issues.length>10?'\n另有 '+(issues.length-10)+' 項錯誤':''));return false}if(mode=='replace'){if(!confirm('確定以匯入的 '+clean.length+' 筆案件覆蓋目前全部 '+S.sites.length+' 筆案件?'))return false;S.sites=clean;switchSite(0);toast('已覆蓋匯入 '+clean.length+' 筆案件');return true}const soleEmpty=S.sites.length===1&&!S.sites[0].no&&!S.sites[0].ad&&!S.sites[0].ent.length&&!S.sites[0].tpl;const start=soleEmpty?0:S.sites.length;if(soleEmpty)S.sites=clean;else S.sites.push(...clean);switchSite(start);toast('已匯入 '+clean.length+' 筆案件並切換');return true}
 $('site').onchange=()=>switchSite($('site').value);
 $('ct').oninput=()=>{const s=site();if(s.ct==null||s.ctb==null)s.ctb=report(s).join('\n');s.ct=$('ct').value;refresh()};$('ctk').onclick=()=>{site().ctb=report(site()).join('\n');refresh()};$('undo').onclick=()=>hist(-1);$('redo').onclick=()=>hist(1);
 addEventListener('keydown',e=>{const t=e.target,inF=t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));if(e.key=='Escape'){['clg','cm','hp','pw'].some(id=>{const el=$(id);if(el){if(id=='clg')markVerSeen();el.remove();return true}});return}if((e.ctrlKey||e.metaKey)&&!inF){const k=e.key.toLowerCase();if(k=='z'&&!e.shiftKey){e.preventDefault();hist(-1)}else if(k=='y'||(k=='z'&&e.shiftKey)){e.preventDefault();hist(1)}}else if((e.key=='Delete'||e.key=='Backspace')&&!inF&&edit>=0){e.preventDefault();$('del').click()}});
