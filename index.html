@@ -9,8 +9,8 @@ button,select,input{font:inherit;margin:2px 0;max-width:100%}button{cursor:point
 h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 .f{display:flex;align-items:center;gap:4px;margin:2px 0}.f label{flex:1;font-size:12px}.f input,.f select{width:100px}
 .e{display:flex;justify-content:space-between;font-size:11px;border-bottom:1px dotted #ccc;padding:1px 0}.e.h{background:#fff3c4}
-#pv{background:#222;width:100%;height:clamp(130px,26vh,240px);border:1px solid #999;display:block}
-.nt{font-size:11px;color:#555;margin:2px 0}.wr{color:#b45309}
+#pv{background:#222;width:100%;height:clamp(170px,30vh,280px);border:1px solid #999;display:block}
+.nt{font-size:11px;color:#555;margin:2px 0}.wr{color:#b45309}.xp{margin-top:4px;padding:5px 7px;background:#f1f5f9;border-left:3px solid #2563eb;border-radius:3px;line-height:1.55;color:#1e293b}
 #M{position:relative}#cv{touch-action:none}#zb{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:6px;z-index:5}#zb button{width:38px;height:38px;font-size:19px;border-radius:8px;border:1px solid #888;background:rgba(40,40,40,.85);color:#fff;margin:0}
 #pw{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:60;display:flex;flex-direction:column}#pw .ph{display:flex;gap:6px;align-items:center;padding:8px 10px;background:#fff;border-bottom:1px solid #ccc;flex-wrap:wrap}#pw .ph button{padding:6px 12px;margin:0}#pw .pb{flex:1;overflow:auto;padding:10px;text-align:center;-webkit-overflow-scrolling:touch}#pw img{max-width:100%;height:auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.5);cursor:zoom-in}#pw img.z{max-width:none;width:200%;cursor:zoom-out}#pw .pn{font-size:12px;color:#555}
 #hp{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:flex;align-items:center;justify-content:center}#hp .hb{background:#fff;width:min(860px,96vw);height:92vh;height:92dvh;border-radius:8px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.4)}#hp .hh{display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid #ccc;font-size:15px}#hp .hc{flex:1;overflow:auto;padding:6px 18px 24px;font-size:14px;line-height:1.7}#hp h2{font-size:19px;margin:12px 0 4px}#hp h3{font-size:15px;margin:18px 0 6px;border-bottom:2px solid #2563eb;padding-bottom:2px}#hp .hl{background:#eff6ff;padding:8px 10px;border-radius:6px}#hp table{border-collapse:collapse;width:100%;font-size:13px}#hp th,#hp td{border:1px solid #ccc;padding:4px 6px;text-align:left}#hp th{background:#f3f4f6}#hp ul,#hp ol{padding-left:22px;margin:4px 0}
@@ -26,7 +26,7 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 @media print{body>*:not(#P){display:none!important}#P{display:block!important}#P img{max-width:100%;max-height:136mm;display:block;margin:0 auto;page-break-after:always}#P pre{font:11px "Microsoft JhengHei";white-space:pre-wrap}@page{size:A5 landscape;margin:6mm}}
 </style></head><body>
 <div id="L">
-<div class="topb"><span class="ttl">標線竣工圖</span><button id="verb" class="ver" type="button" title="查看版本與更新日誌">v1.3.1</button><span style="flex:1"></span><button id="hpb" type="button" title="使用說明">📖 說明</button><button id="cfgb" type="button" title="標線項目設定">⚙ 設定</button></div>
+<div class="topb"><span class="ttl">標線竣工圖</span><button id="verb" class="ver" type="button" title="查看版本與更新日誌">v1.4.0</button><span style="flex:1"></span><button id="hpb" type="button" title="使用說明">📖 說明</button><button id="cfgb" type="button" title="標線項目設定">⚙ 設定</button></div>
 <div id="saveState" class="nt" role="status" aria-live="polite">準備讀取案件…</div><div class="cbar"><div class="crow"><select id="site" title="快速切換案件"></select></div><div class="cact"><button id="addSite" type="button" title="建立新的空白案件">＋新案</button><button id="dupSite" type="button" title="複製目前案件作為新案/範本">📋 複製</button><button id="mngSite" type="button" title="開啟多案件管理視窗">📁 管理(1)</button></div></div>
 <h4>案號 / 地址</h4>
 <div class="nt" style="margin:0">下方計算式文字可直接修改(留空白格式請用換行),字級可調。</div><input id="no" placeholder="案號 例:A000000001" style="width:100%"><input id="ad" placeholder="地址 例:中正路100號" style="width:100%">
@@ -38,6 +38,7 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 <select id="item" size="6" style="width:100%"></select>
 <div id="info" class="nt"></div>
 <h4>輸入尺寸</h4><div id="form"></div>
+<div class="nt" style="margin:6px 0 2px;display:flex;align-items:center;gap:6px"><b style="color:#111;font-size:12px">示意圖與數字對照</b><button id="pvt" type="button" style="font-size:11px;padding:1px 6px">隱藏示意圖</button></div><canvas id="pv" width="560" height="340"></canvas><div id="ar" class="nt" style="font-size:12px;color:#000"></div>
 <div class="f"><label>備註/路段</label><input id="rem" placeholder="例:中正路" style="width:140px"></div>
 <div id="inputError" class="wr" role="status" hidden></div><button id="add" style="font-weight:bold">＋加入此案件</button><button id="cancel" hidden>取消編輯</button><button id="del" hidden style="color:#b91c1c">🗑 刪除此圖</button>
 <div style="margin:4px 0"><button id="undo" type="button" title="Ctrl+Z">↶ 復原</button><button id="redo" type="button" title="Ctrl+Y">↷ 重做</button></div>
@@ -50,7 +51,7 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 <div class="nt">在圖面上:拖曳圖示可移動位置;拖曳橘色 ↻ 圓點可旋轉,圓點在哪邊、箭頭或圖形就朝哪邊(自動對齊 45 度倍數);點圖示可編輯(點選後按 Delete 或 Backspace 鍵,或按「刪除此圖」可刪除);Ctrl+Z 復原;點空白處可設定新增位置(半透明為預覽);拖曳空白處可平移畫面、滾輪縮放、雙擊空白處還原視角。</div>
 <label style="display:block;margin:4px 0"><input type="checkbox" id="gh" checked> 顯示半透明預覽圖示</label>
 <label style="display:block;margin:4px 0"><input type="checkbox" id="sb" checked> 圖面顯示比例尺(匯出也會帶出)</label>
-<button id="pvt" type="button">隱藏預覽圖</button><canvas id="pv" width="560" height="340"></canvas><div id="ar" class="nt" style="font-size:12px;color:#000"></div>
+
 <h4>此案明細</h4><label style="display:block;margin:4px 0"><input type="checkbox" id="trm"> 管溝模式:只計算管溝範圍內的標線</label><div id="trWarning" class="wr" role="status" hidden>⚠ 尚未加入管溝範圍，目前仍以完整標線計算。</div><div id="ents"></div>
 <h4>匯出 / 存檔</h4>
 
@@ -65,7 +66,7 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 <template id="hpt"><h2>標線竣工圖工具 使用說明</h2>
 <p class="hl">輸入標線尺寸,自動算面積、畫竣工圖,匯出 DXF(CAD)或 PDF。資料存在這台裝置的瀏覽器裡。</p>
 <h3>一、快速開始</h3>
-<ol><li>填<b>案號</b>和<b>地址</b>。</li><li>在「標線項目」選一個項目(可用搜尋框打名稱或編號)。</li><li>在「輸入尺寸」填長度、寬度等數字;留空會用預設值。</li><li>按<b>＋加入此案件</b>,圖面和計算式會自動更新。</li><li>重複加入其他標線,最後按<b>匯出 DXF</b>或<b>匯出 PDF</b>。</li></ol>
+<ol><li>填<b>案號</b>和<b>地址</b>。</li><li>在「標線項目」選一個項目(可用搜尋框打名稱或編號)。</li><li>在「輸入尺寸」填長度、寬度等數字;留空會用預設值。下方<b>示意圖</b>標出各尺寸的位置,圖下的「數字對照」說明算式裡每個代號和數字(例如 La、0.15、×2)指的是哪裡;圖上尺寸未註明單位者為公分。</li><li>按<b>＋加入此案件</b>,圖面和計算式會自動更新。</li><li>重複加入其他標線,最後按<b>匯出 DXF</b>或<b>匯出 PDF</b>。</li></ol>
 <h3>二、圖面操作</h3>
 <table><tr><th>動作</th><th>電腦</th><th>手機/平板</th></tr>
 <tr><td>移動標線</td><td>拖曳圖示</td><td>手指拖曳圖示</td></tr>
@@ -127,8 +128,9 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 <div id="toast"></div>
 <script>
 // ===== 版本與更新日誌 =====
-const APP_VER='1.3.1',VER_KEY='mkver';
+const APP_VER='1.4.0',VER_KEY='mkver';
 const CHANGELOG=[
+ {v:'1.4.0',d:'2026-12-20',t:'示意圖數字對照',items:['示意圖移到「輸入尺寸」正下方,並放大尺寸標註。','示意圖下方新增「算式、代入、數字對照」:說明算式裡每個代號與數字對應圖上的哪個位置。','項目說明的設置規則條號旁新增「查條文」連結。','修正計算式中 L1、L2 等代號沒有換成數字的問題(機慢車左轉待轉區線)。']},
  {v:'1.3.1',d:'2026-12-19',t:'計算與資料防呆',items:['檢查標線尺寸與數量，防止負面積或無效輸入。','管溝模式缺少管溝時顯示警告，匯出前要求確認。','自動存檔狀態提示；專案匯入先驗證格式與標線項目，避免無聲遺失。','限制自訂公式的運算內容，並安全顯示備註與項目文字。']},
  {v:'1.3.0',d:'2026-12-06',t:'多案件管理與版本更新日誌',items:[
   '新增「多案件管理」:瀏覽器內建多筆案件清單,左上角可快速切換、新增空白案件、複製目前案件作為範本。',
@@ -363,7 +365,7 @@ function res(it,v){const r={...v};it.p.forEach(p=>{if(p.t=='txt'||p.t=='sel'){if
  it.p.forEach(p=>{if(p.auto&&(r[p.k]==null))r[p.k]=p.auto(r)});return r}
 const evl=(e,r)=>{const k=Object.keys(r);return new Function(...k,'return '+e)(...k.map(x=>r[x]))};
 const areaOf=(it,r)=>r3(evl(it.e,r));
-const subst=(e,r)=>e.replace(/[A-Za-z]+/g,m=>m in r?(typeof r[m]=='number'?r3(r[m]):r[m]):m).replace(/\*\*2/g,'²').replace(/\*\*/g,'^');
+const subst=(e,r)=>e.replace(/[A-Za-z_]\w*/g,m=>m in r?(typeof r[m]=='number'?r3(r[m]):r[m]):m).replace(/\*\*2/g,'²').replace(/\*\*/g,'^');
 const hasBone=it=>!!it.bone||(it.macro&&(()=>{try{return(SUBS[it.id]?SUBS[it.id](res(it,{})):it.parts(res(it,{}))).some(([id])=>BYID[id]&&BYID[id].bone)}catch(e){return false}})());
 function expand(en){const it=BYID[en.id],r=res(it,en.v);if(!it.macro)return[{it,r}];const sb=subsOf(en);if(sb)return sb.flatMap(expand);return it.parts(r).map(([id,v])=>({it:BYID[id],r:res(BYID[id],v)}))}
 function report(s){const g={},o=[],tot=[],bn=[],bo=[];s.ent.forEach(en=>effExpand(s,en).filter(x=>!x.it.noarea).forEach(x=>{const k=x.it.id+(x.it.id=='BN'?'|'+x.r.col:'');(g[k]=g[k]||{it:x.it,l:[]}).l.push(x.r)}));
@@ -391,7 +393,7 @@ function draw(P,R,f,pr){const{s,T}=f,mw=R.real?0:1.3;
    R.pl([[A[0]+nx*2,A[1]+ny*2],[A2[0]+nx*e,A2[1]+ny*e]],1,col);R.pl([[B[0]+nx*2,B[1]+ny*2],[B2[0]+nx*e,B2[1]+ny*e]],1,col);R.pl([A2,B2],1,col);
    [A2,B2].forEach(p=>R.pl([[p[0]-ux*3-nx*3,p[1]-uy*3-ny*3],[p[0]+ux*3+nx*3,p[1]+uy*3+ny*3]],1.2,col));
    let ang=Math.atan2(dy,dx);if(ang>Math.PI/2||ang<-Math.PI/2)ang+=Math.PI;
-   R.tx((A2[0]+B2[0])/2+nx*7,(A2[1]+B2[1])/2+ny*7,10,g.s,col,1,ang,1)}});R.al&&R.al(1)}
+   R.tx((A2[0]+B2[0])/2+nx*(f.dh?9:7),(A2[1]+B2[1])/2+ny*(f.dh?9:7),f.dh||10,g.s,col,1,ang,1)}});R.al&&R.al(1)}
 const PRW={'1':[[0,.1,C.W,[4,6]]],'2':[[0,.1,C.Y,[4,6]]],'3':[[0,.15,C.W]],'4':[[0,.1,C.W]],'5c':[[-.1,.05,C.W],[0,.05,C.W],[.1,.05,C.W]],'6':[[0,.4,C.W]],
 '7a':[[-.1,.1,C.Y],[.1,.1,C.Y]],'7b':[[0,.1,C.Y]],'8a':[[-.1,.1,C.Y],[.1,.1,C.Y]],'8b':[[-.1,.1,C.Y],[.1,.1,C.Y,[4,6]]],'9a':[[-.1,.1,C.W],[.1,.1,C.W]],'9b':[[-.1,.1,C.W],[.1,.1,C.W,[4,6]]],
 '10':[[0,.1,C.Y]],'11':[[0,.1,C.R]],'16a':r=>[[-(+r.W||1.1)/2,.1,C.W],[(+r.W||1.1)/2,.1,C.W]],'18':[[0,.15,C.W,[1,2]]],'21a':[[0,.1,C.W,[.5,.5]]],'28':[[0,.1,C.W,[.5,.5]]],'34a':[[0,.15,C.W]],
@@ -410,6 +412,43 @@ Object.keys(CFG.over).forEach(id=>{const x=BYID[id],o=CFG.over[id];if(!x||x.cust
  if(o.d&&x.p){x.p=x.p.map(p=>({...p}));x.p.forEach(p=>{if(o.d[p.k]!=null&&o.d[p.k]!==''&&typeof p.d=='number'&&isFinite(+o.d[p.k]))p.d=+o.d[p.k]})}
  if(o.hide)x.hide=1;if(o.bone!=null)x.bone=o.bone?1:0});
 
+
+// ===== 數字對照(示意圖下方說明) =====
+const XLN=w=>['La＝標線的整段長度(圖上 L)',w];
+const XST=['N＝格數;L＝每格長(圖上 L);W＝格寬(圖上 W)','N×L＝靠車道側的長邊線','(N+1)×W＝各格之間與兩端的橫線','0.1＝線寬10cm'];
+const XDS=(w,a,b)=>['N＝線段數(空白時依總長自動算)','線段長＝每段實線的長度(圖上 '+a+');間距＝圖上 '+b,w+'＝線寬(圖上線旁的數字,單位公分)'];
+const XPL=(w,k,kt)=>['La＝外框整段長(三邊或四邊的周長,空白時由 a、b 自動算)',w+'＝外框線寬',"A'＝外框包圍的面積(空白時由 a、b 自動算)"].concat(k?[k+'＝'+kt]:[]);
+const XTX=(a,t)=>['字數N＝實際繪設的字數(空白時依標字內容)',a+'＝每字面積('+t+',圖上標註為公分)'];
+const XP={_Q:['算式的數字＝每處的面積(㎡);有乘號者為圖上標註的寬×長(公分換算成公尺)','處數＝圖形的個數'],
+'1':XDS('0.1','400','600'),'2':XDS('0.1','400','600'),'18':XDS('0.15','100','200'),'21a':XDS('0.1','50','50'),'28':XDS('0.1','50','50'),
+'3':XLN('0.15＝線寬15cm(圖上 15)'),'4':XLN('0.1＝線寬10cm'),'6':XLN('0.4＝線寬40cm'),'7b':XLN('0.1＝線寬10cm(單線)'),'10':XLN('0.1＝線寬10cm;D=30 為距路緣30cm'),'11':XLN('0.1＝線寬10cm;D=30 為距路緣30cm'),'34a':XLN('0.15＝線寬15cm'),'13o':XLN('0.2＝外線線寬20cm'),
+'7a':XLN('2×0.1＝2條×線寬10cm'),'8a':XLN('2×0.1＝2條×線寬10cm'),'9a':XLN('2×0.1＝2條×線寬10cm'),'16a':XLN('2×0.1＝2條×線寬10cm'),
+'8b':['La＝整段長度(實線)','N×段長＝虛線的實際線段總長','0.1＝線寬10cm'],'9b':['La＝整段長度(實線)','N×段長＝虛線的實際線段總長','0.1＝線寬10cm'],
+'ARC_w':['弧長L＝半徑R×轉角×π÷180(可直接填實量弧長)','0.15＝線寬15cm'],'ARC_y':['弧長L＝半徑R×轉角×π÷180(可直接填實量弧長)','0.1＝線寬10cm'],'ARC_r':['弧長L＝半徑R×轉角×π÷180(可直接填實量弧長)','0.1＝線寬10cm'],
+'BN':['L＝長度','線寬＝輸入的線寬(公尺)'],
+'5a':['N＝條紋數(空白時依行穿道寬 La 自動算)','Ld＝每條條紋的長度(圖上 Ld)','0.4＝條紋寬40cm(圖上 40);條紋間隔80cm(圖上 80)'],
+'5b':['Ld×La＝綠底整塊面積(圖上 Ld、La)','A(白)＝白條紋面積＝N×Ld×0.4,綠色面積要扣掉'],
+'5c':['Ld＝引導線長度(圖上 L)','0.05＝每條線寬5cm','第一個 ×3＝3條','第二個 ×3＝厚度6mm÷標準厚2mm'],
+'12b':['N＝每排段數×排數','0.6＝每段長60cm(圖上 60)','0.3＝線寬30cm(圖上 30);段與段間距40cm(圖上 40)'],
+'13':['W、B＝外框的寬與長(圖上 W、B)','(W+B)×2×0.2＝外線周長×外線寬20cm','(W−0.4)(B−0.4)＝扣掉兩側外線後的內部面積','÷D²×(D²−(D−0.1)²)＝內線(寬10cm、間隔D、兩個方向交叉)所佔的比例'],
+'13i':['W、B＝復舊區塊的寬與長(不含外線)','÷D²×(D²−(D−0.1)²)＝內線(寬10cm、間隔D、兩個方向交叉)所佔的比例'],
+'14a':['Lf＝前後線的計價長度(圖上 W 方向,線寬20cm)','0.2＝前後線寬','Ls＝二側線的計價長度(圖上 H 方向,線寬10cm)','0.1＝二側線寬'],
+'15':['L1＝每格長(圖上 L1)','L2−0.3＝寬扣掉上下兩條線寬(2×15cm)','×2＝對邊各2條','0.15＝線寬15cm(圖上 15)'],
+'16c':['W＝兩條白線的中心距(圖上 W)','W−0.1＝扣掉兩側各半條線寬','L＝長度(圖上 L)'],
+'19a':XST,'20a_w':XST,'20d_w':XST,'25a':XST,
+'19g':['N＝格數','L−0.2＝藍框長(每格內縮)','(W−0.1)×2＝藍框兩側短邊','0.1＝線寬10cm'],
+'20a_b':['Li＝藍線長(圖上 Li)','Wi×2＝兩側短邊(圖上 Wi)','0.1＝線寬10cm','N＝格數'],'20d_p':['Li＝粉紅線長(圖上 Li)','Wi×2＝兩側短邊(圖上 Wi)','0.1＝線寬10cm','N＝格數'],
+'20c':['L＝每格長(圖上 L);W＝寬(圖上 W)','(L+W×2)×0.1＝三邊外框×線寬10cm','0.2×L×W＝斜紋(線寬10cm、間隔40cm)佔內部面積的比例 10÷50'],
+'24':['La＝每條長度(圖上 La)','0.1＝線寬10cm(圖上 10);間隔20cm(圖上 20)','×2＝厚度4mm÷標準厚2mm','×6＝1組6條'],
+'25b_l':['L＝每格長(圖上 L)','W×2＝兩側短邊(圖上 W)','0.1＝線寬10cm'],
+'26a':XPL('0.1'),'26b':["A'＝外框包圍的面積(空白時由 a、b 自動算)",'2/5＝斜紋寬20cm÷(斜紋20cm+間距30cm)'],
+'27a':XPL('0.15','1/2','原計算式規定的內部係數'),'27b':XPL('0.15','2/5','斜紋寬20cm÷(斜紋20cm+間隔30cm)'),'27c':XPL('0.15','2/5','斜紋寬20cm÷(斜紋20cm+間隔30cm)'),
+'31c':['La＝整段長度','0.1＝線寬10cm','×2＝車道兩側各1條(相距 W)'],
+'32a':['N＝格數;L−0.1、W−0.1＝每格長、寬各扣一條線寬','0.1＝線寬10cm'],
+'19b':XTX('0.06','高30×寬20'),'34b':XTX('0.06','高30×寬20'),'19c':XTX('0.06','高30×寬20'),'19f':XTX('0.06','高30×寬20'),'19d':XTX('0.9','高100×寬90'),'19e':XTX('0.9','高100×寬90'),
+'20e':XTX('0.5×0.5','每字50×50'),'21b':XTX('1.0×2.5','寬100×高250'),'22':XTX('1.0×2.5','寬100×高250'),'23':XTX('1.0×2.5','寬100×高250'),'23a':XTX('1.0×2.5','寬100×高250'),'31a':XTX('1.0×2.5','寬100×高250'),'32b':XTX('0.6×1.5','高60×寬150'),'35a':XTX('0.54','高90×寬60'),
+'30':['1.0×2.5＝整組數字算一格:寬100×高250','處數＝繪設組數'],
+'29a':['1.2＝橫桿長120cm;0.7＝柄長70cm','0.2＝線寬20cm','處數＝圖形個數'],'29b':['1.2×2＝橫、直各一條120cm','0.2＝線寬20cm','處數＝圖形個數']};
 const MG=34;
 function cardPrims(en){const it=BYID[en.id],r=res(it,en.v);let P=[];try{P=it.gen(r)}catch(e){P=[nt(0,0,'圖示錯誤')]}return P}
 function cardText(en,s){const it=BYID[en.id],r=res(it,en.v);let ar;try{ar=(s?effExpand(s,en):expand(en)).reduce((a,x)=>a+areaR(x.it,x.r),0)}catch(e){ar=NaN}
@@ -508,7 +547,7 @@ const num=id=>{const v=parseFloat($(id).value);return isNaN(v)?0:v};
 function fillItems(){const q=$('q').value.trim();$('item').innerHTML='';IT.map((x,i)=>[x,i]).sort((a,b)=>(b[0].noarea?1:0)-(a[0].noarea?1:0)).forEach(([x,i])=>{if(!x.hide&&(!q||(x.c+x.n+x.id).includes(q)))$('item').add(new Option(x.c+' '+x.n,i))});if($('item').options.length)$('item').selectedIndex=0}
 const htmlSafe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function buildForm(v){const it=cur();$('form').innerHTML='';if(!it){$('info').textContent='找不到符合的標線項目';$('add').disabled=true;$('ar').textContent='';$('inputError').hidden=true;return;}
- $('info').innerHTML=htmlSafe(it.sp||'組合圖:一次輸入尺寸,產生整組圖形並自動分項計算')+'<br>設置規則:'+htmlSafe(it.rule||'—')+(it.chk&&!/更正|原表/.test(it.chk)?'<br><span class="wr">⚠ '+it.chk+'</span>':'')+(hasBone(it)?'<br><span class="wr">⚠ 此項目以「骨材標線」計價(備註提醒)</span>':'');
+ $('info').innerHTML=htmlSafe(it.sp||'組合圖:一次輸入尺寸,產生整組圖形並自動分項計算')+'<br>設置規則:'+htmlSafe(it.rule||'—')+(/§/.test(it.rule||'')?' <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0040014" target="_blank" rel="noopener">查條文</a>':'')+(it.chk&&!/更正|原表/.test(it.chk)?'<br><span class="wr">⚠ '+it.chk+'</span>':'')+(hasBone(it)?'<br><span class="wr">⚠ 此項目以「骨材標線」計價(備註提醒)</span>':'');
  it.p.forEach(p=>{const d=document.createElement('div');d.className='f';let h='<label>'+p.l+'</label>';
   if(p.t=='sel')h+='<select data-k="'+p.k+'">'+p.o.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select>';
   else h+='<input data-k="'+p.k+'" '+(p.t=='txt'?'':'type="number" step="any"')+' placeholder="'+(p.auto?'自動':(p.t!='txt'&&typeof p.d=='number'?'預設 '+p.d:''))+'">';
@@ -527,7 +566,11 @@ function draftError(){if(!cur())return '請選擇標線項目';if([...document.q
 const draftEn=()=>({id:cur().id,v:formVals(),x:num('px'),y:num('py'),a:num('pa'),rem:$('rem').value});
 function defPos(){const l=site().ent[site().ent.length-1];$('px').value=l?l.x||0:0;$('py').value=l?r3((l.y||0)-3):0;$('pa').value=l?l.a||0:0}
 function pv(){const it=cur();if(!it)return;const err=draftError();$('inputError').textContent=err?'⚠ '+err:'';$('inputError').hidden=!err;$('add').disabled=!!err;const c=$('pv'),w=c.clientWidth||280,h=c.clientHeight||200,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#222';x.fillRect(0,0,w,h);if(err){$('ar').textContent='面積：—';sheet();return}
- const en={id:it.id,v:formVals()},P=cardPrims(en);draw(P,CR(x,false),fitT(P,0,0,w,h-4,MG),false);const t=cardText(en);$('ar').textContent='面積:'+(isNaN(t.ar)?'—':t.ar+' ㎡')+'   '+t.f.slice(0,80);sheet()}
+ const en={id:it.id,v:formVals()},P=cardPrims(en),ft=fitT(P,0,0,w,h-4,MG+6);ft.dh=12.5;ft.lh=12.5;draw(P,CR(x,false),ft,false);const t=cardText(en);$('ar').innerHTML=explainHTML(it,en,t);sheet()}
+function explainHTML(it,en,t){const r=res(it,en.v),ar=isNaN(t.ar)?'—':t.ar+' ㎡';let h='<b style="font-size:13px">面積:'+ar+'</b>';
+ if(it.macro){let ps=[];try{ps=expand(en)}catch(e){}h+='<br>整組,以下各項分別計算後合計:'+ps.map(x=>'<br>・'+htmlSafe(x.it.c+' '+x.it.n)+':'+htmlSafe((x.it.f||'').replace(/^A=/,''))+' = '+r3(areaR(x.it,x.r))+'㎡').join('')}
+ else if(!it.noarea){let sb='';try{sb=subst(it.e,r).replace(/\*/g,'×').replace(/\//g,'÷')}catch(e){}h+='<br>算式:'+htmlSafe(it.f||'')+'<br>代入:'+htmlSafe(sb)+' = '+ar}
+ const xs=it.x||(XP[it.id]||(it.lin&&it.lin[0]=='Q'?XP._Q:null));if(xs&&xs.length)h+='<div class="xp"><b>數字對照(圖上標註的位置)</b>'+xs.map(z=>'<br>・'+htmlSafe(z)).join('')+'</div>';return h}
 function refresh(){
  $('site').innerHTML='';S.sites.forEach((s,i)=>$('site').add(new Option(siteLabel(i),i)));$('site').value=S.cur;if($('mngSite'))$('mngSite').textContent='📁 管理('+S.sites.length+')';$('no').value=site().no;$('ad').value=site().ad;if(document.activeElement!==$('ct'))$('ct').value=site().ct!=null?site().ct:report(site()).join('\n');if(document.activeElement!==$('cfs'))$('cfs').value=site().cfs||'';
  $('ents').innerHTML='';site().ent.forEach((e,k)=>{const d=document.createElement('div');d.className='e'+(k==edit?' h':'');const t=cardText(e,site()),cz=clipOf(site(),e),tz=cz?null:trSplit(site(),e);
@@ -652,7 +695,7 @@ try{$('ori').value=localStorage.getItem('mkori')||'l'}catch(e){}try{$('sty').val
 function mShow(on){$('M').style.display=on?'':'none';$('mt').textContent=on?'隱藏中間圖面':'顯示中間圖面';try{localStorage.setItem('mkm',on?'1':'0')}catch(e){}if(on)setTimeout(()=>dispatchEvent(new Event('resize')),0)}
 $('mt').onclick=()=>mShow($('M').style.display=='none');
 try{if(localStorage.getItem('mkm')=='0')mShow(false)}catch(e){}
-function pvShow(on){$('pv').style.display=on?'':'none';$('pvt').textContent=on?'隱藏預覽圖':'顯示預覽圖';try{localStorage.setItem('mkpv',on?'1':'0')}catch(e){}if(on)pv()}
+function pvShow(on){$('pv').style.display=on?'':'none';$('pvt').textContent=on?'隱藏示意圖':'顯示示意圖';try{localStorage.setItem('mkpv',on?'1':'0')}catch(e){}if(on)pv()}
 $('pvt').onclick=()=>pvShow($('pv').style.display=='none');
 try{if(localStorage.getItem('mkpv')=='0')pvShow(false)}catch(e){}$('tg').onclick=()=>{const r=$('R');r.style.display=getComputedStyle(r).display=='none'?'block':'none';sheet()};// ===== 設定視窗 =====
 (function(){
