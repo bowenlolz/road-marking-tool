@@ -26,7 +26,7 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 @media print{body>*:not(#P){display:none!important}#P{display:block!important}#P img{max-width:100%;max-height:136mm;display:block;margin:0 auto;page-break-after:always}#P pre{font:11px "Microsoft JhengHei";white-space:pre-wrap}@page{size:A5 landscape;margin:6mm}}
 </style></head><body>
 <div id="L">
-<div class="topb"><span class="ttl">標線竣工圖</span><button id="verb" class="ver" type="button" title="查看版本與更新日誌">v1.4.0</button><span style="flex:1"></span><button id="hpb" type="button" title="使用說明">📖 說明</button><button id="cfgb" type="button" title="標線項目設定">⚙ 設定</button></div>
+<div class="topb"><span class="ttl">標線竣工圖</span><button id="verb" class="ver" type="button" title="查看版本與更新日誌">v1.4.1</button><span style="flex:1"></span><button id="hpb" type="button" title="使用說明">📖 說明</button><button id="cfgb" type="button" title="標線項目設定">⚙ 設定</button></div>
 <div id="saveState" class="nt" role="status" aria-live="polite">準備讀取案件…</div><div class="cbar"><div class="crow"><select id="site" title="快速切換案件"></select></div><div class="cact"><button id="addSite" type="button" title="建立新的空白案件">＋新案</button><button id="dupSite" type="button" title="複製目前案件作為新案/範本">📋 複製</button><button id="mngSite" type="button" title="開啟多案件管理視窗">📁 管理(1)</button></div></div>
 <h4>案號 / 地址</h4>
 <div class="nt" style="margin:0">下方計算式文字可直接修改(留空白格式請用換行),字級可調。</div><input id="no" placeholder="案號 例:A000000001" style="width:100%"><input id="ad" placeholder="地址 例:中正路100號" style="width:100%">
@@ -82,7 +82,7 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 <h3>三、標線項目與編號</h3>
 <ul><li>編號依契約圖說「標線面積計算方式說明」原圖,例如 3 路面邊線、10 禁止停車線。</li>
 <li>後來新增的項目掛在相近項目下:<b>3-1、10-1、11-1</b> 是圓弧轉彎;<b>11-2</b> 是可選顏色的直線標線;<b>13-1、13-2</b> 是網狀線部分復舊(外線、內線)。</li>
-<li>有「組」字的項目(5組、14組、16組、20a組、20d組、31組)會一次畫出整組圖形並分項計算。</li>
+<li>有「組」字的項目(5組、5a+5b組、14組、16組、20a組、20d組、31組)會一次畫出整組圖形並分項計算。</li>
 <li>「註記」和「參考線」只畫在圖上,不算面積,可用來標路名、道路邊界或管溝範圍。</li>
 <li>標字可以取消勾選不需要的字,例如「禁行機車」只補其中兩字。</li></ul>
 <h3>四、管挖復舊的填法</h3>
@@ -128,8 +128,9 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 <div id="toast"></div>
 <script>
 // ===== 版本與更新日誌 =====
-const APP_VER='1.4.0',VER_KEY='mkver';
+const APP_VER='1.4.1',VER_KEY='mkver';
 const CHANGELOG=[
+ {v:'1.4.1',d:'2026-12-20',t:'枕木紋白條+綠底整組',items:['新增「5a+5b組 枕木紋行人穿越道整組(白條+綠底,面積分開計)」:一次畫出白條紋與綠底,白條紋算進一般標線合計,綠底以骨材標線另計。']},
  {v:'1.4.0',d:'2026-12-20',t:'示意圖數字對照',items:['示意圖移到「輸入尺寸」正下方,並放大尺寸標註。','示意圖下方新增「算式、代入、數字對照」:說明算式裡每個代號與數字對應圖上的哪個位置。','項目說明的設置規則條號旁新增「查條文」連結。','自行車穿越道兩線中心距預設值由 1.1 改為 1.3 公尺(設置規則:兩線間隔至少 1.2 公尺);舊案件中寬度留空白的自行車穿越道會跟著改用 1.3,有填數字的不變。','機慢車停等區線(14a、14組):改成先填框寬、框深來畫圖,另填 Lf、Ls 為實際要畫的 20cm 線、10cm 線總長;空白時以四條線都畫計算。舊案件維持原本的面積。','虛線(車道線、行車分向線、穿越虛線等)的自動段數改為「圖上實際畫出幾段就算幾段」,修正總長 10、20、30 公尺等長度多算一段的問題;段數留空白的舊案件會跟著更正。','網狀線(13)內線與親子車格標字(20e)改回契約原算式:(W−0.2)(B−0.2)、每處 0.25㎡;舊案件的這兩項面積會跟著改變。','線類標線的長度改為必填:沒填長度不能加入,避免誤用預設的 1 公尺;舊案件不受影響。','綠斑馬(5b):綠底改畫滿整個長度 La,圖面與算式一致;管溝模式改為「管溝內綠底−管溝內白條」,只挖到白條時不再計入綠色面積。','管溝模式的線類標線:管溝只要碰到線寬的任一部分,該段就以整個線寬計(原本只看中心線,壓到線邊會漏算)。','修正計算式中 L1、L2 等代號沒有換成數字的問題(機慢車左轉待轉區線)。']},
  {v:'1.3.1',d:'2026-12-19',t:'計算與資料防呆',items:['檢查標線尺寸與數量，防止負面積或無效輸入。','管溝模式缺少管溝時顯示警告，匯出前要求確認。','自動存檔狀態提示；專案匯入先驗證格式與標線項目，避免無聲遺失。','限制自訂公式的運算內容，並安全顯示備註與項目文字。']},
  {v:'1.3.0',d:'2026-12-06',t:'多案件管理與版本更新日誌',items:[
@@ -202,7 +203,7 @@ function stalls(N,L,W,c,w=.1){const P=[pl([[0,0],[N*L,0]],w,c)];for(let j=0;j<=N
  P.push(pl([[-.4,W],[N*L+.4,W]],.03,C.GY),nt(N*L+1,W,'路緣'),dm([0,0],[L,0],'L='+fmm(L),1,16),dm([N*L,0],[N*L,W],'W='+fmm(W),1,16),dm([0,-.05],[0,.05],'10',-1,12));return P}
 function uBox(N,Li,Wi,c,nd){const P=[];for(let j=0;j<N;j++){const x=j*(Li+.2)+.1;P.push(pl([[x,.1+Wi],[x,.1],[x+Li,.1],[x+Li,.1+Wi]],.1,c))}
  if(!nd)P.push(dm([.1,.1],[.1+Li,.1],'Li='+fmm(Li),1,16),dm([N*(Li+.2),.1],[N*(Li+.2),.1+Wi],'Wi='+fmm(Wi),1,16));return P}
-function crossG(p,zebra){const P=[],h=(p.N-1)*1.2+.4;if(zebra)P.push(rect(0,0,p.Ld,+p.La>0?+p.La:h,C.G));for(let i=0;i<p.N;i++)P.push(rect(0,i*1.2,p.Ld,.4,C.W));
+function crossG(p,zebra){const P=[],h=(p.N-1)*1.2+.4;if(zebra)P.push(rect(0,0,p.Ld,+p.La>0?+p.La:h,C.G));if(!p._g)for(let i=0;i<p.N;i++)P.push(rect(0,i*1.2,p.Ld,.4,C.W));
  P.push(dm([0,0],[p.Ld,0],'Ld='+fmm(p.Ld),1,16),dm([0,Math.max(h,+p.La||0)],[0,0],'La='+fmm(+p.La>0?p.La:h),1,16),dm([p.Ld,0],[p.Ld,.4],'40',1,14),dm([p.Ld,.4],[p.Ld,1.2],'80',1,14),nt(p.Ld/2,h+.5,'N='+p.N+'條'));return P}
 function guideG(L){const P=[];[-.1,0,.1].forEach(y=>P.push(pl([[0,y],[Math.min(L,12),y]],.05,C.W)));P.push(dm([0,.1],[Math.min(L,12),.1],'Ld='+fmm(L),-1,16),dm([Math.min(L,12),-.125],[Math.min(L,12),.125],'5/5/5',1,14));if(L>12)P.push(...brk(Math.min(L,12)*.6,0));return P}
 function polyCalc(p){return p.shape=='dia'?[[0,p.b/2],[p.a/2,0],[p.a,p.b/2],[p.a/2,p.b]]:polyShape(p)}
@@ -325,6 +326,7 @@ FX('35b','35b','人行道圖示','§174-3','白色圖形 寬60 長100',C.W,'0.6*
 const MC=[
 {id:'M14',n:'★機慢車停等區整組(含機車圖案+指向箭頭)',p:[P_('W','框寬 W(m,繪圖用)',2.5),P_('H','框深 H(m,繪圖用)',4),P_('Lf','20cm線計價總長 Lf(m,空白=框寬×2)',null,{auto:p=>r3(2*(+p.W||0))}),P_('Ls','10cm線計價總長 Ls(m,空白=框深×2)',null,{auto:p=>r3(2*(+p.H||0))})],gen:p=>gen14({W:p.W,H:p.H},true),parts:p=>[['14a',{W:p.W,H:p.H,Lf:p.Lf,Ls:p.Ls}],['14b',{Q:1}],['14c',{Q:1}],['14d',{Q:1}]]},
 {id:'M16',n:'★自行車穿越道整組(兩線+磚紅底+圖形)',p:[P_('W','兩線中心距 W(m,至少1.3)',1.3),P_('L','長 L(m)',6),P_('n','自行車圖形數',1)],gen:p=>gen16(p,true),parts:p=>[['16a',{L:p.L}],['16c',{W:p.W,L:p.L}],['16b',{Q:p.n}]]},
+{id:'M5g',n:'★枕木紋行人穿越道整組(白條+綠底,面積分開計)',p:[P_('Ld','條紋長 Ld(m)',3),P_('La','行穿道寬 La(m)',4),P_('N','白條數 N(空白=自動)',null,{auto:p=>Math.max(1,Math.floor((p.La+.8)/1.2+1e-6))})],gen:p=>crossG(p,true),parts:p=>[['5a',{Ld:p.Ld,La:p.La,N:p.N}],['5b',{Ld:p.Ld,La:p.La,N:p.N}]]},
 {id:'M5a',n:'★枕木紋行人穿越道整組(含視障引導線)',p:[P_('Ld','條紋長 Ld(m)',3),P_('La','行穿道寬 La(m)',4)],gen:p=>{const N=Math.max(1,Math.floor((p.La+.8)/1.2+1e-6)),h=(N-1)*1.2+.4;return crossG({Ld:p.Ld,La:p.La,N},false).concat([pl([[p.Ld-.35,0],[p.Ld-.35,h]],.05,C.B),nt(p.Ld-.35,-.45,'引導線')])},parts:p=>{const N=Math.max(1,Math.floor((p.La+.8)/1.2+1e-6));return[['5a',{Ld:p.Ld,La:p.La,N}],['5c',{L:p.La}]]}},
 {id:'M20a',n:'★身心障礙停車位整組(白線+藍線+圖形)',p:[P_('N','格數 N',1),P_('L','每格長 L(m)',6),P_('W','寬 W(m)',2.5)],gen:p=>stalls(p.N,p.L,p.W,C.W).concat(uBox(p.N,p.L-.2,p.W-.1,C.B,1),mv(zm(wheel(),Math.min(p.W,p.L)*.35),p.L/2,p.W/2)),parts:p=>[['20a_w',{N:p.N,L:p.L,W:p.W}],['20a_b',{Li:p.L-.2,Wi:p.W-.1,N:p.N}],['20b',{Q:p.N}]]},
 {id:'M20d',n:'★孕婦及育有六歲以下兒童者停車位整組',p:[P_('N','格數 N',1),P_('L','每格長 L(m)',5),P_('W','寬 W(m)',2.5)],gen:p=>stalls(p.N,p.L,p.W,C.W).concat(uBox(p.N,p.L-.2,p.W-.1,C.P,1),vtext('親子車格',p.L/2,p.W/2,.5,.5,C.W,false).map(g=>({...g,y:g.y,x:g.x}))),parts:p=>[['20d_w',{N:p.N,L:p.L,W:p.W}],['20d_p',{Li:p.L-.2,Wi:p.W-.1,N:p.N}],['20e',{Q:p.N}]]},
@@ -333,12 +335,13 @@ const MC=[
 const SUBS={
  M14:p=>{const W=+p.W||0,H=+p.H||0;return[['14a',{W,H,Lf:p.Lf,Ls:p.Ls},0,0,0],['14b',{Q:1},W/2,Math.min(H/2,1.65),0],['14c',{Q:1},W*.25,H-.35,0],['14d',{Q:1},W*.75,H-.35,0]]},
  M16:p=>{const W=+p.W||1.3,L=+p.L||0,o=[['16c',{W,L},0,0,0],['16a',{L,W},W/2,0,270]];for(let i=0;i<(p.n||1);i++)o.push(['16b',{Q:1},W/2,Math.min(L/2,1+i*3),0]);return o},
+ M5g:p=>[['5b',{Ld:p.Ld,La:p.La,N:p.N,_g:1},0,0,0],['5a',{Ld:p.Ld,La:p.La,N:p.N},0,0,0]],
  M5a:p=>{const N=Math.max(1,Math.floor((p.La+.8)/1.2+1e-6));return[['5a',{Ld:p.Ld,La:p.La,N},0,0,0],['5c',{L:p.La},p.Ld-.35,0,270]]},
  M20a:p=>{const N=Math.max(1,+p.N||1),L=+p.L,W=+p.W,o=[['20a_w',{N,L,W},0,0,0],['20a_b',{Li:L-.2,Wi:W-.1,N},0,0,0]];for(let j=0;j<N;j++)o.push(['20b',{Q:1},j*L+L/2,W/2,0]);return o},
  M20d:p=>{const N=Math.max(1,+p.N||1),L=+p.L,W=+p.W,o=[['20d_w',{N,L,W},0,0,0],['20d_p',{Li:L-.2,Wi:W-.1,N},0,0,0]];for(let j=0;j<N;j++)o.push(['20e',{},j*L+L/2,W/2,0]);return o},
  M31:p=>{const L=+p.L||0,W=+p.W||2,n=Math.max(1,+p.n||1),sp=L/n,g=Math.max(.5,Math.min(8,(sp-18)/2)),G=18+2*g,o=[['31c',{L,W},0,0,0]];for(let i=0;i<n;i++){const x0=i*sp+(sp-G)/2;o.push(['31b',{Q:1},x0+1.25,W/2,270],['31a',{},x0+2.5+g+6.5,W/2,270],['31b',{Q:1},x0+G-1.25,W/2,270])}return o}};
 function subsOf(en){const it=BYID[en.id];if(!it||!it.macro||!SUBS[it.id])return null;const r=res(it,en.v),x=+en.x||0,y=+en.y||0,a=+en.a||0,ra=a*Math.PI/180,c=Math.cos(ra),sn=Math.sin(ra);return SUBS[it.id](r).map(([id,v,lx,ly,la])=>({id,v,x:x+lx*c+ly*sn,y:y+lx*sn-ly*c,a:a+la}))}
-MC.forEach(m=>{if(SUBS[m.id])m.gen=p=>planPrims({id:m.id,v:p,x:0,y:0,a:0}).filter(g=>g.k!='nt');m.macro=1;m.c={M14:'14組',M16:'16組',M5a:'5組',M20a:'20a組',M20d:'20d組',M31:'31組'}[m.id]||'★';IT.push(m)});
+MC.forEach(m=>{if(SUBS[m.id])m.gen=p=>planPrims({id:m.id,v:p,x:0,y:0,a:0}).filter(g=>g.k!='nt');m.macro=1;m.c={M14:'14組',M16:'16組',M5a:'5組',M5g:'5a+5b組',M20a:'20a組',M20d:'20d組',M31:'31組'}[m.id]||'★';IT.push(m)});
 const BNC={w:['白色',C.W],y:['黃色',C.Y],r:['紅色',C.R],b:['藍色',C.B],g:['綠色',C.G],p:['粉紅色',C.P]};
 add({id:'BN',c:'11-2',n:'直線標線(顏色可選)',rule:'依設計/派工',sp:'骨材標線實線;顏色、線寬可選;面積=長度×線寬',p:[pL('長度 L(m)',1),P_('w','線寬(m)',.1),P_('col','顏色','w',{t:'sel',o:Object.keys(BNC).map(k=>[k,BNC[k][0]])})],e:'L*w',f:'A=L×線寬',pr:r=>[[0,+r.w||.1,(BNC[r.col]||BNC.w)[1]]],gen:p=>lineSet({L:p.L,nm:'L'},[[0,+p.w||.1,(BNC[p.col]||BNC.w)[1]]])});
 add({id:'TR',c:'管溝',n:'管溝範圍(不計面積)',sp:'標示管溝開挖範圍;開啟「管溝模式」後,線類標線只計算落在管溝內的長度',noarea:1,p:[pL('管溝長 L(m)',5),P_('W','管溝寬 W(m)',1)],e:'0',f:'',gen:p=>{const L=+p.L||0,h=(+p.W||0)/2,q=[[0,-h],[L,-h],[L,h],[0,h],[0,-h]],P=[];dashes(q,.3,.2).forEach(g=>P.push(pl(g,.04,C.BR)));P.push(dm([0,-h],[L,-h],'L='+fmm(L),1,14),dm([L,-h],[L,h],'W='+fmm(2*h),1,14));return P}});
@@ -357,7 +360,7 @@ function addCustom(d){const id=String(d.id),c=d.c||id,n=d.n||id,rule=d.rule||'',
  for(let i=n0;i<IT.length;i++){IT[i].custom=1;IT[i].hide=d.hide?1:0;IT[i].bone=d.bone?1:0}
  if(d.e&&String(d.e).trim()){const it=IT[IT.length-1];window.__ce=window.__ce||[];window.__ce.push([it,String(d.e).trim()])}}
 CFG.custom.forEach(d=>{try{if(d&&d.id&&!IT.some(x=>x.id==d.id))addCustom(d)}catch(e){}});
-(()=>{const mvI=(id,after)=>{const i=IT.findIndex(x=>x.id==id);if(i<0)return;const[x]=IT.splice(i,1);IT.splice(IT.findIndex(y=>y.id==after)+1,0,x)};mvI('ARC_w','3');mvI('ARC_y','10');mvI('ARC_r','11');mvI('BN','ARC_r');mvI('M5a','5c');mvI('M14','14d');mvI('M16','16c');mvI('M20a','20b');mvI('M20d','20e');mvI('M31','31c')})();
+(()=>{const mvI=(id,after)=>{const i=IT.findIndex(x=>x.id==id);if(i<0)return;const[x]=IT.splice(i,1);IT.splice(IT.findIndex(y=>y.id==after)+1,0,x)};mvI('M5g','5b');mvI('ARC_w','3');mvI('ARC_y','10');mvI('ARC_r','11');mvI('BN','ARC_r');mvI('M5a','5c');mvI('M14','14d');mvI('M16','16c');mvI('M20a','20b');mvI('M20d','20e');mvI('M31','31c')})();
 if(CFG.order){const pos=new Map(CFG.order.map((id,i)=>[String(id),i]));let last=-1,k=0;IT.forEach(x=>{if(pos.has(x.id)){last=pos.get(x.id);k=0;x._o=last}else x._o=last+(++k)*1e-4});IT.sort((a,b)=>a._o-b._o)}
 const BYID={};IT.forEach((x,i)=>{BYID[x.id]=x;x.i=i});
 const BONE_DEF=new Set(['5b','20a_b','20d_p','BN']);IT.forEach(x=>{if(BONE_DEF.has(x.id))x.bone=1});
@@ -429,7 +432,7 @@ const XP={_Q:['算式的數字＝每處的面積(㎡);有乘號者為圖上標�
 'BN':['L＝長度(圖上 L)','線寬＝輸入的線寬(公尺)'],
 '5a':['N＝條紋數(空白時依行穿道寬 La 自動算)','Ld＝每條條紋的長度(圖上 Ld)','0.4＝條紋寬40cm(圖上 40);條紋間隔80cm(圖上 80)'],
 '5b':['Ld×La＝綠底整塊面積(圖上 Ld、La)','A(白)＝白條紋面積＝N×Ld×0.4,綠色面積要扣掉','管溝模式:管溝內綠底面積−管溝內白條面積'],
-'5c':['Ld＝引導線長度(圖上 Ld)','0.05＝每條線寬5cm','第一個 ×3＝3條','第二個 ×3＝厚度6mm÷標準厚2mm'],
+'M5g':['白條紋(5a)算進一般標線合計:N×Ld×0.4','綠底(5b)以骨材標線另計:Ld×La−白條紋面積','Ld＝條紋長、La＝行穿道寬(圖上 Ld、La);N＝白條數'],'5c':['Ld＝引導線長度(圖上 Ld)','0.05＝每條線寬5cm','第一個 ×3＝3條','第二個 ×3＝厚度6mm÷標準厚2mm'],
 '12b':['N＝每排段數×排數','0.6＝每段長60cm(圖上 60)','0.3＝線寬30cm(圖上 30);段與段間距40cm(圖上 40)'],
 '13':['W、B＝外框的寬與長(圖上 W、B)','(W+B)×2×0.2＝外線周長×外線寬20cm','(W−0.2)(B−0.2)＝契約算式的內線範圍(寬、長各扣0.2)','÷D²×(D²−(D−0.1)²)＝內線(寬10cm、間隔D、兩個方向交叉)所佔的比例'],
 '13i':['W、B＝復舊區塊的寬與長(不含外線)','÷D²×(D²−(D−0.1)²)＝內線(寬10cm、間隔D、兩個方向交叉)所佔的比例'],
@@ -493,7 +496,7 @@ function effExpand(s,en){if(trOn(s)){const sb=subsOf(en);if(sb)return sb.flatMap
   const gr={};ci.ri.forEach(o=>{const k=r3(o.w),g=gr[k]||(gr[k]={w:k,ls:[]});if(o.len>.005)g.ls.push(o.len)});const gs=Object.values(gr),A=r3(gs.reduce((a,g)=>a+g.ls.reduce((u,v)=>u+v,0)*g.w,0)*F);if(A<=0)return[];
   return expand(en).map(x=>({it:x.it,r:{...x.r,__len:{A,txt:lenTxt(gs,F)}}}))}
  const t=trSplit(s,en);if(!t)return expand(en);
- if(it.id=='5b'){const ar=c=>t.ins.filter(q=>q.c==c).reduce((a,q)=>a+areaP(q.p),0),g=r3(ar(C.G)),w=r3(ar(C.W)),A=r3(Math.max(0,g-w));if(A<=0)return[];return expand(en).map(x=>({it:x.it,r:{...x.r,__len:{A,txt:'('+g+'-'+w+')'}}}))}
+ if(it.id=='5b'){const t2=en.v&&en.v._g?trSplit(s,{...en,v:{...en.v,_g:0}}):t,ar=c=>t2.ins.filter(q=>q.c==c).reduce((a,q)=>a+areaP(q.p),0),g=r3(ar(C.G)),w=r3(ar(C.W)),A=r3(Math.max(0,g-w));if(A<=0)return[];return expand(en).map(x=>({it:x.it,r:{...x.r,__len:{A,txt:'('+g+'-'+w+')'}}}))}
  const isFig=x=>(x.lin&&x.lin[0]=='Q')||x.p.some(q=>q.k=='t');
  return expand(en).map(x=>{const xi=x.it,r={...x.r};if(isFig(xi)){if(xi.p.some(q=>q.k=='t')&&!it.macro){const n=t.txIn.length;if(!n)return null;r.N=n;r.t=t.txIn.map(g=>g.s).join('');return{it:xi,r}}return(t.figT||t.txIn.length||(!it.macro&&t.k>0))?{it:xi,r}:null}
   if(!t.hasGeo)return(t.figT||t.txIn.length)?{it:xi,r}:null;if(t.k<=0)return null;if(t.k<1){if(!it.macro&&t.len&&t.len.length){const full=evl(xi.e,x.r),S=t.len.reduce((a,o)=>a+o.full*o.w,0),F0=S>0?full/S:0,F=[1,2,3].find(v=>Math.abs(F0-v)<=.03*v);
@@ -575,7 +578,7 @@ const reqMiss=()=>{const el=[...document.querySelectorAll('#form [data-req]')].f
 function pv(){const it=cur();if(!it)return;const err=draftError(),msg=err||reqMiss();$('inputError').textContent=msg?'⚠ '+msg:'';$('inputError').hidden=!msg;$('add').disabled=!!msg;const c=$('pv'),w=c.clientWidth||280,h=c.clientHeight||200,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#222';x.fillRect(0,0,w,h);if(err){$('ar').textContent='面積：—';sheet();return}
  const en={id:it.id,v:formVals()},P=cardPrims(en),ft=fitT(P,0,0,w,h-4,MG+6);ft.dh=12.5;ft.lh=12.5;draw(P,CR(x,false),ft,false);const t=cardText(en);$('ar').innerHTML=explainHTML(it,en,t);sheet()}
 function explainHTML(it,en,t){const r=res(it,en.v),ar=isNaN(t.ar)?'—':t.ar+' ㎡';let h='<b style="font-size:13px">面積:'+ar+'</b>';
- if(it.macro){let ps=[];try{ps=expand(en)}catch(e){}h+='<br>整組,以下各項分別計算後合計:'+ps.map(x=>'<br>・'+htmlSafe(x.it.c+' '+x.it.n)+':'+htmlSafe((x.it.f||'').replace(/^A=/,''))+' = '+r3(areaR(x.it,x.r))+'㎡').join('')}
+ if(it.macro){let ps=[];try{ps=expand(en)}catch(e){}if(ps.some(x=>x.it.bone)){const sm=f=>r3(ps.filter(f).reduce((a,x)=>a+areaR(x.it,x.r),0));h='<b style="font-size:13px">面積:一般標線 '+sm(x=>!x.it.bone)+' ㎡、骨材標線 '+sm(x=>x.it.bone)+' ㎡(分開計)</b>'}h+='<br>整組,以下各項分別計算後合計:'+ps.map(x=>'<br>・'+htmlSafe(x.it.c+' '+x.it.n)+':'+htmlSafe((x.it.f||'').replace(/^A=/,''))+' = '+r3(areaR(x.it,x.r))+'㎡').join('')}
  else if(!it.noarea){let sb='';try{sb=subst(it.e,r).replace(/\*/g,'×').replace(/\//g,'÷')}catch(e){}h+='<br>算式:'+htmlSafe(it.f||'')+'<br>代入:'+htmlSafe(sb)+' = '+ar}
  if(trOn(site())&&!it.noarea)h+='<br><span class="wr">管溝模式開啟中:這裡是整個圖形的面積;加入後,明細與計算式只計管溝內的部分。</span>';
  const xs=it.x||(XP[it.id]||(it.lin&&it.lin[0]=='Q'?XP._Q:null));if(xs&&xs.length)h+='<div class="xp"><b>數字對照(圖上標註的位置)</b>'+xs.map(z=>'<br>・'+htmlSafe(z)).join('')+'</div>';return h}
