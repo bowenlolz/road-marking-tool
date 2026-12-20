@@ -26,7 +26,7 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 @media print{body>*:not(#P){display:none!important}#P{display:block!important}#P img{max-width:100%;max-height:136mm;display:block;margin:0 auto;page-break-after:always}#P pre{font:11px "Microsoft JhengHei";white-space:pre-wrap}@page{size:A5 landscape;margin:6mm}}
 </style></head><body>
 <div id="L">
-<div class="topb"><span class="ttl">標線竣工圖</span><button id="verb" class="ver" type="button" title="查看版本與更新日誌">v1.4.3</button><span style="flex:1"></span><button id="hpb" type="button" title="使用說明">📖 說明</button><button id="cfgb" type="button" title="標線項目設定">⚙ 設定</button></div>
+<div class="topb"><span class="ttl">標線竣工圖</span><button id="verb" class="ver" type="button" title="查看版本與更新日誌">v1.4.4</button><span style="flex:1"></span><button id="hpb" type="button" title="使用說明">📖 說明</button><button id="cfgb" type="button" title="標線項目設定">⚙ 設定</button></div>
 <div id="saveState" class="nt" role="status" aria-live="polite">準備讀取案件…</div><div class="cbar"><div class="crow"><select id="site" title="快速切換案件"></select></div><div class="cact"><button id="addSite" type="button" title="建立新的空白案件">＋新案</button><button id="dupSite" type="button" title="複製目前案件作為新案/範本">📋 複製</button><button id="mngSite" type="button" title="開啟多案件管理視窗">📁 管理(1)</button></div></div>
 <h4>案號 / 地址</h4>
 <div class="nt" style="margin:0">下方計算式文字可直接修改(留空白格式請用換行),字級可調。</div><input id="no" placeholder="案號 例:A000000001" style="width:100%"><input id="ad" placeholder="地址 例:中正路100號" style="width:100%">
@@ -150,7 +150,7 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 <li>「📁 管理」可搜尋案號/地址、標記「⭐ 範本」、批次匯出全部案件 PDF、一次備份或匯入全部案件(JSON)。</li>
 <li>案件名稱下方的狀態列顯示「已儲存在此裝置」;若出現「自動存檔失敗」,請立刻按「儲存專案(JSON)」。</li>
 <li>清除瀏覽資料、換瀏覽器或換裝置,資料不會跟著走。重要案件請按「儲存專案(JSON)」(只存目前這一案)或到「📁 管理」按「備份全部(JSON)」,之後用「開啟專案」讀回(會加入清單,不會覆蓋現有案件)。</li>
-<li>手機和電腦的資料各自獨立,要互通請用專案檔搬移。</li></ul>
+<li>手機和電腦的資料各自獨立,要互通請用專案檔搬移。</li><li>同一台裝置同時開兩個分頁時,一邊修改後另一邊會自動載入最新內容;正在輸入但還沒按「加入」的數字不受影響,編輯到一半的項目會取消編輯。</li></ul>
 <h3>十二、注意事項</h3>
 <ul><li>面積算式依契約圖說的標線面積計算式。視障引導線、減速標線有「厚度倍數」欄(預設 3、2,即厚 6mm、4mm),面積會乘上倍數,實際厚度不同時可以改。</li>
 <li>槽化線單實線(27a)的 1/2、Y 型線(27b)的 2/5 為原計算式規定,原圖未說明依據,必要時請向承辦確認。</li>
@@ -163,8 +163,9 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 <div id="toast"></div>
 <script>
 // ===== 版本與更新日誌 =====
-const APP_VER='1.4.3',VER_KEY='mkver';
+const APP_VER='1.4.4',VER_KEY='mkver';
 const CHANGELOG=[
+ {v:'1.4.4',d:'2026-12-20',t:'多分頁同步與預覽提醒',items:['同一台裝置同時開兩個分頁(或分頁加主畫面捷徑)時,一邊修改後另一邊會自動載入最新內容並顯示提示,不再互相覆蓋。','計算式文字是手動修改的版本、之後標線又有變動時,成果預覽也會先詢問(原本只有匯出 PDF、DXF 會問)。']},
  {v:'1.4.3',d:'2026-12-20',t:'加厚項目的厚度倍數可以修改',items:['視障引導線、減速標線原本寫在算式裡的厚度倍數(×3、×2)改成「厚度倍數」欄位的預設值:面積不變,實際厚度不同時可以改。其他項目沒有這一欄。','在設定裡改過這兩項公式的,請確認沒有重複乘上倍數。']},
  {v:'1.4.2',d:'2026-12-20',t:'虛線改以實際線段長度計算',items:['虛線(車道線、行車分向線、穿越虛線、轉彎線、公車停靠區導引線,以及單向禁止超車、單向禁止變換車道線的虛線部分)改為「總長範圍內實際有畫線的長度×線寬」,最後一段不滿整段時只算實際長度;一般模式與管溝模式算法一致。','原本的「段數 N」欄改為「虛線實際線段總長 Lp」,空白自動計算,也可直接填實量長度。','使用說明重新整理:新增示意圖與數字對照、各項目填法、管溝模式規則等說明。','舊案件:手動填過段數的保留原面積;段數留空白的會改用實際長度,面積可能略減。']},
  {v:'1.4.1',d:'2026-12-20',t:'枕木紋白條+綠底整組',items:['新增「5a+5b組 枕木紋行人穿越道整組(白條+綠底,面積分開計)」:一次畫出白條紋與綠底,白條紋算進一般標線合計,綠底以骨材標線另計。']},
@@ -635,6 +636,11 @@ function refresh(){
 let HS=[],HI=0,HT=0,HC=false;
 function hist(d){const k=HI+d;if(k<0||k>=HS.length)return;HI=k;HC=false;S.sites=JSON.parse(HS[HI].raw);S.cur=Math.max(0,Math.min(S.sites.length-1,HS[HI].cur||0));VW={dx:0,dy:0,z:1};stopEdit();buildForm();$('rem').value='';defPos();refresh()}
 const ctStale=s=>s.ct!=null&&s.ctb!=null&&report(s).join('\n')!==s.ctb;
+// 另一個分頁(或主畫面捷徑)改了資料:載入最新內容,避免舊畫面把別處的修改蓋掉
+window.addEventListener('storage',e=>{try{if(e.key=='mkcfg'&&e.newValue!==e.oldValue){location.reload();return}
+ if(e.key!=='mk3'||!e.newValue)return;const j=JSON.parse(e.newValue);if(!j||!Array.isArray(j.sites)||!j.sites.length)return;
+ const ns=j.sites.map(s=>({no:'',ad:'',ent:[],...(s||{})})).map(fix14);if(JSON.stringify(ns)===JSON.stringify(S.sites))return;
+ S.sites=ns;S.cur=Math.max(0,Math.min(S.sites.length-1,S.cur));HS=[];HI=0;HC=false;drag=null;if(edit>=0){stopEdit();buildForm();$('rem').value='';defPos()}refresh();toast('另一個分頁已修改資料,已載入最新內容')}catch(x){}});
 let RH=null,ROT=false;const aoff=()=>{const it=cur();return !it||it.pr||it.id=='TXT'||it.id=='REF'||it.id=='TR'||/^ARC_/.test(it.id)||(it.lin&&it.lin[0]=='L')?0:90},n360=a=>((a%360)+360)%360;let hits=[],drag=null,fixed=null,VW={dx:0,dy:0,z:1};let VC=[0,0];const adjView=(f,v,cx,cy)=>{VC=[cx,cy];const z=v.z,dx=v.dx,dy=v.dy;return{...f,s:f.s*z,T:q=>{const a=f.T(q);return[cx+(a[0]-cx)*z+dx,cy+(a[1]-cy)*z+dy]},inv:p=>f.inv([cx+(p[0]-dx-cx)/z,cy+(p[1]-dy-cy)/z])}};const r1=v=>Math.round(v*10)/10;
 function sheet(){const cv=$('cv'),M=$('M'),W=M.clientWidth,H=M.clientHeight,dpr=window.devicePixelRatio||1;if(!W||!H||!cur())return;
  cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#222';c.fillRect(0,0,W,H);
@@ -698,7 +704,7 @@ function checkExport(arr){if(arr.some(s=>s.ent.some(e=>entryError(e)))){alert('�
 function exportPDF(list){const arr=list||[site()];if(!checkExport(arr))return;if(arr.some(ctStale)&&!confirm('有案件的計算式文字是手動修改的版本,與目前標線可能不一致,仍要匯出?'))return;const imgs=chunks(arr).map(([st,l])=>{const c=document.createElement('canvas');const W0=pw(),H0=pageH(l[0]);c.width=W0*2;c.height=H0*2;const x=c.getContext('2d');x.scale(2,2);x.fillStyle='#fff';x.fillRect(0,0,W0,H0);drawPage(CR(x,true),l,0,true,st);return c.toDataURL()});
  const pg=ori();let st=$('pgs');if(!st){st=document.createElement('style');st.id='pgs';document.head.appendChild(st)}st.textContent='@media print{@page{size:'+(a4()?'A4':'A5')+' '+(pg?'portrait':'landscape')+';margin:6mm}#P img{max-height:'+(a4()?(pg?'285mm':'198mm'):(pg?'198mm':'136mm'))+'!important}}';
  $('P').innerHTML=imgs.map(u=>'<img src="'+u+'">').join('');setTimeout(()=>print(),300)}
-$('prv').onclick=()=>{if(!checkExport([site()]))return;const l=chunks([site()])[0],c=document.createElement('canvas'),W0=pw(),H0=pageH(l[1][0]);c.width=W0*2;c.height=H0*2;const x=c.getContext('2d');x.scale(2,2);x.fillStyle='#fff';x.fillRect(0,0,W0,H0);drawPage(CR(x,true),l[1],0,true,l[0]);const u=c.toDataURL('image/png');
+$('prv').onclick=()=>{if(!checkExport([site()]))return;if(ctStale(site())&&!confirm('計算式文字是手動修改的版本,與目前標線可能不一致,仍要預覽?'))return;const l=chunks([site()])[0],c=document.createElement('canvas'),W0=pw(),H0=pageH(l[1][0]);c.width=W0*2;c.height=H0*2;const x=c.getContext('2d');x.scale(2,2);x.fillStyle='#fff';x.fillRect(0,0,W0,H0);drawPage(CR(x,true),l[1],0,true,l[0]);const u=c.toDataURL('image/png');
  let o=$('pw');if(o)o.remove();o=document.createElement('div');o.id='pw';const nm=$('ori').selectedOptions[0].textContent+' / '+$('sty').selectedOptions[0].textContent;
  o.innerHTML='<div class="ph"><b>👁 成果預覽</b><span class="pn"></span><span style="flex:1"></span><button id="pwz" type="button">放大/縮小</button><button id="pwd" type="button">下載圖片</button><button id="pwc" type="button">關閉</button></div><div class="pb"><img alt="成果預覽"></div>';
  o.querySelector('.pn').textContent=nm+(ctStale(site())?'  ⚠ 計算式為手動版本,與標線可能不一致':'');const im=o.querySelector('img');im.src=u;document.body.appendChild(o);
