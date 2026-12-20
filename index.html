@@ -413,7 +413,7 @@ const hasBone=it=>!!it.bone||(it.macro&&(()=>{try{return(SUBS[it.id]?SUBS[it.id]
 function expand(en){const it=BYID[en.id],r=res(it,en.v);if(!it.macro)return[{it,r}];const sb=subsOf(en);if(sb)return sb.flatMap(expand);return it.parts(r).map(([id,v])=>({it:BYID[id],r:res(BYID[id],v)}))}
 function report(s){const g={},o=[],tot=[],bn=[],bo=[];s.ent.forEach(en=>effExpand(s,en).filter(x=>!x.it.noarea).forEach(x=>{const k=x.it.id+(x.it.id=='BN'?'|'+x.r.col:'');(g[k]=g[k]||{it:x.it,l:[]}).l.push(x.r)}));
  Object.keys(g).sort((a,b)=>IT.indexOf(g[a].it)-IT.indexOf(g[b].it)||(a<b?-1:1)).forEach(id=>{const{it,l}=g[id],ar=r3(l.reduce((a,r)=>a+areaR(it,r),0)),nm=(it.id=='BN'?'直線標線('+(BNC[l[0].col]||BNC.w)[0]+')':it.n.replace(/[★]/g,''))+(it.bone?'(骨材標線計價)':'');
-  const tx=r=>tkOf(r)!=1?'*'+r3(tkOf(r)):'',st=l.every(r=>tkOf(r)==tkOf(l[0]));
+  const tx=r=>tkOf(r,it)!=1?'*'+r3(tkOf(r,it)):'',st=l.every(r=>tkOf(r,it)==tkOf(l[0],it));
   const ln=it.lin&&st&&!l.some(r=>r.__len)?nm+':('+l.map(r=>r3(r[it.lin[0]])).join(' + ')+')*'+it.lin[1]+tx(l[0])+'='+ar+'㎡':nm+':'+l.map(r=>(r.__len?r.__len.txt:'('+subst(it.e,r)+')'+(r.__k?'×'+r.__k:''))+tx(r)).join('+')+'='+ar+'㎡';
   if(it.bone){bn.push(ar);bo.push(ln)}else{tot.push(ar);o.push(ln)}});
  if(tot.length||!bn.length)o.push('合計:('+tot.join('+')+')='+r3(tot.reduce((a,b)=>a+b,0))+'㎡');
@@ -542,8 +542,8 @@ function effExpand(s,en){if(trOn(s)){const sb=subsOf(en);if(sb)return sb.flatMap
   if(!t.hasGeo)return(t.figT||t.txIn.length)?{it:xi,r}:null;if(t.k<=0)return null;if(t.k<1){if(!it.macro&&t.len&&t.len.length){const full=evl(xi.e,x.r),S=t.len.reduce((a,o)=>a+o.full*o.w,0),F0=S>0?full/S:0,F=[1,2,3].find(v=>Math.abs(F0-v)<=.03*v);
    if(F){const A=r3(t.len.reduce((a,o)=>a+o.ls.reduce((u,v)=>u+v,0)*o.w,0)*F);if(A<=0)return null;r.__len={A,txt:lenTxt(t.len,F)};return{it:xi,r}}}
   if(xi.lin&&xi.e===xi.lin[0]+'*'+xi.lin[1]&&typeof r[xi.lin[0]]=='number')r[xi.lin[0]]=r3(r[xi.lin[0]]*t.k);else r.__k=t.k}return{it:xi,r}}).filter(Boolean)}
-const tkOf=r=>+r.tk>0?+r.tk:1;
-const areaR=(it,r)=>(r.__len?r.__len.A:evl(it.e,r)*(r.__k||1))*tkOf(r);
+const tkOf=(r,it)=>(!it||TKD[it.id])&&+r.tk>0?+r.tk:1;
+const areaR=(it,r)=>(r.__len?r.__len.A:evl(it.e,r)*(r.__k||1))*tkOf(r,it);
 function planPrims(en,ci,ghost){{const sb=subsOf(en);if(sb)return sb.flatMap(e=>planPrims(e))}const it=BYID[en.id],r=res(it,en.v),x=+en.x||0,y=+en.y||0,a=+en.a||0,M=toSheet(a,x,y),rad=a*Math.PI/180,P=[];
  if(it.pr&&ci){const rows=typeof it.pr=='function'?it.pr(r):it.pr,L=+r.L||0,c0=rows[0][2];
   rows.forEach(([off,w,col,dash],k)=>{const o=ci.ri[k];if(dash)dashes([[0,off],[L,off]],dash[0],dash[1]).forEach(sg=>{if(ghost)P.push({...pl(sg.map(M),w,col),al:.28});o.sub(sg[0][0],sg[1][0]).forEach(v=>P.push(pl([[v[0],off],[v[1],off]].map(M),w,col)))});else{if(ghost)P.push({...pl([[0,off],[L,off]].map(M),w,col),al:.28});o.m.forEach(v=>P.push(pl([[v[0],off],[v[1],off]].map(M),w,col)))}});
@@ -620,7 +620,7 @@ function pv(){const it=cur();if(!it)return;const err=draftError(),msg=err||reqMi
  const en={id:it.id,v:formVals()},P=cardPrims(en),ft=fitT(P,0,0,w,h-4,MG+6);ft.dh=12.5;ft.lh=12.5;draw(P,CR(x,false),ft,false);const t=cardText(en);$('ar').innerHTML=explainHTML(it,en,t);sheet()}
 function explainHTML(it,en,t){const r=res(it,en.v),ar=isNaN(t.ar)?'—':t.ar+' ㎡';let h='<b style="font-size:13px">面積:'+ar+'</b>';
  if(it.macro){let ps=[];try{ps=expand(en)}catch(e){}if(ps.some(x=>x.it.bone)){const sm=f=>r3(ps.filter(f).reduce((a,x)=>a+areaR(x.it,x.r),0));h='<b style="font-size:13px">面積:一般標線 '+sm(x=>!x.it.bone)+' ㎡、骨材標線 '+sm(x=>x.it.bone)+' ㎡(分開計)</b>'}h+='<br>整組,以下各項分別計算後合計:'+ps.map(x=>'<br>・'+htmlSafe(x.it.c+' '+x.it.n)+':'+htmlSafe((x.it.f||'').replace(/^A=/,''))+' = '+r3(areaR(x.it,x.r))+'㎡').join('')}
- else if(!it.noarea){let sb='';try{sb=subst(it.e,r).replace(/\*/g,'×').replace(/\//g,'÷')}catch(e){}const tkv=tkOf(r);h+='<br>算式:'+htmlSafe(it.f||'')+(tkv!=1&&!/厚度倍數/.test(it.f||'')?' ×厚度倍數':'')+'<br>代入:'+htmlSafe(tkv!=1?'('+sb+')×'+r3(tkv):sb)+' = '+ar}
+ else if(!it.noarea){let sb='';try{sb=subst(it.e,r).replace(/\*/g,'×').replace(/\//g,'÷')}catch(e){}const tkv=tkOf(r,it);h+='<br>算式:'+htmlSafe(it.f||'')+(tkv!=1&&!/厚度倍數/.test(it.f||'')?' ×厚度倍數':'')+'<br>代入:'+htmlSafe(tkv!=1?'('+sb+')×'+r3(tkv):sb)+' = '+ar}
  if(trOn(site())&&!it.noarea)h+='<br><span class="wr">管溝模式開啟中:這裡是整個圖形的面積;加入後,明細與計算式只計管溝內的部分。</span>';
  let xs=it.x||(XP[it.id]||(it.lin&&it.lin[0]=='Q'?XP._Q:null));if(it.p.some(q=>q.k=='tk'))xs=(xs||[]).concat(['厚度倍數＝實際厚度÷標準厚度(2mm):一般填 1,厚 4mm 填 2,厚 6mm 填 3;面積會乘上這個倍數']);if(xs&&xs.length)h+='<div class="xp"><b>數字對照(圖上標註的位置)</b>'+xs.map(z=>'<br>・'+htmlSafe(z)).join('')+'</div>';return h}
 function refresh(){
