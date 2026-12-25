@@ -26,7 +26,7 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 @media print{body>*:not(#P){display:none!important}#P{display:block!important}#P img{max-width:100%;max-height:136mm;display:block;margin:0 auto;page-break-after:always}#P pre{font:11px "Microsoft JhengHei";white-space:pre-wrap}@page{size:A5 landscape;margin:6mm}}
 </style></head><body>
 <div id="L">
-<div class="topb"><span class="ttl">標線竣工圖</span><button id="verb" class="ver" type="button" title="查看版本與更新日誌">v1.4.4</button><span style="flex:1"></span><button id="hpb" type="button" title="使用說明">📖 說明</button><button id="cfgb" type="button" title="標線項目設定">⚙ 設定</button></div>
+<div class="topb"><span class="ttl">標線竣工圖</span><button id="verb" class="ver" type="button" title="查看版本與更新日誌">v1.4.5</button><span style="flex:1"></span><button id="hpb" type="button" title="使用說明">📖 說明</button><button id="cfgb" type="button" title="標線項目設定">⚙ 設定</button></div>
 <div id="saveState" class="nt" role="status" aria-live="polite">準備讀取案件…</div><div class="cbar"><div class="crow"><select id="site" title="快速切換案件"></select></div><div class="cact"><button id="addSite" type="button" title="建立新的空白案件">＋新案</button><button id="dupSite" type="button" title="複製目前案件作為新案/範本">📋 複製</button><button id="mngSite" type="button" title="開啟多案件管理視窗">📁 管理(1)</button></div></div>
 <h4>案號 / 地址</h4>
 <div class="nt" style="margin:0">下方計算式文字可直接修改(留空白格式請用換行),字級可調。</div><input id="no" placeholder="案號 例:A000000001" style="width:100%"><input id="ad" placeholder="地址 例:中正路100號" style="width:100%">
@@ -163,8 +163,9 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 <div id="toast"></div>
 <script>
 // ===== 版本與更新日誌 =====
-const APP_VER='1.4.4',VER_KEY='mkver';
+const APP_VER='1.4.5',VER_KEY='mkver';
 const CHANGELOG=[
+ {v:'1.4.5',d:'2026-12-25',t:'多分頁同步加強',items:['在 1.4.3 以前於設定中改過視障引導線或減速標線公式的,預設厚度倍數改為 1,修正倍數被重複相乘的問題。','虛線的「實際線段總長」不可大於總長,填錯時會提示。','切回分頁時會先檢查資料有沒有被別的分頁改過;存檔前也會再檢查一次。發現別處已修改時,會載入最新內容並提示,不會把別處的修改蓋掉(這種情況下剛才那一步需要再操作一次)。']},
  {v:'1.4.4',d:'2026-12-20',t:'多分頁同步與預覽提醒',items:['同一台裝置同時開兩個分頁(或分頁加主畫面捷徑)時,一邊修改後另一邊會自動載入最新內容並顯示提示,不再互相覆蓋。','計算式文字是手動修改的版本、之後標線又有變動時,成果預覽也會先詢問(原本只有匯出 PDF、DXF 會問)。']},
  {v:'1.4.3',d:'2026-12-20',t:'加厚項目的厚度倍數可以修改',items:['視障引導線、減速標線原本寫在算式裡的厚度倍數(×3、×2)改成「厚度倍數」欄位的預設值:面積不變,實際厚度不同時可以改。其他項目沒有這一欄。','在設定裡改過這兩項公式的,請確認沒有重複乘上倍數。']},
  {v:'1.4.2',d:'2026-12-20',t:'虛線改以實際線段長度計算',items:['虛線(車道線、行車分向線、穿越虛線、轉彎線、公車停靠區導引線,以及單向禁止超車、單向禁止變換車道線的虛線部分)改為「總長範圍內實際有畫線的長度×線寬」,最後一段不滿整段時只算實際長度;一般模式與管溝模式算法一致。','原本的「段數 N」欄改為「虛線實際線段總長 Lp」,空白自動計算,也可直接填實量長度。','使用說明重新整理:新增示意圖與數字對照、各項目填法、管溝模式規則等說明。','舊案件:手動填過段數的保留原面積;段數留空白的會改用實際長度,面積可能略減。']},
@@ -386,8 +387,12 @@ add({id:'BN',c:'11-2',n:'直線標線(顏色可選)',rule:'依設計/派工',sp:
 add({id:'TR',c:'管溝',n:'管溝範圍(不計面積)',sp:'標示管溝開挖範圍;開啟「管溝模式」後,線類標線只計算落在管溝內的長度',noarea:1,p:[pL('管溝長 L(m)',5),P_('W','管溝寬 W(m)',1)],e:'0',f:'',gen:p=>{const L=+p.L||0,h=(+p.W||0)/2,q=[[0,-h],[L,-h],[L,h],[0,h],[0,-h]],P=[];dashes(q,.3,.2).forEach(g=>P.push(pl(g,.04,C.BR)));P.push(dm([0,-h],[L,-h],'L='+fmm(L),1,14),dm([L,-h],[L,h],'W='+fmm(2*h),1,14));return P}});
 add({id:'TXT',c:'註記',n:'路名/文字註記(不計面積)',sp:'自訂路名/文字(可選顏色、字高、直排),僅標示於竣工圖',noarea:1,p:[P_('t','文字','中正路',{t:'txt'}),P_('h','字高(m)',1.5),P_('v','排列','h',{t:'sel',o:[['h','橫排'],['v','直排']]}),P_('col','顏色','b',{t:'sel',o:[['b','藍色'],['w','白/黑色'],['r','紅色'],['y','黃色']]})],e:'0',f:'',gen:p=>{const t=String(p.t||''),h=+p.h||1.5,c={b:C.B,w:C.W,r:C.R,y:C.Y}[p.col]||C.B;return[...t].map((ch,i)=>p.v=='v'?tx(0,(i+.5)*h*1.1,h,ch,c,h):tx((i+.5)*h*1.05,0,h,ch,c,h))}});
 add({id:'REF',c:'參考',n:'參考線(道路邊界/中心線,不計面積)',sp:'灰色參考線,僅標示於竣工圖',noarea:1,p:[pL('長度(m)',20),P_('st','線型','d',{t:'sel',o:[['d','虛線'],['s','實線']]})],e:'0',f:'',gen:p=>lineSet({...p,nm:'L'},[[0,.05,C.GY]])});
-const TKD={'5c':3,'24':2},addTk=it=>{if(TKD[it.id]&&!it.p.some(q=>q.k=='tk'))it.p.push(P_('tk','厚度倍數(標準厚=1)',TKD[it.id]))};IT.forEach(addTk);
-const CFGK='mkcfg';let CFG={over:{},custom:[]};try{const j=JSON.parse(localStorage.getItem(CFGK)||'null');if(j&&typeof j=='object')CFG={over:j.over||{},custom:Array.isArray(j.custom)?j.custom:[],order:Array.isArray(j.order)?j.order:null}}catch(e){}
+const TKD={'5c':3,'24':2},addTk=it=>{if(TKD[it.id]&&!it.p.some(q=>q.k=='tk')){const o=CFG.over[it.id];it.p.push(P_('tk','厚度倍數(標準厚=1)',o&&o.tk1&&(o.e||o.coef)?1:TKD[it.id]))}};
+const CFGK='mkcfg';let CFG={over:{},custom:[]};try{const j=JSON.parse(localStorage.getItem(CFGK)||'null');if(j&&typeof j=='object')CFG={over:j.over||{},custom:Array.isArray(j.custom)?j.custom:[],order:Array.isArray(j.order)?j.order:null,tkv:j.tkv||0}}catch(e){}
+// 1.4.3 以前改過視障引導線、減速標線公式的:公式裡已含厚度倍數,預設倍數改用 1,避免重複相乘
+const cfgTk=c=>{if(!c.tkv){['5c','24'].forEach(id=>{const o=c.over&&c.over[id];if(o&&typeof o=='object'&&(o.e||o.coef))o.tk1=1});c.tkv=1}return c};
+if(!CFG.tkv){const had=!!localStorage.getItem(CFGK);cfgTk(CFG);if(had)try{localStorage.setItem(CFGK,JSON.stringify(CFG))}catch(e){}}
+IT.forEach(addTk);
 const CCOL={w:C.W,y:C.Y,r:C.R,g:C.G,b:C.B},CCOLN={w:'白色',y:'黃色',r:'紅色',g:'綠色',b:'藍色'};
 const CTYPES={solid:'實線(長度×線寬)',dash:'虛線(總長、段長、間距)',fixed:'固定圖形(每處面積)',rect:'矩形(長×寬×數量)',text:'標字(字數×單字面積)'};
 function addCustom(d){const id=String(d.id),c=d.c||id,n=d.n||id,rule=d.rule||'',sp=d.sp||'自訂項目',col=CCOL[d.col]||C.W,w=+d.w||.1,n0=IT.length;
@@ -584,13 +589,14 @@ function CR(c,pr){const m=x=>pr?(PR[x]||x):x;return{
  tx(x,y,h,s,col,wf,rot,small,al){c.save();c.translate(x,y);c.rotate(rot||0);c.scale(wf||1,1);c.fillStyle=m(col);c.font=(small?'':'bold ')+h+'px "Microsoft JhengHei",sans-serif';c.textAlign=al=='l'?'left':'center';c.textBaseline='middle';c.fillText(s,0,0);c.restore()},
  box(x,y,w,h,hi){c.strokeStyle=pr?'#444':'#777';c.lineWidth=1;c.strokeRect(x,y,w,h)}}}
 // 1.3.x 以前的機慢車停等區:Lf、Ls 同時是框的寬深與計價長度,轉成新欄位並保留原面積
-function fix14(s){if(s&&Array.isArray(s.ent))s.ent.forEach(e=>{if(e&&e.v&&typeof e.v=='object'&&typeof e.id=='string'&&Object.hasOwn(BYID,e.id)&&BYID[e.id].p.some(q=>q.k=='Lp')&&!BYID[e.id].p.some(q=>q.k=='N')&&'N' in e.v){const on=BYID[e.id].p.find(q=>q.k=='on'),o=typeof e.v.on=='number'&&e.v.on>0?e.v.on:(on?on.d:0);if(typeof e.v.N=='number'&&e.v.N>0&&e.v.Lp==null)e.v.Lp=Math.round(e.v.N*o*1000)/1000;delete e.v.N}if(e&&(e.id=='14a'||e.id=='M14')&&e.v&&typeof e.v=='object'&&!('W' in e.v)){const lf=typeof e.v.Lf=='number'?e.v.Lf:2.5,ls=typeof e.v.Ls=='number'?e.v.Ls:4;e.v={W:lf,H:ls,Lf:lf,Ls:ls}}});return s}
+function fix14(s){if(s&&Array.isArray(s.ent))s.ent.forEach(e=>{if(e&&e.v&&typeof e.v=='object'&&typeof e.id=='string'&&Object.hasOwn(BYID,e.id)&&BYID[e.id].p.some(q=>q.k=='Lp')&&!BYID[e.id].p.some(q=>q.k=='N')&&'N' in e.v){const on=BYID[e.id].p.find(q=>q.k=='on'),o=typeof e.v.on=='number'&&e.v.on>0?e.v.on:(on?on.d:0);if(typeof e.v.N=='number'&&e.v.N>0&&e.v.Lp==null){e.v.Lp=Math.round(e.v.N*o*1000)/1000;const of=BYID[e.id].p.find(q=>q.k=='off'),g=typeof e.v.off=='number'&&e.v.off>=0?e.v.off:(of?of.d:0),need=Math.round((e.v.N*(o+g)-g)*1000)/1000,L0=typeof e.v.L=='number'?e.v.L:1;if(L0<e.v.Lp&&!/\bL\b/.test(BYID[e.id].e))e.v.L=need}delete e.v.N}if(e&&(e.id=='14a'||e.id=='M14')&&e.v&&typeof e.v=='object'&&!('W' in e.v)){const lf=typeof e.v.Lf=='number'?e.v.Lf:2.5,ls=typeof e.v.Ls=='number'?e.v.Ls:4;e.v={W:lf,H:ls,Lf:lf,Ls:ls}}});return s}
 // ===== 狀態與介面 =====
 const $=i=>document.getElementById(i);
 const S0=()=>({no:'',ad:'',ent:[],ts:Date.now()});let S={sites:[S0()],cur:0},sel=null,edit=-1,view=null;
 try{const j=localStorage.getItem('mk3');if(j){S=JSON.parse(j)}}catch(e){}
 if(!S||!Array.isArray(S.sites)||!S.sites.length)S={sites:[S0()],cur:0};
 S.sites=S.sites.map(s=>({no:'',ad:'',ent:[],...(s||{})})).map(fix14);S.cur=Math.max(0,Math.min(S.sites.length-1,+S.cur||0));
+let LR=null,LS=JSON.stringify(S.sites);try{LR=localStorage.getItem('mk3')}catch(e){}
 try{const f=localStorage.getItem('mkfont');if(f)$('font').value=f}catch(e){}
 const site=()=>S.sites[S.cur],cur=()=>$('item').selectedIndex<0?null:IT[+$('item').value],title=i=>(S.sites[i].no||'')+(S.sites[i].no&&S.sites[i].ad?'  ':'')+(S.sites[i].ad||'')||'(未填案號)';
 const siteLabel=i=>{const s=S.sites[i];return(i+1)+'. '+(s.tpl?'⭐ ':'')+title(i)+' ('+(s.ent?s.ent.length:0)+'項)'};
@@ -616,7 +622,7 @@ function entryError(en){const it=Object.hasOwn(BYID,en.id)?BYID[en.id]:null;if(!
 function draftError(){if(!cur())return '請選擇標線項目';if([...document.querySelectorAll('#form input[type=number],#px,#py,#pa')].some(el=>el.validity.badInput))return '請輸入有效數字';return entryError(draftEn())}
 const draftEn=()=>({id:cur().id,v:formVals(),x:num('px'),y:num('py'),a:num('pa'),rem:$('rem').value});
 function defPos(){const l=site().ent[site().ent.length-1];$('px').value=l?l.x||0:0;$('py').value=l?r3((l.y||0)-3):0;$('pa').value=l?l.a||0:0}
-const reqMiss=()=>{const el=[...document.querySelectorAll('#form [data-req]')].find(e=>e.value.trim()==='');if(!el)return '';const p=cur()&&cur().p.find(x=>x.k==el.dataset.k);return '請輸入'+(p?p.l:'長度')};
+const reqMiss=()=>{const fv=k=>{const e=document.querySelector('#form [data-k="'+k+'"]');return e&&e.value.trim()!==''?+e.value:null},lp=fv('Lp'),tl=fv('L');if(lp!=null&&tl!=null&&lp>tl+1e-6)return '虛線實際線段總長 Lp 不可大於總長';const el=[...document.querySelectorAll('#form [data-req]')].find(e=>e.value.trim()==='');if(!el)return '';const p=cur()&&cur().p.find(x=>x.k==el.dataset.k);return '請輸入'+(p?p.l:'長度')};
 function pv(){const it=cur();if(!it)return;const err=draftError(),msg=err||reqMiss();$('inputError').textContent=msg?'⚠ '+msg:'';$('inputError').hidden=!msg;$('add').disabled=!!msg;const c=$('pv'),w=c.clientWidth||280,h=c.clientHeight||200,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#222';x.fillRect(0,0,w,h);if(err){$('ar').textContent='面積：—';sheet();return}
  const en={id:it.id,v:formVals()},P=cardPrims(en),ft=fitT(P,0,0,w,h-4,MG+6);ft.dh=12.5;ft.lh=12.5;draw(P,CR(x,false),ft,false);const t=cardText(en);$('ar').innerHTML=explainHTML(it,en,t);sheet()}
 function explainHTML(it,en,t){const r=res(it,en.v),ar=isNaN(t.ar)?'—':t.ar+' ㎡';let h='<b style="font-size:13px">面積:'+ar+'</b>';
@@ -632,15 +638,19 @@ function refresh(){
  {const st=ctStale(site());$('ctw').hidden=!st;$('trm').checked=!!site().tr;$('trWarning').hidden=!(site().tr&&!trOn(site()))}
  pv();
  {const k=JSON.stringify(S.sites.map(({ts,...r})=>r)),now=Date.now();if(!HS.length){HS=[{k,raw:JSON.stringify(S.sites),cur:S.cur}];HI=0}else if(k!==HS[HI].k){site().ts=now;const raw=JSON.stringify(S.sites),prev=JSON.parse(HS[HI].raw);if(now-HT<700&&HI>0&&HC&&HS[HI].cur===S.cur&&prev.length===S.sites.length&&JSON.stringify(prev[S.cur].ent)===JSON.stringify(S.sites[S.cur].ent))HS[HI]={k,raw,cur:S.cur};else{HS=HS.slice(0,HI+1);HS.push({k,raw,cur:S.cur});if(HS.length>80)HS.shift();HI=HS.length-1}HC=true;HT=now}$('undo').disabled=HI<=0;$('redo').disabled=HI>=HS.length-1}
- try{localStorage.setItem('mk3',JSON.stringify(S));$('saveState').textContent='✓ 已儲存在此裝置';$('saveState').classList.remove('wr')}catch(e){$('saveState').textContent='⚠ 自動存檔失敗！請立即儲存專案 JSON';$('saveState').classList.add('wr')}}
+ try{const now=localStorage.getItem('mk3');if(now!=null&&now!==LR&&!SYNC){let theirs=null;try{const j=JSON.parse(now);if(j&&Array.isArray(j.sites)&&j.sites.length)theirs=JSON.stringify(j.sites.map(s=>({no:'',ad:'',ent:[],...(s||{})})).map(fix14))}catch(x){}if(theirs&&theirs!==LS&&theirs!==JSON.stringify(S.sites)){pullOther(now,true);return}}
+  const js=JSON.stringify(S);localStorage.setItem('mk3',js);LR=js;LS=JSON.stringify(S.sites);$('saveState').textContent='✓ 已儲存在此裝置';$('saveState').classList.remove('wr')}catch(e){$('saveState').textContent='⚠ 自動存檔失敗！請立即儲存專案 JSON';$('saveState').classList.add('wr')}}
 let HS=[],HI=0,HT=0,HC=false;
 function hist(d){const k=HI+d;if(k<0||k>=HS.length)return;HI=k;HC=false;S.sites=JSON.parse(HS[HI].raw);S.cur=Math.max(0,Math.min(S.sites.length-1,HS[HI].cur||0));VW={dx:0,dy:0,z:1};stopEdit();buildForm();$('rem').value='';defPos();refresh()}
 const ctStale=s=>s.ct!=null&&s.ctb!=null&&report(s).join('\n')!==s.ctb;
 // 另一個分頁(或主畫面捷徑)改了資料:載入最新內容,避免舊畫面把別處的修改蓋掉
-window.addEventListener('storage',e=>{try{if(e.key=='mkcfg'&&e.newValue!==e.oldValue){location.reload();return}
- if(e.key!=='mk3'||!e.newValue)return;const j=JSON.parse(e.newValue);if(!j||!Array.isArray(j.sites)||!j.sites.length)return;
- const ns=j.sites.map(s=>({no:'',ad:'',ent:[],...(s||{})})).map(fix14);if(JSON.stringify(ns)===JSON.stringify(S.sites))return;
- S.sites=ns;S.cur=Math.max(0,Math.min(S.sites.length-1,S.cur));HS=[];HI=0;HC=false;drag=null;if(edit>=0){stopEdit();buildForm();$('rem').value='';defPos()}refresh();toast('另一個分頁已修改資料,已載入最新內容')}catch(x){}});
+let SYNC=false;
+function pullOther(raw,lost){try{if(raw==null)raw=localStorage.getItem('mk3');if(!raw||raw===LR)return false;const j=JSON.parse(raw);if(!j||!Array.isArray(j.sites)||!j.sites.length)return false;
+ const ns=j.sites.map(s=>({no:'',ad:'',ent:[],...(s||{})})).map(fix14),nj=JSON.stringify(ns);LR=raw;if(nj===JSON.stringify(S.sites)){LS=nj;return false}
+ S.sites=ns;LS=nj;S.cur=Math.max(0,Math.min(S.sites.length-1,S.cur));HS=[];HI=0;HC=false;drag=null;if(edit>=0){stopEdit();buildForm();$('rem').value='';defPos()}SYNC=true;try{refresh()}finally{SYNC=false}
+ toast(lost?'另一個分頁已修改資料,已載入最新內容;剛才這一步沒有套用,請再操作一次':'另一個分頁已修改資料,已載入最新內容');return true}catch(x){return false}}
+window.addEventListener('storage',e=>{if(e.key=='mkcfg'&&e.newValue!==e.oldValue){location.reload();return}if(e.key==='mk3')pullOther(e.newValue)});
+['focus','pageshow'].forEach(t=>window.addEventListener(t,()=>pullOther()));document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullOther()});
 let RH=null,ROT=false;const aoff=()=>{const it=cur();return !it||it.pr||it.id=='TXT'||it.id=='REF'||it.id=='TR'||/^ARC_/.test(it.id)||(it.lin&&it.lin[0]=='L')?0:90},n360=a=>((a%360)+360)%360;let hits=[],drag=null,fixed=null,VW={dx:0,dy:0,z:1};let VC=[0,0];const adjView=(f,v,cx,cy)=>{VC=[cx,cy];const z=v.z,dx=v.dx,dy=v.dy;return{...f,s:f.s*z,T:q=>{const a=f.T(q);return[cx+(a[0]-cx)*z+dx,cy+(a[1]-cy)*z+dy]},inv:p=>f.inv([cx+(p[0]-dx-cx)/z,cy+(p[1]-dy-cy)/z])}};const r1=v=>Math.round(v*10)/10;
 function sheet(){const cv=$('cv'),M=$('M'),W=M.clientWidth,H=M.clientHeight,dpr=window.devicePixelRatio||1;if(!W||!H||!cur())return;
  cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#222';c.fillRect(0,0,W,H);
@@ -778,14 +788,14 @@ function open(){W=JSON.parse(JSON.stringify(CFG));sel=null;dirty=false;q='';let 
  o.querySelector('#cfN').onclick=()=>{const id=newId();W.custom.push({id,type:'solid',c:id,n:'新標線項目',col:'w',w:.1,L:20,rule:'',sp:''});sel='C:'+id;dirty=true;renderList();renderEditor()};
  o.querySelector('#cfX').onclick=()=>dl('標線設定.json',JSON.stringify(W,null,1),'application/json');
  o.querySelector('#cfI').onclick=()=>o.querySelector('#cfF').click();
- o.querySelector('#cfF').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);W={over:j.over||{},custom:Array.isArray(j.custom)?j.custom:[],order:Array.isArray(j.order)?j.order:null};sel=null;dirty=true;renderList();renderEditor();alert('已匯入設定,請按「儲存並套用」')}catch(x){alert('設定檔格式錯誤')}};r.readAsText(f);e.target.value=''};
- o.querySelector('#cfR').onclick=()=>{if(confirm('所有項目修改與自訂項目都會清除,確定還原?')){W={over:{},custom:[],order:null};sel=null;dirty=true;renderList();renderEditor()}};
+ o.querySelector('#cfF').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);W=cfgTk({tkv:j.tkv||0,over:j.over||{},custom:Array.isArray(j.custom)?j.custom:[],order:null});W={tkv:1,over:W.over,custom:W.custom,order:Array.isArray(j.order)?j.order:null};sel=null;dirty=true;renderList();renderEditor();alert('已匯入設定,請按「儲存並套用」')}catch(x){alert('設定檔格式錯誤')}};r.readAsText(f);e.target.value=''};
+ o.querySelector('#cfR').onclick=()=>{if(confirm('所有項目修改與自訂項目都會清除,確定還原?')){W={over:{},custom:[],order:null,tkv:1};sel=null;dirty=true;renderList();renderEditor()}};
  renderList()}
 function newId(){let i=1;const ids=new Set(IT.map(x=>x.id).concat(W.custom.map(x=>x.id)));while(ids.has('X'+i))i++;return 'X'+i}
 function save(){const seen=new Set(IT.filter(x=>!x.custom).map(x=>x.id));for(const d of W.custom){if(!d.id||!String(d.id).trim()){alert('有自訂項目沒有編號');return}if(seen.has(String(d.id))){alert('編號重複:'+d.id);return}seen.add(String(d.id))}
  const used=new Set(S.sites.flatMap(s=>(s.ent||[]).map(e=>e.id))),gone=[...used].filter(id=>BYID[id]&&BYID[id].custom&&!W.custom.some(d=>String(d.id)==id));
  if(gone.length&&!confirm('目前案件使用了已刪除的自訂項目('+gone.join('、')+'),套用後這些標線會從案件中移除,確定?'))return;
- try{localStorage.setItem(CFGK,JSON.stringify(W))}catch(e){alert('無法儲存設定');return}
+ W.tkv=1;try{localStorage.setItem(CFGK,JSON.stringify(W))}catch(e){alert('無法儲存設定');return}
  location.reload()}
 function renderList(){const L=document.getElementById('cfL');if(!L)return;
  const rows=[];ord().forEach(id=>{const d=W.custom.find(z=>String(z.id)==id);if(d){rows.push({key:'C:'+d.id,t:'＋ '+(d.c||d.id)+' '+(d.n||''),b:'自訂'+(d.hide?'、隱藏':''),s:(d.c||'')+(d.n||'')+d.id});return}const x=BYID[id];if(!x||x.custom)return;const m=W.over[x.id],badge=[m&&Object.keys(m).length?'已修改':'',m&&m.hide?'隱藏':''].filter(Boolean).join('、');rows.push({key:'B:'+x.id,t:(m&&m.c!=null&&m.c!==''?m.c:x.orig.c)+' '+(m&&m.n?m.n:x.orig.n),b:badge,s:x.c+x.n+x.id})});
