@@ -26,7 +26,7 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 @media print{body>*:not(#P){display:none!important}#P{display:block!important}#P img{max-width:100%;max-height:136mm;display:block;margin:0 auto;page-break-after:always}#P pre{font:11px "Microsoft JhengHei";white-space:pre-wrap}@page{size:A5 landscape;margin:6mm}}
 </style></head><body>
 <div id="L">
-<div class="topb"><span class="ttl">標線竣工圖</span><button id="verb" class="ver" type="button" title="查看版本與更新日誌">v1.4.6</button><span style="flex:1"></span><button id="hpb" type="button" title="使用說明">📖 說明</button><button id="cfgb" type="button" title="標線項目設定">⚙ 設定</button></div>
+<div class="topb"><span class="ttl">標線竣工圖</span><button id="verb" class="ver" type="button" title="查看版本與更新日誌">v1.4.7</button><span style="flex:1"></span><button id="hpb" type="button" title="使用說明">📖 說明</button><button id="cfgb" type="button" title="標線項目設定">⚙ 設定</button></div>
 <div id="saveState" class="nt" role="status" aria-live="polite">準備讀取案件…</div><div class="cbar"><div class="crow"><select id="site" title="快速切換案件"></select></div><div class="cact"><button id="addSite" type="button" title="建立新的空白案件">＋新案</button><button id="dupSite" type="button" title="複製目前案件作為新案/範本">📋 複製</button><button id="mngSite" type="button" title="開啟多案件管理視窗">📁 管理(1)</button></div></div>
 <h4>案號 / 地址</h4>
 <div class="nt" style="margin:0">下方計算式文字可直接修改(留空白格式請用換行),字級可調。</div><input id="no" placeholder="案號 例:A000000001" style="width:100%"><input id="ad" placeholder="地址 例:中正路100號" style="width:100%">
@@ -163,8 +163,9 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 <div id="toast"></div>
 <script>
 // ===== 版本與更新日誌 =====
-const APP_VER='1.4.6',VER_KEY='mkver';
+const APP_VER='1.4.7',VER_KEY='mkver';
 const CHANGELOG=[
+ {v:'1.4.7',d:'2026-12-27',t:'多分頁同步修正',items:['同時開兩個分頁、其中一頁連續快速修改(例如連續打字)時,兩個分頁可能互相覆蓋、提示訊息跳個不停,而且較新的修改會被舊內容蓋掉;現在改為一律以最新存檔內容為準,並且載入別頁內容時不再重複寫回。']},
  {v:'1.4.6',d:'2026-12-27',t:'審查修正',items:['設定中的面積係數填含加減號的算式(如 0.1+0.05)時,修正面積算錯的問題。','管溝模式:手動填的「虛線實際線段總長 Lp」現在會依比例計入管溝內長度,管溝蓋住整條線時面積與一般模式相同(原本會被忽略、改用自動值)。','管溝模式:管溝內的「親子車格」標字有計面積卻沒畫在圖上,已修正。','DXF:身心障礙圖形的灰色底改放 REF 圖層,不再和白色圖示疊成一塊。','另一個分頁新增、刪除案件後,這個分頁會留在原本的案件,不會跳到別案。','編輯標線時在搜尋框打字會先取消編輯,避免把原標線改成別的項目。','重新編輯標字時,「選字」勾選會依原本存的字顯示。','取消「顯示半透明預覽圖示」後,編輯中的標線仍會顯示在圖上。','設定中隱藏的項目,案件裡已有的標線仍可編輯;搜尋不到項目時圖面也會照常更新。']},
  {v:'1.4.5',d:'2026-12-25',t:'多分頁同步加強',items:['在 1.4.3 以前於設定中改過視障引導線或減速標線公式的,預設厚度倍數改為 1,修正倍數被重複相乘的問題。','虛線的「實際線段總長」不可大於總長,填錯時會提示。','切回分頁時會先檢查資料有沒有被別的分頁改過;存檔前也會再檢查一次。發現別處已修改時,會載入最新內容並提示,不會把別處的修改蓋掉(這種情況下剛才那一步需要再操作一次)。']},
  {v:'1.4.4',d:'2026-12-20',t:'多分頁同步與預覽提醒',items:['同一台裝置同時開兩個分頁(或分頁加主畫面捷徑)時,一邊修改後另一邊會自動載入最新內容並顯示提示,不再互相覆蓋。','計算式文字是手動修改的版本、之後標線又有變動時,成果預覽也會先詢問(原本只有匯出 PDF、DXF 會問)。']},
@@ -641,7 +642,7 @@ function refresh(){
  pv();
  {const k=JSON.stringify(S.sites.map(({ts,...r})=>r)),now=Date.now();if(!HS.length){HS=[{k,raw:JSON.stringify(S.sites),cur:S.cur}];HI=0}else if(k!==HS[HI].k){site().ts=now;const raw=JSON.stringify(S.sites),prev=JSON.parse(HS[HI].raw);if(now-HT<700&&HI>0&&HC&&HS[HI].cur===S.cur&&prev.length===S.sites.length&&JSON.stringify(prev[S.cur].ent)===JSON.stringify(S.sites[S.cur].ent))HS[HI]={k,raw,cur:S.cur};else{HS=HS.slice(0,HI+1);HS.push({k,raw,cur:S.cur});if(HS.length>80)HS.shift();HI=HS.length-1}HC=true;HT=now}$('undo').disabled=HI<=0;$('redo').disabled=HI>=HS.length-1}
  try{const now=localStorage.getItem('mk3');if(now!=null&&now!==LR&&!SYNC){let theirs=null;try{const j=JSON.parse(now);if(j&&Array.isArray(j.sites)&&j.sites.length)theirs=JSON.stringify(j.sites.map(s=>({no:'',ad:'',ent:[],...(s||{})})).map(fix14))}catch(x){}if(theirs&&theirs!==LS&&theirs!==JSON.stringify(S.sites)){pullOther(now,true);return}}
-  const js=JSON.stringify(S);localStorage.setItem('mk3',js);LR=js;LS=JSON.stringify(S.sites);$('saveState').textContent='✓ 已儲存在此裝置';$('saveState').classList.remove('wr')}catch(e){$('saveState').textContent='⚠ 自動存檔失敗！請立即儲存專案 JSON';$('saveState').classList.add('wr')}}
+  if(!SYNC){const js=JSON.stringify(S);localStorage.setItem('mk3',js);LR=js}LS=JSON.stringify(S.sites);$('saveState').textContent='✓ 已儲存在此裝置';$('saveState').classList.remove('wr')}catch(e){$('saveState').textContent='⚠ 自動存檔失敗！請立即儲存專案 JSON';$('saveState').classList.add('wr')}}
 let HS=[],HI=0,HT=0,HC=false;
 function hist(d){const k=HI+d;if(k<0||k>=HS.length)return;HI=k;HC=false;S.sites=JSON.parse(HS[HI].raw);S.cur=Math.max(0,Math.min(S.sites.length-1,HS[HI].cur||0));VW={dx:0,dy:0,z:1};stopEdit();buildForm();$('rem').value='';defPos();refresh()}
 const ctStale=s=>s.ct!=null&&s.ctb!=null&&report(s).join('\n')!==s.ctb;
@@ -652,7 +653,7 @@ function pullOther(raw,lost){try{if(raw==null)raw=localStorage.getItem('mk3');if
  const o0=site(),c0=S.cur,eq=(a,b)=>a!=null&&b!=null&&a.ts!=null&&a.ts===b.ts,nm=x=>!!(x&&o0&&x.no===o0.no&&x.ad===o0.ad&&(x.no||x.ad));let nc=c0;if(!eq(ns[c0],o0)){const byT=ns.map((x,i)=>eq(x,o0)?i:-1).filter(i=>i>=0),byN=ns.map((x,i)=>nm(x)?i:-1).filter(i=>i>=0);if(byT.length==1)nc=byT[0];else if(nm(ns[c0])){}else if(byN.length==1)nc=byN[0];else if(ns.length!==S.sites.length)nc=+j.cur||0}
  S.sites=ns;LS=nj;S.cur=Math.max(0,Math.min(S.sites.length-1,nc));if(S.cur!==c0)VW={dx:0,dy:0,z:1};HS=[];HI=0;HC=false;drag=null;if(edit>=0){stopEdit();buildForm();$('rem').value='';defPos()}SYNC=true;try{refresh()}finally{SYNC=false}
  toast(lost?'另一個分頁已修改資料,已載入最新內容;剛才這一步沒有套用,請再操作一次':'另一個分頁已修改資料,已載入最新內容');return true}catch(x){return false}}
-window.addEventListener('storage',e=>{if(e.key=='mkcfg'&&e.newValue!==e.oldValue){location.reload();return}if(e.key==='mk3')pullOther(e.newValue)});
+window.addEventListener('storage',e=>{if(e.key=='mkcfg'&&e.newValue!==e.oldValue){location.reload();return}if(e.key==='mk3')pullOther()});
 ['focus','pageshow'].forEach(t=>window.addEventListener(t,()=>pullOther()));document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullOther()});
 let RH=null,ROT=false;const aoff=()=>{const it=cur();return !it||it.pr||it.id=='TXT'||it.id=='REF'||it.id=='TR'||/^ARC_/.test(it.id)||(it.lin&&it.lin[0]=='L')?0:90},n360=a=>((a%360)+360)%360;let hits=[],drag=null,fixed=null,VW={dx:0,dy:0,z:1};let VC=[0,0];const adjView=(f,v,cx,cy)=>{VC=[cx,cy];const z=v.z,dx=v.dx,dy=v.dy;return{...f,s:f.s*z,T:q=>{const a=f.T(q);return[cx+(a[0]-cx)*z+dx,cy+(a[1]-cy)*z+dy]},inv:p=>f.inv([cx+(p[0]-dx-cx)/z,cy+(p[1]-dy-cy)/z])}};const r1=v=>Math.round(v*10)/10;
 function sheet(){const cv=$('cv'),M=$('M'),W=M.clientWidth,H=M.clientHeight,dpr=window.devicePixelRatio||1;if(!W||!H)return;
