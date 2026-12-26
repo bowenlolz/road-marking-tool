@@ -26,7 +26,7 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 @media print{body>*:not(#P){display:none!important}#P{display:block!important}#P img{max-width:100%;max-height:136mm;display:block;margin:0 auto;page-break-after:always}#P pre{font:11px "Microsoft JhengHei";white-space:pre-wrap}@page{size:A5 landscape;margin:6mm}}
 </style></head><body>
 <div id="L">
-<div class="topb"><span class="ttl">標線竣工圖</span><button id="verb" class="ver" type="button" title="查看版本與更新日誌">v1.4.5</button><span style="flex:1"></span><button id="hpb" type="button" title="使用說明">📖 說明</button><button id="cfgb" type="button" title="標線項目設定">⚙ 設定</button></div>
+<div class="topb"><span class="ttl">標線竣工圖</span><button id="verb" class="ver" type="button" title="查看版本與更新日誌">v1.4.6</button><span style="flex:1"></span><button id="hpb" type="button" title="使用說明">📖 說明</button><button id="cfgb" type="button" title="標線項目設定">⚙ 設定</button></div>
 <div id="saveState" class="nt" role="status" aria-live="polite">準備讀取案件…</div><div class="cbar"><div class="crow"><select id="site" title="快速切換案件"></select></div><div class="cact"><button id="addSite" type="button" title="建立新的空白案件">＋新案</button><button id="dupSite" type="button" title="複製目前案件作為新案/範本">📋 複製</button><button id="mngSite" type="button" title="開啟多案件管理視窗">📁 管理(1)</button></div></div>
 <h4>案號 / 地址</h4>
 <div class="nt" style="margin:0">下方計算式文字可直接修改(留空白格式請用換行),字級可調。</div><input id="no" placeholder="案號 例:A000000001" style="width:100%"><input id="ad" placeholder="地址 例:中正路100號" style="width:100%">
@@ -163,8 +163,9 @@ h4{margin:10px 0 3px;border-bottom:1px solid #bbb}
 <div id="toast"></div>
 <script>
 // ===== 版本與更新日誌 =====
-const APP_VER='1.4.5',VER_KEY='mkver';
+const APP_VER='1.4.6',VER_KEY='mkver';
 const CHANGELOG=[
+ {v:'1.4.6',d:'2026-12-27',t:'審查修正',items:['設定中的面積係數填含加減號的算式(如 0.1+0.05)時,修正面積算錯的問題。','管溝模式:手動填的「虛線實際線段總長 Lp」現在會依比例計入管溝內長度,管溝蓋住整條線時面積與一般模式相同(原本會被忽略、改用自動值)。','管溝模式:管溝內的「親子車格」標字有計面積卻沒畫在圖上,已修正。','DXF:身心障礙圖形的灰色底改放 REF 圖層,不再和白色圖示疊成一塊。','另一個分頁新增、刪除案件後,這個分頁會留在原本的案件,不會跳到別案。','編輯標線時在搜尋框打字會先取消編輯,避免把原標線改成別的項目。','重新編輯標字時,「選字」勾選會依原本存的字顯示。','取消「顯示半透明預覽圖示」後,編輯中的標線仍會顯示在圖上。','設定中隱藏的項目,案件裡已有的標線仍可編輯;搜尋不到項目時圖面也會照常更新。']},
  {v:'1.4.5',d:'2026-12-25',t:'多分頁同步加強',items:['在 1.4.3 以前於設定中改過視障引導線或減速標線公式的,預設厚度倍數改為 1,修正倍數被重複相乘的問題。','虛線的「實際線段總長」不可大於總長,填錯時會提示。','切回分頁時會先檢查資料有沒有被別的分頁改過;存檔前也會再檢查一次。發現別處已修改時,會載入最新內容並提示,不會把別處的修改蓋掉(這種情況下剛才那一步需要再操作一次)。']},
  {v:'1.4.4',d:'2026-12-20',t:'多分頁同步與預覽提醒',items:['同一台裝置同時開兩個分頁(或分頁加主畫面捷徑)時,一邊修改後另一邊會自動載入最新內容並顯示提示,不再互相覆蓋。','計算式文字是手動修改的版本、之後標線又有變動時,成果預覽也會先詢問(原本只有匯出 PDF、DXF 會問)。']},
  {v:'1.4.3',d:'2026-12-20',t:'加厚項目的厚度倍數可以修改',items:['視障引導線、減速標線原本寫在算式裡的厚度倍數(×3、×2)改成「厚度倍數」欄位的預設值:面積不變,實際厚度不同時可以改。其他項目沒有這一欄。','在設定裡改過這兩項公式的,請確認沒有重複乘上倍數。']},
@@ -458,7 +459,7 @@ const canCoef=x=>!x.custom&&!x.macro&&x.lin&&x.e===x.lin[0]+'*'+x.lin[1];
 Object.keys(CFG.over).forEach(id=>{const x=BYID[id],o=CFG.over[id];if(!x||x.custom||!o)return;
  ['c','n','sp','rule'].forEach(k=>{if(o[k]!=null&&o[k]!=='')x[k]=o[k]});
  if(o.e&&okExpr(x,o.e))setExpr(x,o.e);
- else if(o.coef&&canCoef(x)&&safeExpr(String(o.coef))){try{const v=Function('return '+o.coef)();if(isFinite(v)&&v>0){const old=x.lin[1];x.e=x.lin[0]+'*'+o.coef;x.lin=[x.lin[0],o.coef];if(x.f&&old){const A=old.replace(/\*/g,'×'),B=String(o.coef).replace(/\*/g,'×');x.f=x.f.split(old).join(o.coef).split(A).join(B)}}}catch(e){}}
+ else if(o.coef&&canCoef(x)&&safeExpr(String(o.coef))){try{const v=Function('return '+o.coef)();if(isFinite(v)&&v>0){const old=x.lin[1],cf=/[+\-]/.test(String(o.coef))?'('+String(o.coef).trim()+')':String(o.coef).trim();x.e=x.lin[0]+'*'+cf;x.lin=[x.lin[0],cf];if(x.f&&old){const A=old.replace(/\*/g,'×'),B=cf.replace(/\*/g,'×');x.f=x.f.split(A).join(B)}}}catch(e){}}
  if(o.d&&x.p){x.p=x.p.map(p=>({...p}));x.p.forEach(p=>{if(o.d[p.k]!=null&&o.d[p.k]!==''&&typeof p.d=='number'&&isFinite(+o.d[p.k])){p.d=+o.d[p.k];p.req=0}})}
  if(o.hide)x.hide=1;if(o.bone!=null)x.bone=o.bone?1:0});
 
@@ -509,7 +510,7 @@ const trOn=s=>!!(s&&s.tr&&s.ent.some(e=>e.id=='TR'));
 function clipOf(s,en){const it=BYID[en.id];if(!trOn(s)||!it||!it.pr||it.noarea||it.macro)return null;const r=res(it,en.v),L=+r.L||0,M=toSheet(+en.a||0,+en.x||0,+en.y||0),RC=trRects(s),rows=typeof it.pr=='function'?it.pr(r):it.pr;
  const ivOf=off=>{const A=M([0,off]),B=M([L,off]),iv=RC.map(rc=>segT(rc,A,B)).filter(Boolean).map(v=>[v[0]*L,v[1]*L]).sort((u,v)=>u[0]-v[0]),m=[];iv.forEach(v=>{if(m.length&&v[0]<=m[m.length-1][1]+1e-9)m[m.length-1][1]=Math.max(m[m.length-1][1],v[1]);else m.push([v[0],v[1]])});return m};
  const uni=ls=>{const a=ls.flat().sort((u,v)=>u[0]-v[0]),m=[];a.forEach(v=>{if(m.length&&v[0]<=m[m.length-1][1]+1e-9)m[m.length-1][1]=Math.max(m[m.length-1][1],v[1]);else m.push([v[0],v[1]])});return m};
- const ri=rows.map(([off,w,col,d])=>{const m=uni([ivOf(off-w*.49),ivOf(off),ivOf(off+w*.49)]),sub=(u,v)=>m.map(k=>[Math.max(u,k[0]),Math.min(v,k[1])]).filter(k=>k[1]-k[0]>1e-6);if(!d)return{w,m,sub,off,len:Math.round(m.reduce((u,v)=>u+v[1]-v[0],0)*1000)/1000};let a=0;const pit=d[0]+d[1];for(let k=0;k*pit<L-1e-9;k++)sub(k*pit,Math.min(L,k*pit+d[0])).forEach(v=>a+=v[1]-v[0]);return{w,m,sub,off,d:1,len:Math.round(a*100)/100}});
+ const ri=rows.map(([off,w,col,d])=>{const m=uni([ivOf(off-w*.49),ivOf(off),ivOf(off+w*.49)]),sub=(u,v)=>m.map(k=>[Math.max(u,k[0]),Math.min(v,k[1])]).filter(k=>k[1]-k[0]>1e-6);if(!d)return{w,m,sub,off,len:Math.round(m.reduce((u,v)=>u+v[1]-v[0],0)*1000)/1000};let a=0;const pit=d[0]+d[1];let full=0;for(let k=0;k*pit<L-1e-9;k++){full+=Math.min(L,k*pit+d[0])-k*pit;sub(k*pit,Math.min(L,k*pit+d[0])).forEach(v=>a+=v[1]-v[0])}const lp=en.v&&typeof en.v.Lp=='number'&&en.v.Lp>0&&it.p.some(q=>q.k=='Lp')?en.v.Lp:null;if(lp!=null&&full>1e-9&&Math.abs(lp-full)>.005)a*=lp/full;return{w,m,sub,off,d:1,len:Math.round(a*100)/100}});
  const hasD=ri.some(o=>o.d),tot=ri.reduce((a,o)=>a+o.len,0),same=ri.every(o=>!o.d&&Math.abs(o.len-ri[0].len)<1e-6),byN=!/\bL\b/.test(it.e),Ld=r3(ri.filter(o=>o.d).reduce((a,o)=>a+o.len,0));
  return{ri,hasD,same,byN,Ld,L:tot>0?(same?r3(ri[0].len):r3(Math.max(...ri.map(o=>o.len)))):0}}
 const lenTxt=(gs,F)=>{const tx=gs.filter(o=>o.ls.length).map(o=>{const c={};o.ls.forEach(v=>c[v]=(c[v]||0)+1);return'('+Object.keys(c).map(v=>c[v]>1?c[v]+'*'+v:v).join(' + ')+')*'+o.w});return F>1?(tx.length>1?'('+tx.join('+')+')':tx[0])+'*'+F:tx.join('+')};
@@ -536,7 +537,7 @@ function trSplit(s,en){const it=BYID[en.id];if(!trOn(s)||!it||it.id=='TR'||it.no
  let len=null;if(ok&&ln.length){const gr={};ln.forEach(([a,b,w,gi])=>{const k=r3(w),o=gr[k]||(gr[k]={w:k,full:0,m:{}});o.full+=Math.hypot(b[0]-a[0],b[1]-a[1]);const iv=RC.map(rc=>segT(rc,a,b)).filter(Boolean).sort((u,v)=>u[0]-v[0]);let li=0,e0=-1;iv.forEach(v=>{if(v[1]>e0){li+=v[1]-Math.max(v[0],e0);e0=v[1]}});li*=Math.hypot(b[0]-a[0],b[1]-a[1]);o.m[gi]=(o.m[gi]||0)+li});len=Object.values(gr).filter(o=>o.w>0);len.forEach(o=>{o.ls=Object.values(o.m).filter(v=>v>.005).map(v=>Math.round(v*100)/100)})}
  return{G,geo,fig,txs,ins,figT,txIn,len,k:aF>0?Math.min(1,r3(aI/aF)):0,hasGeo:geo.length>0}}
 function entPrims(s,en,ghost){const it=BYID[en.id];if(!trOn(s)||!it||it.id=='TR'||it.noarea)return planPrims(en);{const sb=subsOf(en);if(sb)return sb.flatMap(e=>entPrims(s,e,ghost))}if(it.pr)return planPrims(en,clipOf(s,en),ghost);
- const t=trSplit(s,en),P=[];if(!it.macro&&it.lin&&it.lin[0]=='Q'&&!it.p.some(q=>q.k=='t')){if(t.figT||t.k>0)return t.G;return ghost?t.G.map(g=>({...g,al:.28})):[]}if(ghost)t.G.forEach(g=>P.push({...g,al:.28}));P.push(...t.ins);if(t.figT)P.push(...t.fig);P.push(...t.txIn);return P}
+ const t=trSplit(s,en),P=[];if(!it.macro&&it.lin&&it.lin[0]=='Q'&&!it.p.some(q=>q.k=='t')){if(t.figT||t.k>0||t.txIn.length)return t.G;return ghost?t.G.map(g=>({...g,al:.28})):[]}if(ghost)t.G.forEach(g=>P.push({...g,al:.28}));P.push(...t.ins);if(t.figT)P.push(...t.fig);P.push(...t.txIn);return P}
 function effExpand(s,en){if(trOn(s)){const sb=subsOf(en);if(sb)return sb.flatMap(e=>effExpand(s,e))}const it=BYID[en.id],ci=clipOf(s,en);if(ci){if(ci.L<=0)return[];if(ci.same)return expand(en).map(x=>({it:x.it,r:{...x.r,L:ci.L}}));
   const rows=typeof it.pr=='function'?it.pr(res(it,en.v)):it.pr,dr=rows.find(w=>w[3]),Lr=dr?(dr[3][0]+dr[3][1])*10:10,rr=res(it,{...en.v,L:Lr,N:null,Lp:null}),S0=rows.reduce((a,[o,w,c,d])=>a+(d?10*d[0]:Lr)*w,0),F0=S0>0?evl(it.e,rr)/S0:1,F=[1,2,3].find(v=>Math.abs(F0-v)<=.06*v)||1;
   const gr={};ci.ri.forEach(o=>{const k=r3(o.w),g=gr[k]||(gr[k]={w:k,ls:[]});if(o.len>.005)g.ls.push(o.len)});const gs=Object.values(gr),A=r3(gs.reduce((a,g)=>a+g.ls.reduce((u,v)=>u+v,0)*g.w,0)*F);if(A<=0)return[];
@@ -569,7 +570,7 @@ function drawCase(R,s,x,y,w,h,pr,fs0,idx,draft,hiEdit,fixed,opt){opt=opt||{};con
  R.box(x,y,w,h,false);R.tx(x+8,y+fs*1.4,fs*1.2,(s.no||'')+(s.no&&s.ad?'  ':'')+(s.ad||''),C.W,1,0,0,'l');
  const lines=[];calcLines(s).forEach(l=>wrap(l,w-16,fs*.95).forEach(t=>lines.push(t)));
  const rh=lines.length*fs*1.35+10,top=y+fs*2.4,P=[];
- const s2=draft&&hiEdit>=0?{...s,ent:s.ent.map((e,i)=>i==hiEdit?draft:e)}:s;s.ent.forEach((e,i)=>{if(i!=hiEdit&&!(opt.exp&&e.id=='TR'&&s.tr))P.push(...entPrims(s2,e,!opt.exp))});if(draft)P.push(...entPrims(s2,draft,!opt.exp).map(q=>({...q,al:(q.al||1)*.5})));
+ const s2=draft&&hiEdit>=0?{...s,ent:s.ent.map((e,i)=>i==hiEdit?draft:e)}:s;s.ent.forEach((e,i)=>{if((i!=hiEdit||!draft)&&!(opt.exp&&e.id=='TR'&&s.tr))P.push(...entPrims(s2,e,!opt.exp))});if(draft)P.push(...entPrims(s2,draft,!opt.exp).map(q=>({...q,al:(q.al||1)*.5})));
  let rgH=Math.max(40,h-(top-y)-rh-4);if(opt.maxH)rgH=Math.min(rgH,opt.maxH);let cap=opt.cap;if(cap&&opt.exp&&P.length){const bb=bbox(P.filter(g=>g.k!='nt')),bw=Math.max(bb[2]-bb[0],bb[3]-bb[1],.5);cap=Math.max(cap,Math.min(cap*5,w*.3/bw))}let f=fixed?{...fixed}:fitT(P,x+4,top,w-8,rgH,14,16,8,cap),ty=y+h-rh;
  if(opt.compact&&!fixed){const used=Math.min(rgH,f.bh*f.s+28);f=fitT(P,x+4,top,w-8,used,14,16,8,cap);ty=top+used+fs*1.2}
  if(opt.vw&&!fixed)f=adjView(f,opt.vw,x+w/2,top+rgH/2);
@@ -601,17 +602,18 @@ try{const f=localStorage.getItem('mkfont');if(f)$('font').value=f}catch(e){}
 const site=()=>S.sites[S.cur],cur=()=>$('item').selectedIndex<0?null:IT[+$('item').value],title=i=>(S.sites[i].no||'')+(S.sites[i].no&&S.sites[i].ad?'  ':'')+(S.sites[i].ad||'')||'(未填案號)';
 const siteLabel=i=>{const s=S.sites[i];return(i+1)+'. '+(s.tpl?'⭐ ':'')+title(i)+' ('+(s.ent?s.ent.length:0)+'項)'};
 const num=id=>{const v=parseFloat($(id).value);return isNaN(v)?0:v};
-function fillItems(){const q=$('q').value.trim();$('item').innerHTML='';IT.map((x,i)=>[x,i]).sort((a,b)=>(b[0].noarea?1:0)-(a[0].noarea?1:0)).forEach(([x,i])=>{if(!x.hide&&(!q||(x.c+x.n+x.id).includes(q)))$('item').add(new Option(x.c+' '+x.n,i))});if($('item').options.length)$('item').selectedIndex=0}
+function fillItems(keep){const q=$('q').value.trim();$('item').innerHTML='';IT.map((x,i)=>[x,i]).sort((a,b)=>(b[0].noarea?1:0)-(a[0].noarea?1:0)).forEach(([x,i])=>{if((!x.hide||i===keep)&&(!q||(x.c+x.n+x.id).includes(q)))$('item').add(new Option(x.c+' '+x.n,i))});if($('item').options.length)$('item').selectedIndex=0}
 const htmlSafe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function buildForm(v){const it=cur();$('form').innerHTML='';if(!it){$('info').textContent='找不到符合的標線項目';$('add').disabled=true;$('ar').textContent='';$('inputError').hidden=true;return;}
  $('info').innerHTML=htmlSafe(it.sp||'組合圖:一次輸入尺寸,產生整組圖形並自動分項計算')+'<br>設置規則:'+htmlSafe(it.rule||'—')+(/§/.test(it.rule||'')?' <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0040014" target="_blank" rel="noopener">查條文</a>':'')+(it.chk&&!/更正|原表/.test(it.chk)?'<br><span class="wr">⚠ '+it.chk+'</span>':'')+(hasBone(it)?'<br><span class="wr">⚠ 此項目以「骨材標線」計價(備註提醒)</span>':'');
  it.p.forEach(p=>{const d=document.createElement('div');d.className='f';let h='<label>'+p.l+'</label>';
   if(p.t=='sel')h+='<select data-k="'+p.k+'">'+p.o.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select>';
   else h+='<input data-k="'+p.k+'" '+(p.t=='txt'?'':'type="number" step="any"')+' placeholder="'+(p.req?'必填':p.auto?'自動':(p.t!='txt'&&typeof p.d=='number'?'預設 '+p.d:''))+'">';
-  d.innerHTML=h;$('form').append(d);const el=d.querySelector('[data-k]');
+  d.innerHTML=h;$('form').append(d);const el=d.querySelector('[data-k]');let syn=null;
   if(p.k=='t'&&it.full){const pk=document.createElement('div');pk.className='f';pk.innerHTML='<label>選字(取消勾選即不標該字)</label><span style="display:flex;gap:6px">'+[...it.full].map((ch,j)=>'<label style="flex:none;font-size:15px"><input type="checkbox" data-pk="'+j+'" style="width:auto" checked>'+ch+'</label>').join('')+'</span>';$('form').append(pk);
-   pk.querySelectorAll('[data-pk]').forEach(cb=>cb.onchange=()=>{el.value=[...it.full].filter((c,j)=>pk.querySelector('[data-pk="'+j+'"]').checked).join('');pv()})}
-  const val=v&&v[p.k]!=null?v[p.k]:(p.auto||(p.req&&!v)?'':p.d);el.value=val==null?'':val;if(p.req)el.dataset.req='1';el.oninput=el.onchange=pv})}
+   pk.querySelectorAll('[data-pk]').forEach(cb=>cb.onchange=()=>{el.value=[...it.full].filter((c,j)=>pk.querySelector('[data-pk="'+j+'"]').checked).join('');pv()});
+   syn=()=>{const tx=[...el.value];let n=0;[...it.full].forEach((c,j)=>{const on=tx[n]===c;if(on)n++;pk.querySelector('[data-pk="'+j+'"]').checked=on})}}
+  const val=v&&v[p.k]!=null?v[p.k]:(p.auto||(p.req&&!v)?'':p.d);el.value=val==null?'':val;if(p.req)el.dataset.req='1';if(syn)syn();el.oninput=el.onchange=()=>{if(syn)syn();pv()}})}
 function formVals(){const v={};document.querySelectorAll('#form [data-k]').forEach(el=>{const p=cur().p.find(x=>x.k==el.dataset.k);v[el.dataset.k]=p.t=='txt'||p.t=='sel'?el.value:(el.value===''?null:+el.value)});return v}
 const record=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
 function entryError(en){const it=Object.hasOwn(BYID,en.id)?BYID[en.id]:null;if(!it||!record(en.v))return '找不到標線項目或參數格式錯誤';
@@ -623,7 +625,7 @@ function draftError(){if(!cur())return '請選擇標線項目';if([...document.q
 const draftEn=()=>({id:cur().id,v:formVals(),x:num('px'),y:num('py'),a:num('pa'),rem:$('rem').value});
 function defPos(){const l=site().ent[site().ent.length-1];$('px').value=l?l.x||0:0;$('py').value=l?r3((l.y||0)-3):0;$('pa').value=l?l.a||0:0}
 const reqMiss=()=>{const fv=k=>{const e=document.querySelector('#form [data-k="'+k+'"]');return e&&e.value.trim()!==''?+e.value:null},lp=fv('Lp'),tl=fv('L');if(lp!=null&&tl!=null&&lp>tl+1e-6)return '虛線實際線段總長 Lp 不可大於總長';const el=[...document.querySelectorAll('#form [data-req]')].find(e=>e.value.trim()==='');if(!el)return '';const p=cur()&&cur().p.find(x=>x.k==el.dataset.k);return '請輸入'+(p?p.l:'長度')};
-function pv(){const it=cur();if(!it)return;const err=draftError(),msg=err||reqMiss();$('inputError').textContent=msg?'⚠ '+msg:'';$('inputError').hidden=!msg;$('add').disabled=!!msg;const c=$('pv'),w=c.clientWidth||280,h=c.clientHeight||200,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#222';x.fillRect(0,0,w,h);if(err){$('ar').textContent='面積：—';sheet();return}
+function pv(){const it=cur();if(!it){sheet();return}const err=draftError(),msg=err||reqMiss();$('inputError').textContent=msg?'⚠ '+msg:'';$('inputError').hidden=!msg;$('add').disabled=!!msg;const c=$('pv'),w=c.clientWidth||280,h=c.clientHeight||200,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#222';x.fillRect(0,0,w,h);if(err){$('ar').textContent='面積：—';sheet();return}
  const en={id:it.id,v:formVals()},P=cardPrims(en),ft=fitT(P,0,0,w,h-4,MG+6);ft.dh=12.5;ft.lh=12.5;draw(P,CR(x,false),ft,false);const t=cardText(en);$('ar').innerHTML=explainHTML(it,en,t);sheet()}
 function explainHTML(it,en,t){const r=res(it,en.v),ar=isNaN(t.ar)?'—':t.ar+' ㎡';let h='<b style="font-size:13px">面積:'+ar+'</b>';
  if(it.macro){let ps=[];try{ps=expand(en)}catch(e){}if(ps.some(x=>x.it.bone)){const sm=f=>r3(ps.filter(f).reduce((a,x)=>a+areaR(x.it,x.r),0));h='<b style="font-size:13px">面積:一般標線 '+sm(x=>!x.it.bone)+' ㎡、骨材標線 '+sm(x=>x.it.bone)+' ㎡(分開計)</b>'}h+='<br>整組,以下各項分別計算後合計:'+ps.map(x=>'<br>・'+htmlSafe(x.it.c+' '+x.it.n)+':'+htmlSafe((x.it.f||'').replace(/^A=/,''))+' = '+r3(areaR(x.it,x.r))+'㎡').join('')}
@@ -647,12 +649,13 @@ const ctStale=s=>s.ct!=null&&s.ctb!=null&&report(s).join('\n')!==s.ctb;
 let SYNC=false;
 function pullOther(raw,lost){try{if(raw==null)raw=localStorage.getItem('mk3');if(!raw||raw===LR)return false;const j=JSON.parse(raw);if(!j||!Array.isArray(j.sites)||!j.sites.length)return false;
  const ns=j.sites.map(s=>({no:'',ad:'',ent:[],...(s||{})})).map(fix14),nj=JSON.stringify(ns);LR=raw;if(nj===JSON.stringify(S.sites)){LS=nj;return false}
- S.sites=ns;LS=nj;S.cur=Math.max(0,Math.min(S.sites.length-1,S.cur));HS=[];HI=0;HC=false;drag=null;if(edit>=0){stopEdit();buildForm();$('rem').value='';defPos()}SYNC=true;try{refresh()}finally{SYNC=false}
+ const o0=site(),c0=S.cur,eq=(a,b)=>a!=null&&b!=null&&a.ts!=null&&a.ts===b.ts,nm=x=>!!(x&&o0&&x.no===o0.no&&x.ad===o0.ad&&(x.no||x.ad));let nc=c0;if(!eq(ns[c0],o0)){const byT=ns.map((x,i)=>eq(x,o0)?i:-1).filter(i=>i>=0),byN=ns.map((x,i)=>nm(x)?i:-1).filter(i=>i>=0);if(byT.length==1)nc=byT[0];else if(nm(ns[c0])){}else if(byN.length==1)nc=byN[0];else if(ns.length!==S.sites.length)nc=+j.cur||0}
+ S.sites=ns;LS=nj;S.cur=Math.max(0,Math.min(S.sites.length-1,nc));if(S.cur!==c0)VW={dx:0,dy:0,z:1};HS=[];HI=0;HC=false;drag=null;if(edit>=0){stopEdit();buildForm();$('rem').value='';defPos()}SYNC=true;try{refresh()}finally{SYNC=false}
  toast(lost?'另一個分頁已修改資料,已載入最新內容;剛才這一步沒有套用,請再操作一次':'另一個分頁已修改資料,已載入最新內容');return true}catch(x){return false}}
 window.addEventListener('storage',e=>{if(e.key=='mkcfg'&&e.newValue!==e.oldValue){location.reload();return}if(e.key==='mk3')pullOther(e.newValue)});
 ['focus','pageshow'].forEach(t=>window.addEventListener(t,()=>pullOther()));document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullOther()});
 let RH=null,ROT=false;const aoff=()=>{const it=cur();return !it||it.pr||it.id=='TXT'||it.id=='REF'||it.id=='TR'||/^ARC_/.test(it.id)||(it.lin&&it.lin[0]=='L')?0:90},n360=a=>((a%360)+360)%360;let hits=[],drag=null,fixed=null,VW={dx:0,dy:0,z:1};let VC=[0,0];const adjView=(f,v,cx,cy)=>{VC=[cx,cy];const z=v.z,dx=v.dx,dy=v.dy;return{...f,s:f.s*z,T:q=>{const a=f.T(q);return[cx+(a[0]-cx)*z+dx,cy+(a[1]-cy)*z+dy]},inv:p=>f.inv([cx+(p[0]-dx-cx)/z,cy+(p[1]-dy-cy)/z])}};const r1=v=>Math.round(v*10)/10;
-function sheet(){const cv=$('cv'),M=$('M'),W=M.clientWidth,H=M.clientHeight,dpr=window.devicePixelRatio||1;if(!W||!H||!cur())return;
+function sheet(){const cv=$('cv'),M=$('M'),W=M.clientWidth,H=M.clientHeight,dpr=window.devicePixelRatio||1;if(!W||!H)return;
  cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#222';c.fillRect(0,0,W,H);
  view=drawCase(CR(c,false),site(),0,0,W,H,false,13,S.cur,$('gh').checked&&!draftError()&&!reqMiss()?draftEn():null,edit,fixed,{vw:VW});
  RH=null;if($('gh').checked&&cur()&&!draftError()&&!reqMiss()){const a=(num('pa')+aoff())*Math.PI/180,O=view.T([num('px'),-num('py')]),Hh=[O[0]+64*Math.cos(a),O[1]-64*Math.sin(a)];RH={o:O,h:Hh};
@@ -678,11 +681,11 @@ $('ents').onclick=e=>{const t=e.target.dataset;e.preventDefault();
  if(t.k!=null){site().ent.splice(+t.k,1);if(edit>=0)stopEdit();refresh()}
  else if(t.cp!=null){const o=site().ent[+t.cp];site().ent.push({...o,v:{...o.v},y:(o.y||0)-2});refresh()}
  else if(t.ed!=null)startEdit(+t.ed)};
-function startEdit(k){const en=site().ent[k];edit=k;$('q').value='';fillItems();$('item').value=BYID[en.id].i;buildForm(en.v);$('rem').value=en.rem||'';$('px').value=en.x||0;$('py').value=en.y||0;$('pa').value=en.a||0;$('add').textContent='✔ 更新此圖';$('cancel').hidden=false;$('del').hidden=false;refresh()}
+function startEdit(k){const en=site().ent[k];edit=k;$('q').value='';fillItems(BYID[en.id].i);$('item').value=BYID[en.id].i;buildForm(en.v);$('rem').value=en.rem||'';$('px').value=en.x||0;$('py').value=en.y||0;$('pa').value=en.a||0;$('add').textContent='✔ 更新此圖';$('cancel').hidden=false;$('del').hidden=false;refresh()}
 function stopEdit(){edit=-1;$('add').textContent='＋加入此案件';$('cancel').hidden=true;$('del').hidden=true}
 $('cancel').onclick=()=>{stopEdit();buildForm();$('rem').value='';defPos();refresh()};
 $('add').onclick=()=>{const it=cur();if(!it)return;const err=draftError()||reqMiss();if(err){toast(err);return}const en=draftEn();if(it.id=='TR'&&site().tr==null)site().tr=true;if(edit>=0)site().ent[edit]=en;else site().ent.push(en);stopEdit();$('rem').value='';defPos();refresh()};
-$('item').onchange=()=>{if(edit>=0)stopEdit();buildForm();pv()};$('q').oninput=()=>{fillItems();buildForm();pv()};
+$('item').onchange=()=>{if(edit>=0)stopEdit();buildForm();pv()};$('q').oninput=()=>{if(edit>=0){stopEdit();fillItems();buildForm();$('rem').value='';defPos();refresh();toast('已取消編輯,標線未變更');return}fillItems();buildForm();pv()};
 function switchSite(i){i=Math.max(0,Math.min(S.sites.length-1,+i||0));S.cur=i;VW={dx:0,dy:0,z:1};stopEdit();defPos();refresh()}
 function addBlankSite(){S.sites.push(S0());switchSite(S.sites.length-1);toast('已新增空白案件')}
 function dupSite(i){const src=S.sites[i];if(!src)return;const cp=JSON.parse(JSON.stringify(src));cp.tpl=false;cp.no=src.tpl?'':(src.no?src.no+'-複製':'');cp.ts=Date.now();S.sites.push(cp);switchSite(S.sites.length-1);toast(src.tpl?'已從範本建立新案件':'已複製為新案件')}
@@ -726,7 +729,7 @@ function tri(pts){let P=pts.slice(),a=0;for(let i=0;i<P.length;i++){const p=P[i]
  const inT=(p,a,b,c)=>{const d1=cr(a,b,p),d2=cr(b,c,p),d3=cr(c,a,p);return d1>=-1e-9&&d2>=-1e-9&&d3>=-1e-9};let g=0;
  while(P.length>3&&g++<800){let cut=false;for(let i=0;i<P.length;i++){const a=P[(i+P.length-1)%P.length],b=P[i],c=P[(i+1)%P.length];if(cr(a,b,c)<=1e-9)continue;let ok=true;for(const q of P){if(q===a||q===b||q===c)continue;if(inT(q,a,b,c)){ok=false;break}}if(ok){out.push([a,b,c]);P.splice(i,1);cut=true;break}}if(!cut)break}
  if(P.length==3)out.push(P);return out}
-const LY={'#fff':'WHITE','#fd0':'YELLOW','#f44':'RED','#2c6':'GREEN','#4af':'BLUE','#e4e':'PINK','#c65':'BRICK','#999':'REF','#6cf':'DIM'};
+const LY={'#fff':'WHITE','#fd0':'YELLOW','#f44':'RED','#2c6':'GREEN','#4af':'BLUE','#e4e':'PINK','#c65':'BRICK','#999':'REF','#555':'REF','#6cf':'DIM'};
 const FONTS={mingliu:['mingliu.ttc','MingLiU'],msjh:['msjh.ttc','Microsoft JhengHei'],simsun:['simsun.ttc','SimSun'],kai:['kaiu.ttf','DFKai-SB']};
 function dxf12(){const U=s=>String(s).replace(/[^\x00-\x7f]/g,c=>'\\U+'+c.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0')),o=[],B=[1e9,1e9,-1e9,-1e9],g=(a,b)=>{if(a>=10&&a<=13){B[0]=Math.min(B[0],b);B[2]=Math.max(B[2],b)}else if(a>=20&&a<=23){B[1]=Math.min(B[1],b);B[3]=Math.max(B[3],b)}o.push(a,b)},lays=new Set(['FRAME','CALC']);
  const R={pl(p,w,col,cl){const l=LY[col]||'WHITE';lays.add(l);g(0,'POLYLINE');g(8,l);g(66,1);g(40,w);g(41,w);g(70,cl?1:0);p.forEach(q=>{g(0,'VERTEX');g(8,l);g(10,q[0]);g(20,-q[1])});g(0,'SEQEND');g(8,l)},
